@@ -26,32 +26,6 @@ export function RouteDoodle() {
   );
 }
 
-/** Bookings: a little train crossing the hills. */
-export function TrainDoodle() {
-  return (
-    <Scene
-      size={[640, 110]}
-      className="doodle-strip"
-      movers={
-        <Mover box={[200, 28, 236, 72]} move="cross" seconds={16}>
-          <path className="b fill" d="M206 86V48H266V86ZM274 86V48H334V86Z" />
-          <path className="y" d="M342 86V40H376V58H416C424 58 428 66 428 74V86Z" />
-          <path className="r" d="M396 58V42H410V58Z" />
-          <path className="w" d="M214 56H230V70H214ZM240 56H256V70H240ZM282 56H298V70H282ZM308 56H324V70H308ZM350 48H368V62H350Z" />
-          <path className="w" d="M214 90a7 7 0 1 0 14 0a7 7 0 1 0-14 0M244 90a7 7 0 1 0 14 0a7 7 0 1 0-14 0M282 90a7 7 0 1 0 14 0a7 7 0 1 0-14 0M312 90a7 7 0 1 0 14 0a7 7 0 1 0-14 0M352 90a7 7 0 1 0 14 0a7 7 0 1 0-14 0M400 90a7 7 0 1 0 14 0a7 7 0 1 0-14 0" />
-          <path d="M266 80H274M334 80H342M404 36C398 28 388 34 384 30" />
-        </Mover>
-      }
-    >
-      <path className="y" d="M500 30a18 18 0 1 0 36 0a18 18 0 1 0-36 0" />
-      <path className="g" d="M20 98C60 40 120 40 160 98ZM440 98C490 50 560 54 610 98Z" />
-      <path className="w" d="M110 98L180 26L214 62L246 34L310 98Z" />
-      <path d="M164 43L174 50L183 42L194 52M6 99H634M6 107H634" />
-      <path d="M40 99V107M90 99V107M140 99V107M190 99V107M240 99V107M290 99V107M340 99V107M390 99V107M440 99V107M490 99V107M540 99V107M590 99V107" />
-    </Scene>
-  );
-}
-
 /** Festivals: marigold garland, dhol and diyas. */
 export function FestivalDoodle() {
   const flowers = Array.from({ length: 9 }, (_, i) => ({ x: 24 + i * 39, y: 22 + 34 * (1 - ((i - 4) / 4) ** 2) }));

@@ -1,63 +1,100 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { TrainDoodle } from "@/src/app/components/doodles/PageDoodles";
+import { BookingPanorama, BookingSea, ServiceSticker } from "@/src/app/components/doodles/BookingDoodles";
+import { TerritoryDoodle } from "@/src/app/components/doodles/TravelDoodles";
 import { useSearchParams } from "next/navigation";
 import { VERIFIED_DESTINATIONS } from "@/src/lib/fixtures";
 import { VERIFIED_BOOKING_REGISTRY, UT_ESSENTIALS, BookingServiceCategory, getTourHQUrl } from "@/src/lib/bookingProviders";
 
 import Image from "next/image";
-import { Plane, Bed, Train, Car, Users, Landmark, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import "@/src/css/bookings.css";
 
 const BOOKING_INTENTS = [
   {
     id: "FLIGHTS",
     label: "Flights",
     description: "Get there",
-    icon: Plane,
-    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 12_40_50 AM.jpg"
+    stub: "#8FB2F5",
+    image: "/images/bookings/flights.jpg",
+    alt: "Aircraft wing above snow-covered Himalayan peaks",
+    place: "Over the Himalayas to Ladakh",
+    credit: { by: "Alosh Bennett", source: "https://commons.wikimedia.org/wiki/File:Wings_to_a_dream_(3716678459).jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0" },
   },
   {
     id: "STAYS",
     label: "Stays",
     description: "Hotels & homes",
-    icon: Bed,
-    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 12_44_54 AM.jpg"
+    stub: "#F28B7D",
+    image: "/images/bookings/stays.jpg",
+    alt: "Carved wooden houseboat reflected in Dal Lake",
+    place: "Dal Lake, Srinagar",
+    credit: { by: "Slyronit", source: "https://commons.wikimedia.org/wiki/File:House_Boats_on_Dal_Lake,_Srinagar_6.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
   },
   {
     id: "TRAINS",
     label: "Trains",
     description: "Rail journeys",
-    icon: Train,
-    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 12_49_34 AM.jpg"
+    stub: "#FFC629",
+    image: "/images/bookings/trains.jpg",
+    alt: "Red train arriving through deep snow in Kashmir",
+    place: "Hiller station, Kashmir",
+    credit: { by: "UnpetitproleX", source: "https://commons.wikimedia.org/wiki/File:Indian_railways_train_in_snow_at_Hiller_station,_Jammu_and_Kashmir.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
   },
   {
     id: "LOCAL_TRANSPORT",
     label: "Local transport",
     description: "Cabs & transfers",
-    icon: Car,
-    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 01_06_55 AM.jpg"
+    stub: "#6DBE8B",
+    image: "/images/bookings/local-transport.jpg",
+    alt: "Auto-rickshaw and cycle rickshaw passing a green Delhi bus",
+    place: "A Delhi street",
+    credit: { by: "Sumita Roy Dutta", source: "https://commons.wikimedia.org/wiki/File:Panning_of_vehicles_during_COVID_19_pandemic_in_Delhi_IMG_20210312_022502.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
   },
   {
     id: "GUIDES_EXPERIENCES",
     label: "Guides & experiences",
     description: "Local operators",
-    icon: Users,
-    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 01_10_00 AM.jpg"
+    stub: "#BDD8FA",
+    image: "/images/bookings/guides.jpg",
+    alt: "Trekker walking up a valley in Ladakh",
+    place: "Near Tso Kar, Ladakh",
+    credit: { by: "McKay Savage", source: "https://commons.wikimedia.org/wiki/File:India_-_Ladakh_-_Trekking_-_046_-_leaving_camp_in_the_morning_(3906546490).jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0" },
   },
   {
     id: "TEMPLE_DARSHAN",
     label: "Temple / Darshan",
     description: "Official pilgrimage bookings",
-    icon: Landmark,
-    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 01_14_47 AM.jpg"
+    stub: "#EE7FB2",
+    image: "/images/bookings/temple.jpg",
+    alt: "Painted figures on the temple tower of Manakula Vinayagar",
+    place: "Manakula Vinayagar, Puducherry",
+    credit: { by: "Deepak-nsk", source: "https://commons.wikimedia.org/wiki/File:Gopuram_(temple_tower)_of_Manakula_Vinayagar_Temple.jpg", license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
   },
+] as const;
+
+/** Luggage stickers beside the tickets on wide screens: [territory, side, top] */
+const MARGIN_STICKERS = [
+  ["LADAKH", "left", "9%"],
+  ["PUDUCHERRY", "right", "20%"],
+  ["LAKSHADWEEP", "left", "44%"],
+  ["CHANDIGARH", "right", "56%"],
+  ["JAMMU_KASHMIR", "left", "78%"],
+  ["ANDAMAN_NICOBAR", "right", "86%"],
 ] as const;
 
 export function BookingsContent() {
   const searchParams = useSearchParams();
 
   const [activeIntent, setActiveIntent] = useState<BookingServiceCategory | null>(null);
+
+  const activeCard = BOOKING_INTENTS.find((i) => i.id === activeIntent);
+
+  const openIntent = (id: BookingServiceCategory | null) => {
+    setActiveIntent(id);
+    window.scrollTo(0, 0);
+  };
 
   // Context State
   const [hasImportedItinerary, setHasImportedItinerary] = useState(false);
@@ -191,226 +228,84 @@ export function BookingsContent() {
   const activeEssentials = UT_ESSENTIALS.find(u => u.destinationId === destination || destination.includes(u.destinationId));
 
   return (
-    <main className="container section-spacing relative" role="main" style={{ minHeight: "100vh", paddingBottom: "120px", zIndex: 0 }}>
-      <style>{`
-        .booking-cards-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 24px;
-          margin-bottom: 32px;
-          text-align: left;
-        }
-        @media (max-width: 1024px) {
-          .booking-cards-grid {
-            grid-template-columns: repeat(2, 1fr);
-          }
-        }
-        @media (max-width: 768px) {
-          .booking-cards-grid {
-            grid-template-columns: 1fr;
-          }
-        }
-        .booking-card-item {
-          position: relative;
-          display: flex;
-          flex-direction: column;
-          overflow: hidden;
-          text-align: left;
-          transition: all 0.3s ease-out;
-          outline: none;
-          border-radius: 20px;
-          border: 1px solid var(--color-border-subtle);
-          box-shadow: var(--shadow-card);
-          height: 280px;
-          cursor: pointer;
-        }
-        .booking-card-item:hover, .booking-card-item:focus-visible {
-          transform: translateY(-4px);
-          box-shadow: var(--shadow-elevated);
-        }
-        .booking-card-image-wrapper {
-          position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-          overflow: hidden;
-          z-index: 0;
-        }
-        .booking-card-img {
-          object-fit: cover;
-          transition: transform 0.5s ease-out;
-        }
-        .booking-card-item:hover .booking-card-img, .booking-card-item:focus-visible .booking-card-img {
-          transform: scale(1.02);
-        }
-        .booking-card-overlay {
-          position: absolute;
-          bottom: 0;
-          left: 0;
-          right: 0;
-          height: 60%;
-          background: linear-gradient(to bottom, transparent, rgba(16,20,28,0.82));
-          pointer-events: none;
-          z-index: 1;
-        }
-        .booking-card-content {
-          position: absolute;
-          bottom: 0;
-          left: 0;
-          right: 0;
-          display: flex;
-          flex-direction: row;
-          align-items: flex-end;
-          justify-content: space-between;
-          padding: 20px;
-          z-index: 2;
-        }
-        .booking-card-icon-circle {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          border-radius: 50%;
-          flex-shrink: 0;
-          width: 48px;
-          height: 48px;
-          background-color: var(--color-image-chip-bg);
-          border: 1px solid var(--color-image-chip-border);
-          color: var(--color-on-image-accent);
-        }
-        .booking-card-arrow-circle {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          border-radius: 50%;
-          flex-shrink: 0;
-          width: 36px;
-          height: 36px;
-          background-color: var(--color-image-chip-bg);
-          border: 1px solid var(--color-image-chip-border);
-          color: var(--color-on-image);
-          transition: transform 0.3s ease, background-color 0.3s ease;
-        }
-        .booking-card-item:hover .booking-card-arrow-circle, .booking-card-item:focus-visible .booking-card-arrow-circle {
-          transform: translateX(4px);
-        }
-      `}</style>
+    <main className="booking-page" role="main">
+      {!activeCard ? (
+        <>
+          <section className="booking-hero">
+            <div className="container booking-hero-copy">
+              <p>Book with Dishaara</p>
+              <h1>Where do you want Dishaara to help?</h1>
+            </div>
+            <BookingPanorama />
+          </section>
 
-      {/* Subtle travel-photo wash */}
-      {!activeIntent && (
-        <div
-          className="absolute inset-0 pointer-events-none z-[-1]"
-          style={{
-            backgroundImage: "url('/images/Andaman and Nicobar Islands_hero.jpeg')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            opacity: 0.04,
-            filter: "blur(10px)",
-            WebkitMaskImage: "linear-gradient(to bottom, transparent, black 20%, black 80%, transparent)",
-            maskImage: "linear-gradient(to bottom, transparent, black 20%, black 80%, transparent)"
-          }}
-        />
-      )}
+          <section className="booking-journey">
+            <svg className="booking-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M5 0C5 20 4 34.5 12 34.5H88C96 34.5 95.5 42 95.5 50S96 65.5 88 65.5H12C4 65.5 5 76 5 105" />
+            </svg>
+            {MARGIN_STICKERS.map(([id, side, top], i) => (
+              <div key={id} className="booking-margin-sticker" style={{ [side]: "1.2%", top, rotate: i % 2 ? "6deg" : "-6deg" }}>
+                <TerritoryDoodle id={id} />
+              </div>
+            ))}
 
-      {!activeIntent ? (
-        <section style={{ maxWidth: "1000px", margin: "40px auto", textAlign: "center" }}>
-          <h4 style={{ fontSize: "var(--text-sm)", color: "var(--color-text-secondary)", fontWeight: 600, marginBottom: "16px" }}>
-            Book with Dishaara
-          </h4>
-          <h1 className="font-serif" style={{ marginBottom: "var(--space-md)", color: "var(--color-text-primary)" }}>
-            Where do you want Dishaara to help?
-          </h1>
-
-          <TrainDoodle />
-
-          <div className="booking-cards-grid" style={{ marginTop: "var(--space-xl)" }}>
-            {BOOKING_INTENTS.map((intent) => {
-              const Icon = intent.icon;
-              return (
+            <div className="ticket-grid">
+              {BOOKING_INTENTS.map((intent) => (
                 <button
                   key={intent.id}
-                  onClick={() => setActiveIntent(intent.id as BookingServiceCategory)}
-                  className="booking-card-item"
-                  style={{ backgroundColor: "var(--color-board-dark)" }}
+                  type="button"
+                  onClick={() => openIntent(intent.id)}
+                  className="ticket"
+                  style={{ "--stub": intent.stub } as React.CSSProperties}
                 >
-                  <div className="booking-card-image-wrapper">
-                    <Image
-                      src={intent.image}
-                      alt={intent.label}
-                      fill
-                      className="booking-card-img"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    />
-                  </div>
-
-                  <div className="booking-card-overlay" />
-
-                  <div className="booking-card-content">
-                    <div style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: "16px" }}>
-                      <div className="booking-card-icon-circle">
-                        <Icon size={24} strokeWidth={2} />
-                      </div>
-
-                      <div style={{ display: "flex", flexDirection: "column", textAlign: "left" }}>
-                        <h3 style={{ fontSize: "var(--text-lg)", fontWeight: 700, color: "var(--color-on-image)", margin: "0 0 2px 0", lineHeight: 1.2 }}>{intent.label}</h3>
-                        <p style={{ fontSize: "var(--text-sm)", color: "var(--color-on-image-muted)", margin: 0 }}>{intent.description}</p>
-                      </div>
-                    </div>
-
-                    <div className="booking-card-arrow-circle">
-                      <ArrowRight size={18} strokeWidth={2.5} />
-                    </div>
-                  </div>
+                  <span className="ticket-photo">
+                    <Image src={intent.image} alt={intent.alt} fill sizes="(max-width: 700px) 100vw, 600px" />
+                    <span className="photo-tape">{intent.place}</span>
+                  </span>
+                  <span className="ticket-stub">
+                    <span className="ticket-label">{intent.label}</span>
+                    <span className="ticket-note">{intent.description}</span>
+                    <ArrowRight size={24} strokeWidth={2.5} aria-hidden="true" />
+                  </span>
+                  <ServiceSticker id={intent.id} className="ticket-sticker" />
                 </button>
-              );
-            })}
-          </div>
+              ))}
+            </div>
 
-          {!hasImportedItinerary && hasItineraryParams && (
-            <button
-              onClick={handleImportItinerary}
-              style={{
-                background: "transparent",
-                border: "none",
-                color: "var(--color-text-secondary)",
-                fontSize: "var(--text-sm)",
-                textDecoration: "underline",
-                cursor: "pointer",
-                padding: "8px 16px"
-              }}
-            >
-              Use my Dishaara itinerary
-            </button>
-          )}
-        </section>
+            <div className="booking-below">
+              {!hasImportedItinerary && hasItineraryParams && (
+                <button type="button" onClick={handleImportItinerary} className="btn btn-outline">
+                  Use my Dishaara itinerary
+                </button>
+              )}
+              <p className="photo-credits">
+                Photos (cropped):{" "}
+                {BOOKING_INTENTS.map(({ id, label, credit }, i) => (
+                  <React.Fragment key={id}>
+                    {i > 0 && ", "}
+                    {label} by <a href={credit.source} target="_blank" rel="noopener noreferrer">{credit.by}</a>{" "}
+                    (<a href={credit.licenseUrl} target="_blank" rel="noopener noreferrer">{credit.license}</a>)
+                  </React.Fragment>
+                ))}
+              </p>
+            </div>
+          </section>
+        </>
       ) : (
-        <section style={{ maxWidth: "600px", margin: "40px auto" }}>
+        <section className="container booking-form-wrap">
 
-          <button
-            onClick={() => setActiveIntent(null)}
-            style={{
-              background: "transparent",
-              border: "none",
-              color: "var(--color-text-secondary)",
-              fontSize: "var(--text-sm)",
-              cursor: "pointer",
-              marginBottom: "24px",
-              display: "flex",
-              alignItems: "center",
-              gap: "8px"
-            }}
-          >
+          <button type="button" onClick={() => openIntent(null)} className="btn btn-outline" style={{ marginBottom: "40px" }}>
             ← Back to options
           </button>
 
-          <div style={{
-            background: "var(--color-bg-surface)",
-            borderRadius: "20px",
-            padding: "40px",
-            border: "1px solid var(--color-border-subtle)",
-            boxShadow: "var(--shadow-card)"
-          }}>
+          <div className="booking-form-ticket" style={{ "--stub": activeCard.stub } as React.CSSProperties}>
+            <div className="ticket-photo">
+              <Image src={activeCard.image} alt={activeCard.alt} fill sizes="900px" />
+              <span className="photo-tape">{activeCard.place}</span>
+            </div>
+            <div className="booking-form-body">
             <h2 className="font-serif" style={{ fontSize: "var(--text-2xl)", marginBottom: "8px", color: "var(--color-text-primary)" }}>
-              {BOOKING_INTENTS.find(i => i.id === activeIntent)?.label}
+              {activeCard.label}
             </h2>
             <p style={{ color: "var(--color-text-secondary)", marginBottom: "32px", fontSize: "var(--text-base)" }}>
               {activeIntent === "GUIDES_EXPERIENCES"
@@ -553,6 +448,8 @@ export function BookingsContent() {
               </div>
 
             </form>
+            </div>
+            <ServiceSticker id={activeCard.id} className="ticket-sticker" />
           </div>
 
           {/* Destination Specific Recommendations */}
@@ -593,6 +490,7 @@ export function BookingsContent() {
         </section>
       )}
 
+      <BookingSea />
     </main>
   );
 }

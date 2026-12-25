@@ -1,0 +1,282 @@
+/* Booking page: sky, meadow and sea, with each service as a tear-off ticket */
+.booking-page {
+  --sky: #D6E7FD;
+  --meadow: color-mix(in srgb, #6DBE8B 16%, var(--color-bg-canvas));
+  --ticket-ink: #141A24;
+  background: var(--meadow);
+  overflow: hidden;
+}
+
+[data-theme="dark"] .booking-page { --sky: #17253F; }
+
+.booking-hero { position: relative; background: var(--sky); }
+
+.booking-hero-copy {
+  position: absolute;
+  z-index: 1;
+  inset: 19% 0 auto;
+  text-align: center;
+}
+
+.booking-hero-copy p,
+.photo-tape {
+  font-family: var(--font-family-handwriting);
+}
+
+.booking-hero-copy p {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  transform: rotate(-2deg);
+}
+
+.booking-hero-copy h1 { max-width: 16ch; margin-inline: auto; }
+
+.doodle-stage.booking-panorama,
+.doodle-stage.booking-sea {
+  left: 50%;
+  width: max(100%, 1080px);
+  transform: translateX(-50%);
+  mask-image: none;
+}
+
+/* --- The route and the luggage stickers along it --- */
+.booking-journey {
+  position: relative;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 72px var(--space-md) 24px;
+}
+
+.ticket-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: 330px;
+  gap: 60px 32px;
+  max-width: 1040px;
+  margin-inline: auto;
+}
+
+.booking-route,
+.booking-margin-sticker { display: none; }
+
+@media (min-width: 1240px) {
+  .booking-route {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    /* Three 330px rows, two 60px gaps, 72px above and below */
+    height: 1254px;
+    overflow: visible;
+  }
+  .booking-route path {
+    fill: none;
+    stroke: var(--color-text-primary);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 10 12;
+    opacity: 0.55;
+    vector-effect: non-scaling-stroke;
+  }
+  .booking-margin-sticker {
+    display: block;
+    position: absolute;
+    width: clamp(88px, 7.6vw, 132px);
+  }
+}
+
+/* --- Tickets --- */
+.ticket {
+  position: relative;
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ticket-ink);
+  text-align: left;
+  cursor: pointer;
+  filter: drop-shadow(0 6px 10px rgba(16, 20, 28, 0.2));
+}
+
+.ticket:nth-child(4n + 1),
+.ticket:nth-child(4n) { grid-column: span 7; flex-direction: row; }
+.ticket:nth-child(odd) { transform: rotate(-0.7deg); }
+.ticket:nth-child(even) { transform: rotate(0.7deg); }
+
+.ticket:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 8px;
+  border-radius: 12px;
+}
+
+.ticket-photo,
+.ticket-stub {
+  --notch: 13px;
+  mask-composite: intersect;
+}
+
+.ticket-photo {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border: 8px solid #FFFFFF;
+  background: #FFFFFF;
+  border-radius: 14px;
+  /* Bites where the stub tears off */
+  mask-image:
+    radial-gradient(circle var(--notch) at 0 100%, transparent 97%, #000),
+    radial-gradient(circle var(--notch) at 100% 100%, transparent 97%, #000);
+}
+
+.ticket-photo img { object-fit: cover; transition: transform 0.6s var(--ease-out-smooth); }
+
+.ticket-stub {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 12px;
+  padding: 16px 20px 16px 112px;
+  border-radius: 14px;
+  border-top: 3px dashed rgba(20, 26, 36, 0.45);
+  background: var(--stub);
+  mask-image:
+    radial-gradient(circle var(--notch) at 0 0, transparent 97%, #000),
+    radial-gradient(circle var(--notch) at 100% 0, transparent 97%, #000);
+  transform-origin: 0 0;
+  transition: transform var(--duration-slow) var(--ease-out-smooth);
+}
+
+.ticket-label {
+  font-family: var(--font-family-display);
+  font-stretch: var(--display-stretch);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.ticket-note { grid-column: 1; font-size: var(--text-sm); }
+.ticket-stub svg { grid-column: 2; grid-row: 1 / span 2; }
+
+.ticket-sticker {
+  position: absolute;
+  left: 12px;
+  bottom: 14px;
+  width: 92px;
+  transform: rotate(-7deg);
+  transition: transform var(--duration-slow) var(--ease-out-smooth);
+}
+
+@media (min-width: 701px) {
+  .ticket:nth-child(4n + 1) .ticket-photo,
+  .ticket:nth-child(4n) .ticket-photo {
+    mask-image:
+      radial-gradient(circle var(--notch) at 100% 0, transparent 97%, #000),
+      radial-gradient(circle var(--notch) at 100% 100%, transparent 97%, #000);
+  }
+  .ticket:nth-child(4n + 1) .ticket-stub,
+  .ticket:nth-child(4n) .ticket-stub {
+    width: 188px;
+    grid-template-columns: 1fr;
+    align-content: end;
+    gap: 6px;
+    padding: 20px;
+    border-top: 0;
+    border-left: 3px dashed rgba(20, 26, 36, 0.45);
+    mask-image:
+      radial-gradient(circle var(--notch) at 0 0, transparent 97%, #000),
+      radial-gradient(circle var(--notch) at 0 100%, transparent 97%, #000);
+  }
+  .ticket:nth-child(4n + 1) .ticket-stub svg,
+  .ticket:nth-child(4n) .ticket-stub svg { grid-area: auto; margin-top: 10px; }
+  .ticket:nth-child(4n + 1) .ticket-sticker,
+  .ticket:nth-child(4n) .ticket-sticker { left: auto; right: 34px; bottom: auto; top: 18px; width: 124px; }
+}
+
+.ticket:hover .ticket-photo img,
+.ticket:focus-visible .ticket-photo img { transform: scale(1.04); }
+.ticket:hover .ticket-stub,
+.ticket:focus-visible .ticket-stub { transform: translate(5px, 5px) rotate(2deg); }
+.ticket:hover .ticket-sticker,
+.ticket:focus-visible .ticket-sticker { transform: translateY(-6px) rotate(5deg) scale(1.08); }
+
+.photo-tape {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 3px 12px;
+  background: #FFFFFF;
+  color: #141A24;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  transform: rotate(-2deg);
+}
+
+.booking-below {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  max-width: 1040px;
+  margin: 48px auto 0;
+  text-align: center;
+}
+
+.photo-credits {
+  max-width: 84ch;
+  font-size: var(--text-xs);
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+.photo-credits a { color: inherit; text-decoration: underline; }
+
+/* --- The chosen service --- */
+.booking-form-wrap {
+  max-width: 1000px;
+  padding-top: 48px;
+  padding-bottom: 32px;
+}
+
+.booking-form-ticket {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  filter: drop-shadow(0 8px 14px rgba(16, 20, 28, 0.18));
+}
+
+.booking-form-ticket .ticket-photo {
+  mask-image:
+    radial-gradient(circle var(--notch) at 100% 0, transparent 97%, #000),
+    radial-gradient(circle var(--notch) at 100% 100%, transparent 97%, #000);
+}
+
+.booking-form-body {
+  padding: clamp(24px, 4vw, 40px);
+  border-radius: 14px;
+  border-left: 3px dashed var(--color-border-medium);
+  border-top: 8px solid var(--stub);
+  background: var(--color-bg-surface);
+}
+
+.booking-form-ticket > .ticket-sticker { left: auto; right: 24px; top: -28px; bottom: auto; width: 120px; }
+
+/* Let the date fields shrink on narrow phones */
+.booking-form-body form div { min-width: 0; }
+
+@media (max-width: 900px) { .photo-tape { font-size: 0.9375rem; } }
+
+@media (max-width: 700px) {
+  .ticket-grid { grid-template-columns: 1fr; grid-auto-rows: 320px; gap: 32px; }
+  .ticket:nth-child(n) { grid-column: 1; flex-direction: column; }
+  .booking-journey { padding-top: 40px; }
+  .booking-hero-copy { inset: 23% 0 auto; }
+  .booking-hero-copy p { font-size: 1.375rem; }
+  .booking-form-ticket { grid-template-columns: minmax(0, 1fr); }
+  .booking-form-ticket .ticket-photo { height: 190px; }
+  .booking-form-body { border-left: 0; }
+  .booking-form-ticket > .ticket-sticker { top: 138px; width: 100px; }
+}
