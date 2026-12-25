@@ -104,7 +104,7 @@ export function YatraAiTravelContext({
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <span style={{ fontSize: '1.2rem' }}>
+          <span style={{ fontSize: 'var(--text-lg)' }}>
             {mode === 'DESTINATION'
               ? '📍'
               : mode === 'ITINERARY'
@@ -120,10 +120,10 @@ export function YatraAiTravelContext({
               : '🧭'}
           </span>
           <div>
-            <div style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--color-text-primary)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+            <div style={{ fontWeight: 700, fontSize: 'var(--text-sm)', color: 'var(--color-text-primary)' }}>
               {mode === 'DEFAULT' ? 'Travel Intelligence' : `${mode} Workspace`}
             </div>
-            <div style={{ fontSize: '0.725rem', color: 'var(--color-text-muted)' }}>
+            <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)' }}>
               Real-time context synchronized with your conversation
             </div>
           </div>
@@ -134,7 +134,7 @@ export function YatraAiTravelContext({
             type="button"
             onClick={onClearContext}
             className="btn btn-sm btn-ghost"
-            style={{ fontSize: '0.75rem', color: 'var(--color-danger)', fontWeight: 600, padding: '4px 8px' }}
+            style={{ fontSize: 'var(--text-xs)', color: 'var(--color-accent)', fontWeight: 600, padding: '4px 8px' }}
           >
             Reset
           </button>
@@ -148,7 +148,7 @@ export function YatraAiTravelContext({
             <span
               key={idx}
               className="badge badge-verified"
-              style={{ background: 'var(--color-primary)', color: 'var(--color-text-inverse)', fontSize: '0.7rem', padding: '3px 8px' }}
+              style={{ background: 'var(--color-primary)', color: 'var(--color-on-primary)', borderColor: 'var(--color-primary)', fontSize: 'var(--text-xs)', padding: '3px 8px' }}
             >
               {chip}
             </span>
@@ -179,23 +179,23 @@ export function YatraAiTravelContext({
               style={{
                 position: 'absolute',
                 inset: 0,
-                background: 'linear-gradient(to top, rgba(45, 27, 20, 0.88) 0%, rgba(45, 27, 20, 0.2) 60%, transparent 100%)',
+                background: 'linear-gradient(to top, rgba(16, 20, 28, 0.88) 0%, rgba(16, 20, 28, 0.2) 60%, transparent 100%)',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'flex-end',
                 padding: '12px 14px',
               }}
             >
-              <span className="badge badge-neutral" style={{ width: 'fit-content', background: 'rgba(200, 142, 68, 0.9)', color: '#ffffff', fontSize: '0.7rem', marginBottom: '4px' }}>
+              <span className="badge badge-neutral" style={{ width: 'fit-content', background: 'var(--color-image-chip-bg)', border: '1px solid var(--color-image-chip-border)', color: 'var(--color-on-image)', fontSize: 'var(--text-xs)', marginBottom: '4px' }}>
                 {context.destinationData.territoryName} • {context.destinationData.type}
               </span>
-              <h3 className="font-serif" style={{ color: '#ffffff', fontSize: '1.25rem', margin: 0 }}>
+              <h3 className="font-serif" style={{ color: 'var(--color-on-image)', fontSize: 'var(--text-lg)', margin: 0 }}>
                 {context.destinationData.name}
               </h3>
             </div>
           </div>
 
-          <p style={{ fontSize: '0.85rem', color: 'var(--color-text-secondary)', lineHeight: 1.45, margin: 0 }}>
+          <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', lineHeight: 1.45, margin: 0 }}>
             {context.destinationData.shortDescription}
           </p>
 
@@ -212,14 +212,14 @@ export function YatraAiTravelContext({
             }}
           >
             <div>
-              <span style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>Best Time:</span>
-              <div style={{ fontSize: '0.825rem', fontWeight: 700, color: 'var(--color-text-primary)' }}>
+              <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)', fontWeight: 700 }}>Best Time:</span>
+              <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--color-text-primary)' }}>
                 {context.destinationData.weather?.bestTime || 'May – September'}
               </div>
             </div>
             <div>
-              <span style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>Altitude:</span>
-              <div style={{ fontSize: '0.825rem', fontWeight: 700, color: 'var(--color-text-primary)' }}>
+              <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)', fontWeight: 700 }}>Altitude:</span>
+              <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--color-text-primary)' }}>
                 {context.destinationData.coordinates?.altitude || 'Verified Coordinates'}
               </div>
             </div>
@@ -252,20 +252,20 @@ export function YatraAiTravelContext({
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div
             style={{
-              background: 'var(--color-primary)',
-              color: 'var(--color-text-inverse)',
+              background: 'var(--color-board-dark)',
+              color: 'var(--color-on-board-dark)',
               borderRadius: 'var(--radius-lg)',
               padding: '16px',
-              border: '1px solid var(--color-accent)',
+              border: '1px solid var(--color-board-dark-raised)',
             }}
           >
-            <span className="badge badge-warning" style={{ background: 'var(--color-accent)', color: '#ffffff', fontSize: '0.7rem', marginBottom: '6px' }}>
+            <span className="badge badge-warning" style={{ background: 'var(--color-board-dark-raised)', color: 'var(--color-on-image-accent)', fontSize: 'var(--text-xs)', marginBottom: '6px' }}>
               ACTIVE TRIP PLAN
             </span>
-            <h3 className="font-serif" style={{ fontSize: '1.2rem', color: '#ffffff', margin: '4px 0' }}>
+            <h3 className="font-serif" style={{ fontSize: 'var(--text-lg)', color: 'var(--color-on-board-dark)', margin: '4px 0' }}>
               {context.itineraryData?.title || '5-Day Ladakh Odyssey'}
             </h3>
-            <div style={{ fontSize: '0.8rem', color: '#D3C9BD' }}>
+            <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-on-board-dark-muted)' }}>
               {context.itineraryData?.territoryName || 'Ladakh'} • {context.itineraryData?.durationDays || 5} Days • {context.itineraryData?.travelStyle || 'Balanced'}
             </div>
           </div>
@@ -278,7 +278,7 @@ export function YatraAiTravelContext({
               border: '1px solid var(--color-border-subtle)',
             }}
           >
-            <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase', marginBottom: '8px' }}>
+            <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--color-text-muted)', marginBottom: '8px' }}>
               Proposed Stops Sequence
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -287,7 +287,7 @@ export function YatraAiTravelContext({
                 { dayNumber: 2, title: 'Khardung La Pass', stops: ['Khardung La (5,359m)', 'Hunder Dunes'] },
                 { dayNumber: 3, title: 'Pangong Tso Lake', stops: ['Diskit Gompa', 'Pangong Eco Domes'] },
               ]).map((day, idx) => (
-                <div key={idx} style={{ fontSize: '0.8rem', color: 'var(--color-text-primary)', padding: '4px 0', borderBottom: '1px dashed var(--color-border-subtle)' }}>
+                <div key={idx} style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-primary)', padding: '4px 0', borderBottom: '1px dashed var(--color-border-subtle)' }}>
                   <strong>Day {day.dayNumber}:</strong> {day.title}
                 </div>
               ))}
@@ -311,26 +311,26 @@ export function YatraAiTravelContext({
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div
             style={{
-              background: 'var(--color-primary)',
+              background: 'var(--color-board-dark)',
               borderRadius: 'var(--radius-lg)',
               padding: '16px',
-              color: 'var(--color-text-inverse)',
-              border: '1px solid var(--color-accent)',
+              color: 'var(--color-on-board-dark)',
+              border: '1px solid var(--color-board-dark-raised)',
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-              <span className="badge badge-verified" style={{ background: 'var(--color-accent)', color: '#ffffff', fontSize: '0.7rem' }}>
+              <span className="badge badge-verified" style={{ background: 'var(--color-board-dark-raised)', borderColor: 'var(--color-board-dark-raised)', color: 'var(--color-on-board-dark)', fontSize: 'var(--text-xs)' }}>
                 TOMTOM ROUTE TRAJECTORY
               </span>
-              <span style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.7)' }}>
+              <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-on-board-dark-muted)' }}>
                 Live Traffic
               </span>
             </div>
 
-            <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#FAF7F2', marginBottom: '4px' }}>
+            <div style={{ fontSize: 'var(--text-base)', fontWeight: 700, color: 'var(--color-on-board-dark)', marginBottom: '4px' }}>
               {context.routeData?.origin || 'Leh'} → {context.routeData?.destination || 'Nubra Valley'}
             </div>
-            <div style={{ fontSize: '0.85rem', color: 'var(--color-accent)', fontWeight: 600 }}>
+            <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-on-image-accent)', fontWeight: 600 }}>
               ~{context.routeData?.distanceKm || 128} km • {Math.floor((context.routeData?.durationMinutes || 240) / 60)}h {(context.routeData?.durationMinutes || 240) % 60}m via Khardung La
             </div>
           </div>
@@ -343,10 +343,10 @@ export function YatraAiTravelContext({
               border: '1px solid var(--color-border-subtle)',
             }}
           >
-            <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase', marginBottom: '6px' }}>
+            <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--color-text-muted)', marginBottom: '6px' }}>
               Route Waypoints
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '0.8rem', color: 'var(--color-text-primary)' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: 'var(--text-xs)', color: 'var(--color-text-primary)' }}>
               <div>① South Pullu Checkpost (Permit Verification)</div>
               <div>② Khardung La Pass (Highest Elevation: 5,359m)</div>
               <div>③ North Pullu Army Transit Camp</div>
@@ -371,29 +371,29 @@ export function YatraAiTravelContext({
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div
             style={{
-              background: 'var(--color-primary)',
-              color: 'var(--color-text-inverse)',
+              background: 'var(--color-board-dark)',
+              color: 'var(--color-on-board-dark)',
               borderRadius: 'var(--radius-lg)',
               padding: '16px',
-              border: '1px solid var(--color-border-subtle)',
+              border: '1px solid var(--color-board-dark-raised)',
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-              <span className="badge badge-verified" style={{ background: 'var(--color-success)', color: '#ffffff', fontSize: '0.7rem' }}>
+              <span className="badge badge-verified" style={{ fontSize: 'var(--text-xs)' }}>
                 LIVE WEATHER TELEMETRY
               </span>
-              <span style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.7)' }}>
+              <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-on-board-dark-muted)' }}>
                 Updated 3m ago
               </span>
             </div>
 
-            <div style={{ fontSize: '2rem', fontWeight: 800, color: '#FAF7F2' }}>
+            <div style={{ fontSize: 'var(--text-xl)', fontWeight: 700, fontVariantNumeric: 'tabular-nums', color: 'var(--color-on-board-dark)' }}>
               {context.weatherData?.tempC ?? 14}°C
             </div>
-            <div style={{ fontSize: '0.95rem', color: 'var(--color-accent)', fontWeight: 600 }}>
+            <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-on-image-accent)', fontWeight: 600 }}>
               {context.weatherData?.condition || 'Partly Cloudy • High UV Index'}
             </div>
-            <div style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.7)', marginTop: '4px' }}>
+            <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-on-board-dark-muted)', marginTop: '4px' }}>
               Location: {context.weatherData?.location || 'Leh District (3,500m)'}
             </div>
           </div>
@@ -410,12 +410,12 @@ export function YatraAiTravelContext({
             }}
           >
             <div>
-              <span style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>Humidity:</span>
-              <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-text-primary)' }}>{context.weatherData?.humidity ?? 32}%</div>
+              <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)', fontWeight: 700 }}>Humidity:</span>
+              <div style={{ fontSize: 'var(--text-sm)', fontWeight: 700, color: 'var(--color-text-primary)' }}>{context.weatherData?.humidity ?? 32}%</div>
             </div>
             <div>
-              <span style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>Wind Speed:</span>
-              <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-text-primary)' }}>{context.weatherData?.windKmh ?? 14} km/h</div>
+              <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)', fontWeight: 700 }}>Wind Speed:</span>
+              <div style={{ fontSize: 'var(--text-sm)', fontWeight: 700, color: 'var(--color-text-primary)' }}>{context.weatherData?.windKmh ?? 14} km/h</div>
             </div>
           </div>
         </div>
@@ -435,13 +435,13 @@ export function YatraAiTravelContext({
               boxShadow: 'var(--shadow-card)',
             }}
           >
-            <span className="badge badge-verified" style={{ background: 'var(--color-primary)', color: '#ffffff', fontSize: '0.7rem', marginBottom: '8px' }}>
+            <span className="badge badge-verified" style={{ fontSize: 'var(--text-xs)', marginBottom: '8px' }}>
               OFFICIAL VERIFIED PROVIDER
             </span>
-            <h3 className="font-serif" style={{ fontSize: '1.15rem', color: 'var(--color-text-primary)', margin: '4px 0' }}>
+            <h3 className="font-serif" style={{ fontSize: 'var(--text-lg)', color: 'var(--color-text-primary)', margin: '4px 0' }}>
               {context.bookingData?.providerName || 'JKTDC / UT Licensed Heritage Stays'}
             </h3>
-            <div style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', marginBottom: '12px' }}>
+            <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)', marginBottom: '12px' }}>
               {context.bookingData?.location || 'Leh & Nubra Valley'} • Direct Government Portal
             </div>
 
@@ -471,13 +471,13 @@ export function YatraAiTravelContext({
               border: '1px solid var(--color-danger)',
             }}
           >
-            <span className="badge badge-danger" style={{ fontSize: '0.7rem', marginBottom: '6px' }}>
+            <span className="badge badge-danger" style={{ fontSize: 'var(--text-xs)', marginBottom: '6px' }}>
               EMERGENCY MEDICAL & POLICE RADAR
             </span>
-            <div style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--color-text-primary)', margin: '4px 0' }}>
+            <div style={{ fontSize: 'var(--text-base)', fontWeight: 700, color: 'var(--color-text-primary)', margin: '4px 0' }}>
               Sonam Norboo Memorial Hospital (SNM)
             </div>
-            <div style={{ fontSize: '0.8rem', color: 'var(--color-text-secondary)' }}>
+            <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-secondary)' }}>
               District Hospital • High Altitude Trauma & Hyperbaric Oxygen Unit
             </div>
           </div>
@@ -506,7 +506,7 @@ export function YatraAiTravelContext({
           ========================================================================= */}
       {mode === 'DEFAULT' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-          <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--color-text-muted)' }}>
             Featured Union Territories
           </div>
 
@@ -528,14 +528,14 @@ export function YatraAiTravelContext({
                 }}
               >
                 <div>
-                  <div style={{ fontWeight: 700, fontSize: '0.875rem', color: 'var(--color-text-primary)' }}>
+                  <div style={{ fontWeight: 700, fontSize: 'var(--text-sm)', color: 'var(--color-text-primary)' }}>
                     {ut.name}
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
+                  <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)' }}>
                     {ut.tagline}
                   </div>
                 </div>
-                <span style={{ fontSize: '0.8rem', color: 'var(--color-accent)', fontWeight: 700 }}>
+                <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-accent)', fontWeight: 700 }}>
                   Ask AI →
                 </span>
               </div>

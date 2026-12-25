@@ -74,23 +74,23 @@ export function YatraAiItineraryEditor({
     <div
       className="yatra-ai-editor-card"
       style={{
-        background: 'linear-gradient(135deg, rgba(45, 27, 20, 0.95) 0%, rgba(20, 10, 5, 0.98) 100%)',
-        border: '1px solid rgba(200, 142, 68, 0.5)',
+        background: 'var(--color-board-dark)',
+        border: '1px solid var(--color-board-dark-raised)',
         borderRadius: 'var(--radius-xl)',
         padding: 'var(--space-xl)',
-        color: '#FAF7F2',
-        boxShadow: '0 16px 40px rgba(0, 0, 0, 0.5)',
+        color: 'var(--color-on-board-dark)',
+        boxShadow: 'var(--shadow-elevated)',
         marginBottom: 'var(--space-xl)',
       }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <span style={{ fontSize: '1.4rem' }}>🤖</span>
+          <span style={{ fontSize: 'var(--text-xl)' }}>🤖</span>
           <div>
-            <div style={{ fontWeight: 800, fontSize: '1.1rem', color: '#FAF7F2' }}>
+            <div style={{ fontWeight: 700, fontSize: 'var(--text-base)', color: 'var(--color-on-board-dark)' }}>
               Yatra AI Itinerary Co-Editor
             </div>
-            <div style={{ fontSize: '0.75rem', color: '#C88E44', fontWeight: 600 }}>
+            <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-on-board-dark-muted)', fontWeight: 600 }}>
               Grounded in Verified UT Tourism Knowledge • Preview Before Applying
             </div>
           </div>
@@ -100,7 +100,7 @@ export function YatraAiItineraryEditor({
           <button
             onClick={onClose}
             className="btn btn-sm btn-ghost"
-            style={{ color: '#FAF7F2', borderRadius: '50%', width: '32px', height: '32px', padding: 0 }}
+            style={{ background: 'transparent', color: 'var(--color-on-board-dark)', borderRadius: '50%', width: '32px', height: '32px', padding: 0 }}
           >
             ✕
           </button>
@@ -122,13 +122,12 @@ export function YatraAiItineraryEditor({
           placeholder="E.g. Make this trip more relaxed, add photography stops, reduce travel..."
           style={{
             flex: 1,
-            background: 'rgba(255, 255, 255, 0.08)',
-            border: '1px solid rgba(200, 142, 68, 0.4)',
+            background: 'var(--color-board-dark-raised)',
+            border: '1px solid color-mix(in srgb, var(--color-on-board-dark) 35%, transparent)',
             borderRadius: 'var(--radius-pill)',
             padding: '10px 18px',
-            color: '#FAF7F2',
-            fontSize: '0.9rem',
-            outline: 'none',
+            color: 'var(--color-on-board-dark)',
+            fontSize: 'var(--text-sm)',
           }}
         />
         <button
@@ -136,9 +135,11 @@ export function YatraAiItineraryEditor({
           disabled={isProcessing || !prompt.trim()}
           className="btn btn-primary"
           style={{
-            background: '#C88E44',
-            borderColor: '#C88E44',
-            color: '#ffffff',
+            ...(proposal && {
+              background: 'var(--color-board-dark-raised)',
+              color: 'var(--color-on-board-dark)',
+              border: '1px solid color-mix(in srgb, var(--color-on-board-dark) 35%, transparent)',
+            }),
             fontWeight: 700,
             borderRadius: 'var(--radius-pill)',
             padding: '10px 20px',
@@ -160,12 +161,12 @@ export function YatraAiItineraryEditor({
               handleProcessAiEdit(qp);
             }}
             style={{
-              background: 'rgba(255, 255, 255, 0.05)',
-              border: '1px solid rgba(255, 255, 255, 0.2)',
+              background: 'var(--color-board-dark-raised)',
+              border: '1px solid color-mix(in srgb, var(--color-on-board-dark) 20%, transparent)',
               borderRadius: '9999px',
               padding: '4px 12px',
-              fontSize: '0.75rem',
-              color: 'rgba(255, 255, 255, 0.85)',
+              fontSize: 'var(--text-xs)',
+              color: 'var(--color-on-board-dark)',
               cursor: 'pointer',
               transition: 'all 0.2s',
             }}
@@ -179,21 +180,21 @@ export function YatraAiItineraryEditor({
       {proposal && (
         <div
           style={{
-            background: 'rgba(0, 0, 0, 0.4)',
+            background: 'var(--color-board-dark-raised)',
             borderRadius: 'var(--radius-lg)',
             padding: '16px',
-            border: '1px solid rgba(200, 142, 68, 0.6)',
+            border: '1px solid color-mix(in srgb, var(--color-on-board-dark) 20%, transparent)',
             marginTop: '12px',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '10px' }}>
-            <span style={{ color: '#eab308', fontWeight: 800 }}>⚡ PROPOSED CHANGES PREVIEW</span>
-            <span className="badge badge-warning" style={{ fontSize: '0.7rem', marginLeft: 'auto' }}>
+            <span style={{ color: 'var(--color-on-image-accent)', fontWeight: 700 }}>⚡ PROPOSED CHANGES PREVIEW</span>
+            <span className="badge badge-warning" style={{ fontSize: 'var(--text-xs)', marginLeft: 'auto' }}>
               Requires Confirmation
             </span>
           </div>
 
-          <p style={{ fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.9)', marginBottom: '12px' }}>
+          <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-on-board-dark)', marginBottom: '12px' }}>
             {proposal.summary}
           </p>
 
@@ -202,15 +203,14 @@ export function YatraAiItineraryEditor({
               <div
                 key={i}
                 style={{
-                  background: 'rgba(255, 255, 255, 0.06)',
+                  background: 'var(--color-board-dark)',
                   padding: '8px 12px',
                   borderRadius: '8px',
-                  borderLeft: '3px solid #C88E44',
-                  fontSize: '0.825rem',
+                  fontSize: 'var(--text-xs)',
                 }}
               >
-                <div style={{ fontWeight: 700, color: '#FAF7F2' }}>{c.description}</div>
-                <div style={{ fontSize: '0.75rem', color: '#C88E44', marginTop: '2px' }}>
+                <div style={{ fontWeight: 700, color: 'var(--color-on-board-dark)' }}>{c.description}</div>
+                <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-on-board-dark-muted)', marginTop: '2px' }}>
                   Impact: {c.impact}
                 </div>
               </div>
@@ -223,7 +223,7 @@ export function YatraAiItineraryEditor({
               type="button"
               onClick={() => setProposal(null)}
               className="btn btn-sm btn-ghost"
-              style={{ color: 'rgba(255, 255, 255, 0.7)' }}
+              style={{ background: 'transparent', color: 'var(--color-on-board-dark-muted)' }}
             >
               Discard
             </button>
@@ -232,9 +232,6 @@ export function YatraAiItineraryEditor({
               onClick={handleConfirm}
               className="btn btn-sm btn-primary"
               style={{
-                background: '#16a34a',
-                borderColor: '#16a34a',
-                color: '#ffffff',
                 fontWeight: 700,
                 padding: '8px 18px',
               }}

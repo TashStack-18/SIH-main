@@ -100,14 +100,13 @@ export function YatraAiConversation({
               height: '10px',
               borderRadius: '50%',
               background: 'var(--color-success)',
-              boxShadow: '0 0 0 3px rgba(22, 163, 74, 0.2)',
             }}
           />
           <div>
-            <div style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--color-text-primary)' }}>
+            <div style={{ fontWeight: 700, fontSize: 'var(--text-sm)', color: 'var(--color-text-primary)' }}>
               YATRA AI
             </div>
-            <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
+            <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)' }}>
               Your intelligent travel companion • Ready
             </div>
           </div>
@@ -117,7 +116,7 @@ export function YatraAiConversation({
           type="button"
           onClick={onClearChat}
           className="btn btn-sm btn-ghost"
-          style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', padding: '4px 8px' }}
+          style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)', padding: '4px 8px' }}
           title="Start fresh conversation"
         >
           + New Chat
@@ -147,10 +146,10 @@ export function YatraAiConversation({
               marginBottom: '4px',
             }}
           >
-            <h2 className="font-serif" style={{ fontSize: '1.25rem', color: 'var(--color-text-primary)', margin: '0 0 6px' }}>
+            <h2 className="font-serif" style={{ fontSize: 'var(--text-lg)', color: 'var(--color-text-primary)', margin: '0 0 6px' }}>
               Plan your next journey.
             </h2>
-            <p style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', margin: '0 0 14px', lineHeight: 1.5 }}>
+            <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', margin: '0 0 14px', lineHeight: 1.5 }}>
               Ask me anything about India&apos;s 8 Union Territories — from itinerary pacing and permits to live weather telemetry.
             </p>
 
@@ -165,7 +164,7 @@ export function YatraAiConversation({
                     border: '1px solid var(--color-border-subtle)',
                     borderRadius: '9999px',
                     padding: '6px 12px',
-                    fontSize: '0.775rem',
+                    fontSize: 'var(--text-xs)',
                     fontWeight: 600,
                     color: 'var(--color-text-primary)',
                     cursor: 'pointer',
@@ -197,7 +196,7 @@ export function YatraAiConversation({
               {/* Message Header */}
               <div
                 style={{
-                  fontSize: '0.725rem',
+                  fontSize: 'var(--text-xs)',
                   fontWeight: 600,
                   color: 'var(--color-text-muted)',
                   alignSelf: isUser ? 'flex-end' : 'flex-start',
@@ -211,11 +210,11 @@ export function YatraAiConversation({
               <div
                 style={{
                   background: isUser ? 'var(--color-primary)' : 'var(--color-bg-surface-elevated)',
-                  color: isUser ? 'var(--color-text-inverse)' : 'var(--color-text-primary)',
+                  color: isUser ? 'var(--color-on-primary)' : 'var(--color-text-primary)',
                   padding: '14px 18px',
                   borderRadius: 'var(--radius-lg)',
                   border: isUser ? 'none' : '1px solid var(--color-border-subtle)',
-                  fontSize: '0.9rem',
+                  fontSize: 'var(--text-sm)',
                   lineHeight: 1.55,
                   whiteSpace: 'pre-line',
                 }}
@@ -231,7 +230,7 @@ export function YatraAiConversation({
                     border: '1px solid var(--color-border-subtle)',
                     borderRadius: '8px',
                     padding: '6px 12px',
-                    fontSize: '0.75rem',
+                    fontSize: 'var(--text-xs)',
                     color: 'var(--color-text-muted)',
                     display: 'flex',
                     alignItems: 'center',
@@ -249,7 +248,7 @@ export function YatraAiConversation({
                       style={{
                         color: 'var(--color-accent)',
                         textDecoration: 'none',
-                        fontWeight: 700,
+                        fontWeight: 600,
                       }}
                     >
                       ✓ {cite.title} ↗
@@ -274,10 +273,10 @@ export function YatraAiConversation({
                   }}
                 >
                   <div>
-                    <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--color-accent)', textTransform: 'uppercase' }}>
+                    <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--color-accent)' }}>
                       Suggested Action
                     </div>
-                    <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-text-primary)' }}>
+                    <div style={{ fontSize: 'var(--text-sm)', fontWeight: 700, color: 'var(--color-text-primary)' }}>
                       {msg.actionProposal.title}
                     </div>
                   </div>
@@ -318,7 +317,7 @@ export function YatraAiConversation({
                 animation: 'pulse 1.5s infinite',
               }}
             />
-            <span style={{ fontSize: '0.825rem', color: 'var(--color-text-secondary)', fontStyle: 'italic' }}>
+            <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-secondary)' }}>
               Searching verified records across 8 Union Territories…
             </span>
           </div>
@@ -354,7 +353,7 @@ export function YatraAiConversation({
               border: '1px solid var(--color-border-subtle)',
               borderRadius: 'var(--radius-lg)',
               padding: '10px 14px',
-              fontSize: '0.875rem',
+              fontSize: 'var(--text-sm)',
               color: 'var(--color-text-primary)',
               resize: 'none',
               outline: 'none',

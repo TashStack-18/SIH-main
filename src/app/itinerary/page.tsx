@@ -590,10 +590,10 @@ function ItineraryContent() {
     return (
       <main className="container section-spacing" role="main" style={{ maxWidth: '1280px', margin: '0 auto', paddingTop: "1.5rem" }}>
         <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-          <h1 className="font-serif" style={{ fontSize: 'clamp(1.9rem, 4vw, 2.8rem)', color: 'var(--color-text-primary, #ffffff)', margin: '8px 0 12px' }}>
+          <h1 className="font-serif" style={{ margin: '8px 0 12px' }}>
             Choose a destination to start planning
           </h1>
-          <p style={{ color: 'var(--color-text-secondary, #94a3b8)', fontSize: '1.05rem', maxWidth: '680px', margin: '0 auto 28px' }}>
+          <p style={{ color: 'var(--color-text-secondary)', fontSize: 'var(--text-base)', maxWidth: '680px', margin: '0 auto 28px' }}>
             Select any of the 8 Union Territories and Dishaara will shape the journey around it.
           </p>
         </div>
@@ -631,22 +631,22 @@ function ItineraryContent() {
     return (
       <main className="container section-spacing" role="main" style={{ maxWidth: '640px', margin: '0 auto', display: 'flex', flexDirection: 'column', minHeight: '60vh', justifyContent: 'center', paddingTop: "1.5rem" }}>
         <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-          <h2 className="font-serif" style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', color: '#0f172a', margin: '0 0 4px', letterSpacing: '-0.01em' }}>
+          <h2 className="font-serif" style={{ margin: '0 0 4px' }}>
             {selectedUt.name}
           </h2>
-          <div style={{ fontSize: '0.9rem', color: '#475569' }}>
+          <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)' }}>
             Configure your journey preferences below
           </div>
         </div>
 
         <div style={{
-          background: '#ffffff',
-          border: '1px solid #e2e8f0',
+          background: 'var(--color-bg-surface)',
+          border: '1px solid var(--color-border-subtle)',
           borderRadius: 'var(--radius-xl, 16px)',
           padding: 'clamp(24px, 5vw, 40px)',
-          boxShadow: '0 4px 6px rgba(0,0,0,0.05)',
+          boxShadow: 'var(--shadow-card)',
         }}>
-          <div style={{ fontSize: '0.8rem', textTransform: 'uppercase', color: '#64748b', fontWeight: 700, letterSpacing: '0.08em', marginBottom: '24px', textAlign: 'center' }}>
+          <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)', fontWeight: 700, marginBottom: '24px', textAlign: 'center' }}>
             JOURNEY DETAILS
           </div>
 
@@ -654,25 +654,25 @@ function ItineraryContent() {
 
             {/* Trip Duration Stepper */}
             <div>
-              <div style={{ fontSize: '0.9rem', color: '#1e293b', fontWeight: 600, marginBottom: '12px' }}>
+              <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-primary)', fontWeight: 600, marginBottom: '12px' }}>
                 Trip duration
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '8px 12px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'var(--color-bg-surface-elevated)', border: '1px solid var(--color-border-subtle)', borderRadius: '12px', padding: '8px 12px' }}>
                 <button
                   type="button"
                   aria-label="Decrease trip duration"
                   onClick={() => setSelectedDuration(Math.max(1, selectedDuration - 1))}
-                  style={{ width: '40px', height: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'transparent', border: 'none', color: '#0f172a', cursor: 'pointer', fontSize: '1.4rem' }}>
+                  style={{ width: '40px', height: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'transparent', border: 'none', color: 'var(--color-text-primary)', cursor: 'pointer', fontSize: 'var(--text-xl)' }}>
                   −
                 </button>
-                <span style={{ fontWeight: 600, color: '#0f172a', fontSize: '1.05rem', width: '100px', textAlign: 'center' }}>
+                <span style={{ fontWeight: 600, color: 'var(--color-text-primary)', fontSize: 'var(--text-base)', width: '100px', textAlign: 'center' }}>
                   {selectedDuration} {selectedDuration === 1 ? 'day' : 'days'}
                 </span>
                 <button
                   type="button"
                   aria-label="Increase trip duration"
                   onClick={() => setSelectedDuration(Math.min(30, selectedDuration + 1))}
-                  style={{ width: '40px', height: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'transparent', border: 'none', color: '#0f172a', cursor: 'pointer', fontSize: '1.4rem' }}>
+                  style={{ width: '40px', height: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'transparent', border: 'none', color: 'var(--color-text-primary)', cursor: 'pointer', fontSize: 'var(--text-xl)' }}>
                   +
                 </button>
               </div>
@@ -680,10 +680,10 @@ function ItineraryContent() {
 
             {/* Travel Pace */}
             <div>
-              <div style={{ fontSize: '0.9rem', color: '#1e293b', fontWeight: 600, marginBottom: '12px' }}>
+              <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-primary)', fontWeight: 600, marginBottom: '12px' }}>
                 Travel pace
               </div>
-              <div style={{ display: 'flex', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '4px' }}>
+              <div style={{ display: 'flex', background: 'var(--color-bg-surface-elevated)', border: '1px solid var(--color-border-subtle)', borderRadius: '12px', padding: '4px' }}>
                 {(['RELAXED', 'BALANCED', 'FAST-PACED'] as TravelStyle[]).map((st) => (
                   <button
                     key={st}
@@ -691,12 +691,12 @@ function ItineraryContent() {
                     onClick={() => setSelectedStyle(st)}
                     style={{
                       flex: 1,
-                      background: selectedStyle === st ? '#1e293b' : 'transparent',
-                      color: selectedStyle === st ? '#ffffff' : '#475569',
+                      background: selectedStyle === st ? 'var(--color-highlight)' : 'transparent',
+                      color: selectedStyle === st ? 'var(--color-on-highlight)' : 'var(--color-text-secondary)',
                       border: 'none',
                       borderRadius: '8px',
                       padding: '12px 4px',
-                      fontSize: '0.85rem',
+                      fontSize: 'var(--text-sm)',
                       fontWeight: 600,
                       cursor: 'pointer',
                       transition: 'all 0.2s ease',
@@ -710,25 +710,25 @@ function ItineraryContent() {
 
             {/* Travellers Stepper */}
             <div>
-              <div style={{ fontSize: '0.9rem', color: '#1e293b', fontWeight: 600, marginBottom: '12px' }}>
+              <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-primary)', fontWeight: 600, marginBottom: '12px' }}>
                 Travellers
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '8px 12px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'var(--color-bg-surface-elevated)', border: '1px solid var(--color-border-subtle)', borderRadius: '12px', padding: '8px 12px' }}>
                 <button
                   type="button"
                   aria-label="Decrease travellers"
                   onClick={() => setSelectedTravellers(Math.max(1, selectedTravellers - 1))}
-                  style={{ width: '40px', height: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'transparent', border: 'none', color: '#0f172a', cursor: 'pointer', fontSize: '1.4rem' }}>
+                  style={{ width: '40px', height: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'transparent', border: 'none', color: 'var(--color-text-primary)', cursor: 'pointer', fontSize: 'var(--text-xl)' }}>
                   −
                 </button>
-                <span style={{ fontWeight: 600, color: '#0f172a', fontSize: '1.05rem', width: '120px', textAlign: 'center' }}>
+                <span style={{ fontWeight: 600, color: 'var(--color-text-primary)', fontSize: 'var(--text-base)', width: '120px', textAlign: 'center' }}>
                   {selectedTravellers} {selectedTravellers === 1 ? 'traveller' : 'travellers'}
                 </span>
                 <button
                   type="button"
                   aria-label="Increase travellers"
                   onClick={() => setSelectedTravellers(Math.min(15, selectedTravellers + 1))}
-                  style={{ width: '40px', height: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'transparent', border: 'none', color: '#0f172a', cursor: 'pointer', fontSize: '1.4rem' }}>
+                  style={{ width: '40px', height: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'transparent', border: 'none', color: 'var(--color-text-primary)', cursor: 'pointer', fontSize: 'var(--text-xl)' }}>
                   +
                 </button>
               </div>
@@ -741,7 +741,7 @@ function ItineraryContent() {
               type="button"
               onClick={handleBuildJourney}
               className="btn btn-primary"
-              style={{ width: '100%', padding: '16px', fontSize: '1.05rem', fontWeight: 600, letterSpacing: '0.05em' }}
+              style={{ width: '100%', padding: '16px', fontSize: 'var(--text-base)', fontWeight: 600 }}
             >
               BUILD MY JOURNEY &rarr;
             </button>
@@ -780,25 +780,25 @@ function ItineraryContent() {
       <div style={{ marginBottom: '40px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '20px' }}>
           <div>
-            <div style={{ fontSize: '0.85rem', textTransform: 'uppercase', color: '#C88E44', fontWeight: 800, letterSpacing: '0.08em', marginBottom: '8px' }}>
+            <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', fontWeight: 600, marginBottom: '8px' }}>
               {itinerary.territoryName}
             </div>
-            <h1 className="font-serif" style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#0f172a', margin: '0 0 8px', letterSpacing: '-0.01em' }}>
+            <h1 className="font-serif" style={{ margin: '0 0 8px' }}>
               {selectedDestination?.name || itinerary.days[0]?.items[0]?.title}
             </h1>
-            <div style={{ fontSize: '1.1rem', color: '#475569' }}>
+            <div style={{ fontSize: 'var(--text-base)', color: 'var(--color-text-secondary)' }}>
               {itinerary.durationDays}-Day {itinerary.travelStyle.toLowerCase().replace('-', ' ')} journey • {itinerary.travellers} {itinerary.travellers === 1 ? 'traveller' : 'travellers'}
             </div>
-            <div style={{ display: 'flex', gap: '16px', marginTop: '12px', fontSize: '0.85rem', color: '#64748b' }}>
+            <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', marginTop: '12px', fontSize: 'var(--text-sm)', color: 'var(--color-text-muted)', fontVariantNumeric: 'tabular-nums' }}>
               <div>
-                <strong style={{ color: '#0f172a' }}>Overall journey:</strong> ~{formatMins(totalJourneyMinutes)}
+                <strong style={{ color: 'var(--color-text-primary)' }}>Overall journey:</strong> ~{formatMins(totalJourneyMinutes)}
               </div>
               <div>
-                <strong style={{ color: '#0f172a' }}>Visit time:</strong> ~{formatMins(totalVisitMinutes)}
+                <strong style={{ color: 'var(--color-text-primary)' }}>Visit time:</strong> ~{formatMins(totalVisitMinutes)}
               </div>
               {totalTravelMinutes > 0 && (
                 <div>
-                  <strong style={{ color: '#0f172a' }}>Travel time:</strong> ~{formatMins(totalTravelMinutes)}
+                  <strong style={{ color: 'var(--color-text-primary)' }}>Travel time:</strong> ~{formatMins(totalTravelMinutes)}
                 </div>
               )}
             </div>
@@ -808,7 +808,7 @@ function ItineraryContent() {
               type="button"
               onClick={handleChangeDestination}
               className="btn btn-outline"
-              style={{ fontSize: '0.9rem', fontWeight: 600, borderColor: '#cbd5e1', color: '#0f172a', background: 'transparent' }}
+              style={{ fontSize: 'var(--text-sm)', fontWeight: 600, borderColor: 'var(--color-border-medium)', color: 'var(--color-text-primary)', background: 'transparent' }}
             >
               Start a new journey
             </button>
@@ -816,7 +816,7 @@ function ItineraryContent() {
               type="button"
               onClick={() => setShowAiEditor((prev) => !prev)}
               className="btn btn-outline"
-              style={{ fontSize: '0.9rem', fontWeight: 600, borderColor: '#cbd5e1', color: '#0f172a', background: 'transparent' }}
+              style={{ fontSize: 'var(--text-sm)', fontWeight: 600, borderColor: 'var(--color-border-medium)', color: 'var(--color-text-primary)', background: 'transparent' }}
             >
               Yatra AI
             </button>
@@ -824,11 +824,10 @@ function ItineraryContent() {
               onClick={() => setIsJourneyMode((prev) => !prev)}
               className="btn btn-primary"
               style={{
-                background: isJourneyMode ? '#10b981' : '#f59e0b',
-                borderColor: isJourneyMode ? '#10b981' : '#f59e0b',
-                color: '#ffffff',
+                background: isJourneyMode ? 'var(--color-primary)' : undefined,
+                color: isJourneyMode ? 'var(--color-on-primary)' : undefined,
                 fontWeight: 700,
-                fontSize: '0.85rem',
+                fontSize: 'var(--text-sm)',
               }}
             >
               {isJourneyMode ? '✓ Exit Journey Mode' : 'Start Live Journey'}
@@ -841,7 +840,7 @@ function ItineraryContent() {
           style={{
             marginTop: '18px',
             paddingTop: '14px',
-            borderTop: '1px solid #e2e8f0',
+            borderTop: '1px solid var(--color-border-subtle)',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -851,10 +850,10 @@ function ItineraryContent() {
         >
           {/* Duration Selector */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', color: '#94a3b8' }}>
+            <span style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--color-text-muted)' }}>
               Duration Scaling:
             </span>
-            <div style={{ display: 'flex', gap: '6px' }}>
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
               {[2, 3, 5, 7, 10].map((d) => (
                 <button
                   key={d}
@@ -862,7 +861,7 @@ function ItineraryContent() {
                   className={`btn btn-sm ${itinerary.durationDays === d ? 'btn-primary' : 'btn-outline'}`}
                   style={{
                     padding: '4px 10px',
-                    fontSize: '0.75rem',
+                    fontSize: 'var(--text-xs)',
                   }}
                 >
                   {d} Days
@@ -873,15 +872,15 @@ function ItineraryContent() {
 
           {/* Journey Completion Progress */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: '220px' }}>
-            <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#1e293b' }}>
+            <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--color-text-primary)', fontVariantNumeric: 'tabular-nums' }}>
               {completedCount} / {totalStopsCount} Stops ({progressPercent}%)
             </div>
-            <div style={{ flex: 1, height: '8px', background: 'rgba(200, 142, 68, 0.2)', borderRadius: '9999px', overflow: 'hidden' }}>
+            <div style={{ flex: 1, height: '8px', background: 'var(--color-bg-surface-alt)', borderRadius: '9999px', overflow: 'hidden' }}>
               <div
                 style={{
                   width: `${progressPercent}%`,
                   height: '100%',
-                  background: '#10b981',
+                  background: 'var(--color-highlight)',
                   transition: 'width 0.4s ease',
                 }}
               />
@@ -894,23 +893,22 @@ function ItineraryContent() {
       {feasibility && (
         <div
           style={{
-            background: '#ffffff',
-            border: '1px solid #e2e8f0',
-            borderLeft: `4px solid ${feasibility.overallHealth === 'INFEASIBLE' ? '#ef4444' : feasibility.overallHealth === 'BUSY' ? '#f59e0b' : '#C88E44'}`,
-            borderRadius: '4px 8px 8px 4px',
+            background: 'var(--color-bg-surface)',
+            border: `1px solid ${feasibility.overallHealth === 'INFEASIBLE' ? 'var(--color-danger)' : feasibility.overallHealth.includes('BUSY') ? 'var(--color-warning)' : 'var(--color-success)'}`,
+            borderRadius: '8px',
             padding: '16px 20px',
             marginBottom: '32px',
             display: 'flex',
             alignItems: 'center',
             gap: '16px',
-            boxShadow: '0 2px 4px rgba(0,0,0,0.02)'
+            boxShadow: 'var(--shadow-subtle)'
           }}
         >
           <div>
-            <div style={{ fontSize: '0.8rem', fontWeight: 700, textTransform: 'uppercase', color: '#64748b', letterSpacing: '0.05em', marginBottom: '4px' }}>
+            <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--color-text-muted)', marginBottom: '4px' }}>
               JOURNEY CHECK • {feasibility.overallHealth}
             </div>
-            <div style={{ fontSize: '0.95rem', color: '#1e293b' }}>
+            <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-primary)' }}>
               {feasibility.headlineExplanation}
             </div>
           </div>
@@ -930,14 +928,14 @@ function ItineraryContent() {
                 marginBottom: '40px',
               }}
             >
-              <div style={{ marginBottom: '24px', paddingBottom: '16px', borderBottom: '1px solid #e2e8f0' }}>
-                <span style={{ color: '#C88E44', fontSize: '0.85rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              <div style={{ marginBottom: '24px', paddingBottom: '16px', borderBottom: '1px solid var(--color-border-subtle)' }}>
+                <span style={{ background: 'var(--color-highlight)', color: 'var(--color-on-highlight)', padding: '2px 8px', borderRadius: 'var(--radius-xs)', fontSize: 'var(--text-sm)', fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>
                   DAY {String(day.dayNumber).padStart(2, '0')}
                 </span>
-                <h3 className="font-serif" style={{ fontSize: '1.8rem', color: '#0f172a', margin: '8px 0 6px', letterSpacing: '-0.01em' }}>
+                <h3 className="font-serif" style={{ margin: '8px 0 6px' }}>
                   {day.title}
                 </h3>
-                <div style={{ fontSize: '0.95rem', color: '#475569', lineHeight: 1.6, maxWidth: '600px' }}>
+                <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', lineHeight: 1.6, maxWidth: '600px' }}>
                   {day.summary}
                 </div>
               </div>
@@ -961,13 +959,13 @@ function ItineraryContent() {
                         padding: '24px 0',
                         cursor: 'pointer',
                         transition: 'opacity 0.2s ease',
-                        borderBottom: '1px solid #f1f5f9',
-                        opacity: isActive ? 1 : 0.6
+                        borderBottom: '1px solid var(--color-border-subtle)',
+                        opacity: isActive ? 1 : 0.85
                       }}
                     >
                       <div style={{ display: 'flex', gap: '20px' }}>
                         <div style={{ minWidth: '85px', paddingTop: '4px' }}>
-                          <span style={{ fontSize: '0.85rem', color: isActive ? '#C88E44' : '#64748b', fontWeight: 700 }}>
+                          <span style={{ fontSize: 'var(--text-sm)', color: isActive ? 'var(--color-on-highlight)' : 'var(--color-text-secondary)', background: isActive ? 'var(--color-highlight)' : 'transparent', padding: '2px 6px', borderRadius: 'var(--radius-xs)', fontWeight: 700, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
                             {item.time}
                           </span>
                         </div>
@@ -975,34 +973,33 @@ function ItineraryContent() {
                         <div style={{ flex: 1 }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
                             <div style={{
-                              fontSize: '0.7rem',
-                              color: '#64748b',
-                              textTransform: 'uppercase',
+                              fontSize: 'var(--text-xs)',
+                              color: 'var(--color-text-secondary)',
                               fontWeight: 700,
-                              letterSpacing: '0.05em'
                             }}>
                               {item.type}
                             </div>
                           </div>
 
                           <div style={{
-                            fontWeight: isPrimary ? 800 : 600,
-                            fontSize: isPrimary ? '1.25rem' : '1.05rem',
-                            color: '#0f172a',
+                            fontWeight: isPrimary ? 700 : 600,
+                            fontSize: isPrimary ? 'var(--text-lg)' : 'var(--text-base)',
+                            color: 'var(--color-text-primary)',
                             marginBottom: '8px',
-                            fontFamily: isPrimary ? 'var(--font-serif)' : 'inherit'
+                            fontFamily: isPrimary ? 'var(--font-family-display)' : 'inherit',
+                            fontStretch: isPrimary ? 'var(--display-stretch)' : undefined
                           }}>
                             {item.title}
                           </div>
 
                           {item.notes && (
-                            <div style={{ fontSize: '0.9rem', color: '#475569', lineHeight: 1.6 }}>
+                            <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
                               {item.notes}
                             </div>
                           )}
                           {destData?.weather?.bestTime && (
-                            <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '8px' }}>
-                              <strong style={{ color: '#475569' }}>Best time to visit:</strong> {destData.weather.bestTime}
+                            <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-secondary)', marginTop: '8px' }}>
+                              <strong style={{ color: 'var(--color-text-primary)' }}>Best time to visit:</strong> {destData.weather.bestTime}
                             </div>
                           )}
                         </div>
@@ -1010,11 +1007,11 @@ function ItineraryContent() {
 
                       {nextSegment && (
                         <div style={{ paddingLeft: '105px', marginTop: '16px', marginBottom: '-8px' }}>
-                          <div style={{ borderLeft: '2px dashed #cbd5e1', paddingLeft: '16px', paddingBottom: '8px', paddingTop: '8px' }}>
-                            <div style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 600 }}>
+                          <div style={{ borderLeft: '2px dashed var(--color-border-medium)', paddingLeft: '16px', paddingBottom: '8px', paddingTop: '8px' }}>
+                            <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-secondary)', fontWeight: 600 }}>
                               ↓ Recommended transport: {routeResult?.mode === 'driving' ? 'Cab / Auto' : routeResult?.mode === 'walking' ? 'Walk' : 'Transit'}
                             </div>
-                            <div style={{ fontSize: '0.75rem', color: '#64748b' }}>
+                            <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-secondary)' }}>
                               Approx. travel: {formatMins(nextSegment.durationSeconds / 60)} ({ (nextSegment.distanceMeters / 1000).toFixed(1) } km)
                             </div>
                           </div>
@@ -1028,8 +1025,8 @@ function ItineraryContent() {
           ))}
 
           {detourRecommendations.length > 0 && (
-            <div style={{ marginTop: '20px', padding: '32px 0', borderTop: '1px solid #e2e8f0' }}>
-              <div style={{ fontSize: '0.85rem', textTransform: 'uppercase', fontWeight: 800, color: '#C88E44', letterSpacing: '0.05em', marginBottom: '16px' }}>
+            <div style={{ marginTop: '20px', padding: '32px 0', borderTop: '1px solid var(--color-border-subtle)' }}>
+              <div style={{ fontSize: 'var(--text-sm)', fontWeight: 700, color: 'var(--color-text-primary)', marginBottom: '16px' }}>
                 ALONG YOUR ROUTE RECOMMENDATIONS
               </div>
 
@@ -1043,14 +1040,14 @@ function ItineraryContent() {
                        alignItems: 'center',
                        gap: '10px',
                        padding: '12px 0',
-                       borderBottom: '1px solid #f1f5f9'
+                       borderBottom: '1px solid var(--color-border-subtle)'
                      }}
                   >
                     <div>
-                      <div style={{ fontWeight: 600, fontSize: '0.95rem', color: '#1e293b' }}>
+                      <div style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'var(--color-text-primary)' }}>
                         {rec.candidateDestination.name}
                       </div>
-                      <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '2px' }}>
+                      <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)', marginTop: '2px' }}>
                         {rec.detourDisplay} (+{rec.addedDistanceKm} km)
                       </div>
                     </div>
@@ -1061,9 +1058,9 @@ function ItineraryContent() {
                       style={{
                         background: 'transparent',
                         border: 'none',
-                        color: '#C88E44',
+                        color: 'var(--color-accent)',
                         fontWeight: 600,
-                        fontSize: '0.85rem',
+                        fontSize: 'var(--text-sm)',
                         cursor: 'pointer',
                         padding: '4px 8px'
                       }}
@@ -1079,7 +1076,7 @@ function ItineraryContent() {
 
         {/* Right Column: Persistent Unified BharatMap */}
         <div style={{ position: 'sticky', top: '24px', zIndex: 10 }}>
-          <div style={{ borderRadius: '16px', overflow: 'hidden', border: '1px solid #e2e8f0', background: '#e2e8f0' }}>
+          <div style={{ borderRadius: '16px', overflow: 'hidden', border: '1px solid var(--color-border-subtle)', background: 'var(--color-bg-surface-alt)' }}>
             <BharatMap
               stops={mapStops}
               routeResult={routeResult}
@@ -1105,7 +1102,7 @@ function ItineraryContent() {
 
           {/* Official Booking Providers Section */}
           <div style={{ marginTop: '32px' }}>
-            <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', fontWeight: 800, color: '#64748b', letterSpacing: '0.05em', marginBottom: '12px' }}>
+            <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--color-text-muted)', marginBottom: '12px' }}>
               BOOKING & OFFICIAL LINKS
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -1116,8 +1113,8 @@ function ItineraryContent() {
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{
-                    fontSize: '0.9rem',
-                    color: '#0f172a',
+                    fontSize: 'var(--text-sm)',
+                    color: 'var(--color-accent)',
                     textDecoration: 'none',
                     display: 'flex',
                     alignItems: 'center',
@@ -1126,11 +1123,11 @@ function ItineraryContent() {
                     fontWeight: 500
                   }}
                 >
-                  {p.name} <span style={{ opacity: 0.5, fontSize: '0.8rem' }}>↗</span>
+                  {p.name} <span style={{ fontSize: 'var(--text-xs)' }}>↗</span>
                 </a>
               ))}
               {VERIFIED_BOOKING_PROVIDERS.filter((p) => p.territoryCoverage?.includes(itinerary.territoryId as any)).length === 0 && (
-                <div style={{ fontSize: '0.85rem', color: '#64748b' }}>No official providers listed for this route.</div>
+                <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-muted)' }}>No official providers listed for this route.</div>
               )}
             </div>
           </div>
@@ -1156,7 +1153,7 @@ export default function ItineraryPage() {
     <Suspense
       fallback={
         <div className="container section-spacing" style={{ textAlign: 'center', padding: '100px 0' }}>
-          <div style={{ color: '#C88E44', fontSize: '1.2rem', fontWeight: 700, fontFamily: 'var(--font-serif)' }}>
+          <div style={{ color: 'var(--color-text-primary)', fontSize: 'var(--text-lg)', fontWeight: 700, fontFamily: 'var(--font-family-display)', fontStretch: 'var(--display-stretch)' }}>
             Preparing Dishaara Itinerary...
           </div>
         </div>

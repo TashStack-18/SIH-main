@@ -142,9 +142,9 @@ export function FloatingYatraAI() {
           <h4
             key={idx}
             style={{
-              fontSize: "0.95rem",
+              fontSize: "var(--text-sm)",
               fontWeight: 700,
-              color: "var(--color-text-primary)",
+              color: "inherit",
               margin: "8px 0 4px 0",
             }}
           >
@@ -157,9 +157,9 @@ export function FloatingYatraAI() {
           <h3
             key={idx}
             style={{
-              fontSize: "1.05rem",
+              fontSize: "var(--text-base)",
               fontWeight: 700,
-              color: "var(--color-text-primary)",
+              color: "inherit",
               margin: "10px 0 6px 0",
             }}
           >
@@ -194,7 +194,7 @@ export function FloatingYatraAI() {
               lineHeight: 1.5,
             }}
           >
-            <span style={{ color: "var(--color-accent, #FF9933)" }}>•</span>
+            <span style={{ color: "var(--color-text-muted)" }}>•</span>
             <span>{formatBoldAndCode(text)}</span>
           </div>
         );
@@ -234,7 +234,7 @@ export function FloatingYatraAI() {
     return parts.map((part, i) => {
       if (part.startsWith("**") && part.endsWith("**")) {
         return (
-          <strong key={i} style={{ fontWeight: 700, color: "var(--color-text-primary)" }}>
+          <strong key={i} style={{ fontWeight: 700 }}>
             {part.slice(2, -2)}
           </strong>
         );
@@ -244,12 +244,12 @@ export function FloatingYatraAI() {
           <code
             key={i}
             style={{
-              background: "rgba(0, 0, 0, 0.06)",
+              background: "color-mix(in srgb, var(--color-text-primary) 8%, transparent)",
               padding: "2px 5px",
               borderRadius: "4px",
-              fontSize: "0.825em",
-              fontFamily: "monospace",
-              color: "var(--color-accent, #B45309)",
+              fontSize: "0.9em",
+              fontVariantNumeric: "tabular-nums",
+              color: "inherit",
             }}
           >
             {part.slice(1, -1)}
@@ -283,26 +283,23 @@ export function FloatingYatraAI() {
             height: "56px",
             padding: isOpen ? "0 18px" : "0 22px",
             borderRadius: "32px",
-            background: "linear-gradient(135deg, #1C1917 0%, #292524 100%)",
-            color: "#FFFFFF",
-            border: "1.5px solid rgba(255, 153, 51, 0.4)",
+            background: "var(--color-board-dark)",
+            color: "var(--color-on-board-dark)",
+            border: "1.5px solid color-mix(in srgb, var(--color-on-board-dark) 18%, transparent)",
             display: "flex",
             alignItems: "center",
             gap: "10px",
-            fontSize: "15px",
+            fontSize: "var(--text-sm)",
             fontWeight: 700,
-            letterSpacing: "0.02em",
-            boxShadow: isOpen
-              ? "0 8px 24px rgba(0, 0, 0, 0.35)"
-              : "0 6px 20px rgba(0, 0, 0, 0.25), 0 0 16px rgba(255, 153, 51, 0.2)",
+            boxShadow: "var(--shadow-elevated)",
             cursor: "pointer",
             transition: "all 0.25s cubic-bezier(0.16, 1, 0.3, 1)",
           }}
         >
           {isOpen ? (
             <>
-              <span style={{ fontSize: "16px", color: "#FF9933" }}>✕</span>
-              <span style={{ fontSize: "14px" }}>Close</span>
+              <span style={{ fontSize: "var(--text-base)", color: "var(--color-on-image-accent)" }}>✕</span>
+              <span style={{ fontSize: "var(--text-sm)" }}>Close</span>
             </>
           ) : (
             <>
@@ -314,10 +311,9 @@ export function FloatingYatraAI() {
                   width: "26px",
                   height: "26px",
                   borderRadius: "50%",
-                  background: "linear-gradient(135deg, #FF9933 0%, #E65100 100%)",
-                  color: "#FFFFFF",
-                  fontSize: "14px",
-                  boxShadow: "0 0 8px rgba(255, 153, 51, 0.5)",
+                  background: "var(--color-highlight)",
+                  color: "var(--color-on-highlight)",
+                  fontSize: "var(--text-sm)",
                 }}
               >
                 ✦
@@ -343,9 +339,9 @@ export function FloatingYatraAI() {
             maxWidth: "calc(100vw - 32px)",
             height: "590px",
             maxHeight: "calc(100vh - 110px)",
-            backgroundColor: "var(--color-bg-surface, #FFFFFF)",
+            backgroundColor: "var(--color-bg-surface)",
             borderRadius: "20px",
-            boxShadow: "0 20px 48px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(0, 0, 0, 0.08)",
+            boxShadow: "var(--shadow-modal), 0 0 0 1px var(--color-border-subtle)",
             display: "flex",
             flexDirection: "column",
             overflow: "hidden",
@@ -357,12 +353,12 @@ export function FloatingYatraAI() {
           <div
             style={{
               padding: "14px 18px",
-              background: "linear-gradient(to right, #1C1917, #292524)",
-              color: "#FFFFFF",
+              background: "var(--color-board-dark)",
+              color: "var(--color-on-board-dark)",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
+              borderBottom: "1px solid color-mix(in srgb, var(--color-on-board-dark) 12%, transparent)",
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
@@ -371,20 +367,19 @@ export function FloatingYatraAI() {
                   width: "32px",
                   height: "32px",
                   borderRadius: "50%",
-                  background: "linear-gradient(135deg, #FF9933, #138808)",
+                  background: "var(--color-highlight)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  color: "#FFFFFF",
-                  fontSize: "16px",
-                  fontWeight: 800,
-                  boxShadow: "0 0 10px rgba(255, 153, 51, 0.4)",
+                  color: "var(--color-on-highlight)",
+                  fontSize: "var(--text-base)",
+                  fontWeight: 700,
                 }}
               >
                 ✦
               </div>
               <div>
-                <div style={{ fontWeight: 800, fontSize: "1rem", letterSpacing: "0.01em" }}>
+                <div style={{ fontWeight: 700, fontSize: "var(--text-base)" }}>
                   Yatra AI
                 </div>
               </div>
@@ -397,12 +392,12 @@ export function FloatingYatraAI() {
                 onClick={handleClearChat}
                 title="Start new conversation"
                 style={{
-                  background: "rgba(255, 255, 255, 0.1)",
+                  background: "color-mix(in srgb, var(--color-on-board-dark) 12%, transparent)",
                   border: "none",
-                  color: "#D6D3D1",
+                  color: "var(--color-on-board-dark-muted)",
                   borderRadius: "6px",
                   padding: "4px 8px",
-                  fontSize: "0.75rem",
+                  fontSize: "var(--text-xs)",
                   cursor: "pointer",
                 }}
               >
@@ -418,8 +413,8 @@ export function FloatingYatraAI() {
                 style={{
                   background: "transparent",
                   border: "none",
-                  color: "#D6D3D1",
-                  fontSize: "18px",
+                  color: "var(--color-on-board-dark-muted)",
+                  fontSize: "var(--text-base)",
                   cursor: "pointer",
                   padding: "4px 6px",
                   lineHeight: 1,
@@ -439,7 +434,7 @@ export function FloatingYatraAI() {
               display: "flex",
               flexDirection: "column",
               gap: "12px",
-              backgroundColor: "var(--color-bg-canvas, #F9F9F6)",
+              backgroundColor: "var(--color-bg-canvas)",
             }}
           >
             {/* Render Messages */}
@@ -459,9 +454,9 @@ export function FloatingYatraAI() {
                   {/* Timestamp header */}
                   <div
                     style={{
-                      fontSize: "0.68rem",
+                      fontSize: "var(--text-xs)",
                       fontWeight: 600,
-                      color: "var(--color-text-muted, #A8A29E)",
+                      color: "var(--color-text-muted)",
                       alignSelf: isUser ? "flex-end" : "flex-start",
                       padding: "0 4px",
                     }}
@@ -472,13 +467,13 @@ export function FloatingYatraAI() {
                   {/* Message Bubble */}
                   <div
                     style={{
-                      backgroundColor: isUser ? "var(--color-primary, #1C1917)" : "var(--color-bg-surface, #FFFFFF)",
-                      color: isUser ? "#FFFFFF" : "var(--color-text-primary, #1C1917)",
+                      backgroundColor: isUser ? "var(--color-primary)" : "var(--color-bg-surface-elevated)",
+                      color: isUser ? "var(--color-on-primary)" : "var(--color-text-primary)",
                       padding: "12px 15px",
                       borderRadius: isUser ? "16px 16px 4px 16px" : "16px 16px 16px 4px",
-                      border: isUser ? "none" : "1px solid var(--color-border-subtle, rgba(0, 0, 0, 0.08))",
-                      fontSize: "0.875rem",
-                      boxShadow: isUser ? "0 2px 8px rgba(0,0,0,0.15)" : "0 2px 8px rgba(0,0,0,0.04)",
+                      border: isUser ? "none" : "1px solid var(--color-border-subtle)",
+                      fontSize: "var(--text-sm)",
+                      boxShadow: "var(--shadow-subtle)",
                     }}
                   >
                     {renderMessageContent(msg.content)}
@@ -488,8 +483,8 @@ export function FloatingYatraAI() {
                   {msg.citations && msg.citations.length > 0 && (
                     <div
                       style={{
-                        fontSize: "0.72rem",
-                        color: "var(--color-text-muted, #78716C)",
+                        fontSize: "var(--text-xs)",
+                        color: "var(--color-text-muted)",
                         display: "flex",
                         alignItems: "center",
                         gap: "5px",
@@ -497,7 +492,7 @@ export function FloatingYatraAI() {
                         padding: "2px 4px",
                       }}
                     >
-                      <span style={{ fontWeight: 700, color: "var(--color-text-secondary, #57534E)" }}>
+                      <span style={{ fontWeight: 700, color: "var(--color-text-secondary)" }}>
                         Sources:
                       </span>
                       {msg.citations.slice(0, 2).map((cite, cIdx) => (
@@ -507,7 +502,7 @@ export function FloatingYatraAI() {
                           target="_blank"
                           rel="noopener noreferrer"
                           style={{
-                            color: "var(--color-accent, #B45309)",
+                            color: "var(--color-accent)",
                             textDecoration: "underline",
                             fontWeight: 600,
                           }}
@@ -526,15 +521,15 @@ export function FloatingYatraAI() {
               <div
                 style={{
                   alignSelf: "flex-start",
-                  background: "var(--color-bg-surface, #FFFFFF)",
+                  background: "var(--color-bg-surface-elevated)",
                   padding: "10px 14px",
                   borderRadius: "14px 14px 14px 4px",
-                  border: "1px solid var(--color-border-subtle, rgba(0,0,0,0.08))",
+                  border: "1px solid var(--color-border-subtle)",
                   display: "flex",
                   alignItems: "center",
                   gap: "8px",
-                  fontSize: "0.8rem",
-                  color: "var(--color-text-secondary, #78716C)",
+                  fontSize: "var(--text-xs)",
+                  color: "var(--color-text-secondary)",
                 }}
               >
                 <span className="yatra-thinking-spinner" />
@@ -549,8 +544,8 @@ export function FloatingYatraAI() {
           <div
             style={{
               padding: "10px 14px 12px 14px",
-              background: "var(--color-bg-surface, #FFFFFF)",
-              borderTop: "1px solid var(--color-border-subtle, rgba(0, 0, 0, 0.08))",
+              background: "var(--color-bg-surface)",
+              borderTop: "1px solid var(--color-border-subtle)",
             }}
           >
             <div
@@ -558,8 +553,8 @@ export function FloatingYatraAI() {
                 display: "flex",
                 alignItems: "flex-end",
                 gap: "8px",
-                background: "var(--color-bg-canvas, #F5F5F0)",
-                border: "1px solid var(--color-border-subtle, rgba(0, 0, 0, 0.12))",
+                background: "var(--color-bg-surface-elevated)",
+                border: "1px solid var(--color-border-medium)",
                 borderRadius: "12px",
                 padding: "6px 8px 6px 12px",
               }}
@@ -574,14 +569,16 @@ export function FloatingYatraAI() {
                 disabled={isThinking}
                 style={{
                   flex: 1,
+                  alignSelf: "center",
+                  overflowX: "hidden",
                   border: "none",
                   background: "transparent",
                   outline: "none",
                   resize: "none",
-                  fontSize: "0.875rem",
+                  fontSize: "var(--text-sm)",
                   lineHeight: 1.4,
                   maxHeight: "100px",
-                  color: "var(--color-text-primary, #1C1917)",
+                  color: "var(--color-text-primary)",
                   fontFamily: "inherit",
                 }}
               />
@@ -596,15 +593,15 @@ export function FloatingYatraAI() {
                   height: "34px",
                   borderRadius: "8px",
                   background: inputText.trim() && !isThinking
-                    ? "var(--color-accent, #FF9933)"
-                    : "rgba(0, 0, 0, 0.1)",
-                  color: inputText.trim() && !isThinking ? "#FFFFFF" : "#A8A29E",
+                    ? "var(--color-highlight)"
+                    : "var(--color-bg-surface-alt)",
+                  color: inputText.trim() && !isThinking ? "var(--color-on-highlight)" : "var(--color-text-muted)",
                   border: "none",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   cursor: inputText.trim() && !isThinking ? "pointer" : "not-allowed",
-                  fontSize: "14px",
+                  fontSize: "var(--text-sm)",
                   transition: "all 0.15s ease",
                   flexShrink: 0,
                 }}
@@ -620,8 +617,8 @@ export function FloatingYatraAI() {
       <style>{`
         .yatra-floating-fab:hover {
           transform: translateY(-2px);
-          border-color: #FF9933 !important;
-          box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), 0 0 20px rgba(255, 153, 51, 0.35) !important;
+          border-color: var(--color-highlight) !important;
+          box-shadow: var(--shadow-modal) !important;
         }
         @keyframes yatraChatSlideUp {
           from {
@@ -636,8 +633,8 @@ export function FloatingYatraAI() {
         .yatra-thinking-spinner {
           width: 14px;
           height: 14px;
-          border: 2px solid rgba(255, 153, 51, 0.25);
-          border-top-color: #FF9933;
+          border: 2px solid color-mix(in srgb, var(--color-accent) 25%, transparent);
+          border-top-color: var(--color-accent);
           border-radius: 50%;
           animation: yatraSpin 0.7s linear infinite;
         }

@@ -237,7 +237,7 @@ export function YatraAiWorkspace() {
           type="button"
           onClick={() => setMobileSheetOpen((prev) => !prev)}
           className="btn btn-sm btn-outline"
-          style={{ width: '100%', borderColor: '#C88E44', color: '#2D1B14', fontWeight: 700, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+          style={{ width: '100%', borderColor: 'var(--color-border-strong)', color: 'var(--color-text-primary)', fontWeight: 700, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
         >
           <span>📍 Travel Context Workspace: {travelContext.mode}</span>
           <span>{mobileSheetOpen ? 'Hide ▲' : 'Open ▼'}</span>
@@ -283,11 +283,11 @@ export function YatraAiWorkspace() {
           className="mobile-only"
           style={{
             marginTop: '16px',
-            background: '#ffffff',
+            background: 'var(--color-bg-surface)',
             borderRadius: 'var(--radius-xl)',
-            border: '1px solid #C88E44',
+            border: '1px solid var(--color-border-medium)',
             padding: '16px',
-            boxShadow: '0 12px 36px rgba(0,0,0,0.2)',
+            boxShadow: 'var(--shadow-elevated)',
           }}
         >
           <YatraAiTravelContext
