@@ -6,6 +6,8 @@
 /* Station-board system: near-black ink on signal yellow, clean white ground,
    coach blue for links. Red is reserved for emergency, green for verified/success. */
 :root {
+  color-scheme: light;
+
   /* Brand */
   --color-brand-primary: #141A24;        /* Ink */
   --color-brand-primary-hover: #2A3342;
@@ -240,6 +242,8 @@
    DARK THEME (CINEMATIC, MAP, & AI MODES)
    ========================================== */
 [data-theme="dark"] {
+  color-scheme: dark;
+
   --color-brand-primary: #F3F5F8;
   --color-brand-primary-hover: #FFFFFF;
   --color-brand-accent: #9DBBFF;
@@ -308,5 +312,3 @@
   --shadow-modal: 0 24px 70px rgba(0, 0, 0, 0.7);
 }
 
-/* Custom properties holding var() resolve where declared, so the aliases above
-   follow the theme because both blocks apply to the same element (html). */

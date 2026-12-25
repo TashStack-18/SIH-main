@@ -68,6 +68,15 @@ ul, ol {
   color: var(--color-on-highlight);
 }
 
+::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+textarea[rows="1"]::placeholder {
+  white-space: nowrap;
+}
+
 /* Accessible Focus Visible */
 :focus-visible {
   outline: 3px solid var(--color-accent);
@@ -109,7 +118,7 @@ ul, ol {
 }
 
 .font-handwriting {
-  font-family: var(--font-family-handwriting), 'Caveat', 'Kalam', cursive;
+  font-family: var(--font-family-handwriting);
 }
 
 /* --- STITCH HERITAGE SOUL UTILITIES --- */
@@ -1244,7 +1253,7 @@ h4 { font-size: 1.25rem; font-weight: 600; }
   bottom: 24px;
   right: 24px;
   z-index: var(--z-modal);
-  background: linear-gradient(135deg, var(--brand-navy-600) 0%, var(--brand-navy-800) 100%);
+  background: var(--color-board-dark);
   color: #ffffff;
   padding: 12px 20px;
   border-radius: var(--radius-pill);
@@ -1324,7 +1333,6 @@ h4 { font-size: 1.25rem; font-weight: 600; }
   margin-top: var(--space-xs);
   padding: 6px 10px;
   background: var(--color-official-bg);
-  border-left: 3px solid var(--color-primary);
   border-radius: 4px;
   font-size: var(--text-xs);
   color: var(--color-official-text);
