@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect, useRef, Suspense } from "react";
 import { formatLabel } from "@/src/lib/utils";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
+import { DoodleDefs, RoadTripDoodle, TerritoryDoodle, WhereNextDoodle } from "@/src/app/components/TravelDoodles";
 import { VERIFIED_TERRITORIES, VERIFIED_DESTINATIONS } from "@/src/lib/fixtures";
 
 function DestinationsContent() {
@@ -153,25 +154,38 @@ function DestinationsContent() {
 
   return (
     <main className="container section-spacing" role="main" style={{ paddingTop: "6rem" }}>
+      <DoodleDefs />
       {/* Top Header Section */}
       <div className="section-header" style={{ marginBottom: "var(--space-xl)" }}>
         {selectedTerritoryId && currentTerritory ? (
-          <div>
-            <h1 style={{ marginBottom: "8px" }}>
-              {currentTerritory.name}
-            </h1>
-            <p className="lead-text" style={{ maxWidth: "70ch" }}>
-              {currentTerritory.tagline} • Capital: {currentTerritory.capital}
-            </p>
+          <div className="doodle-header">
+            <div>
+              <h1 style={{ marginBottom: "8px" }}>
+                {currentTerritory.name}
+              </h1>
+              <p className="lead-text" style={{ maxWidth: "70ch" }}>
+                {currentTerritory.tagline} • Capital: {currentTerritory.capital}
+              </p>
+            </div>
+            <TerritoryDoodle id={currentTerritory.id} className="doodle-title-sticker" />
           </div>
         ) : (
-          <div>
-            <h1 style={{ marginBottom: "10px" }}>
-              Destinations Across the 8 UTs
-            </h1>
-            <p className="lead-text" style={{ maxWidth: "70ch" }}>
-              Browse verified destinations, ancient monasteries, high-altitude lakes, coral atolls, and UNESCO heritage monuments organized by Union Territory.
-            </p>
+          <div className="doodle-header">
+            <div>
+              <h1 style={{ marginBottom: "10px" }}>
+                Destinations Across the{" "}
+                <span className="doodle-underlined">
+                  8 UTs
+                  <svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M5 13C60 4 140 3 194 9C140 9 80 13 44 20" />
+                  </svg>
+                </span>
+              </h1>
+              <p className="lead-text" style={{ maxWidth: "70ch" }}>
+                Browse verified destinations, ancient monasteries, high-altitude lakes, coral atolls, and UNESCO heritage monuments organized by Union Territory.
+              </p>
+            </div>
+            <RoadTripDoodle />
           </div>
         )}
       </div>
@@ -523,6 +537,8 @@ function DestinationsContent() {
                         />
                       </div>
 
+                      <TerritoryDoodle id={ut.id} className="doodle-on-card" />
+
                       {/* Body Content */}
                       <div style={{ padding: "var(--space-lg)", display: "flex", flexDirection: "column", flexGrow: 1 }}>
                         <h2 style={{ fontSize: "var(--text-lg)", fontWeight: 700, marginBottom: "6px", color: "var(--color-text-primary)" }}>
@@ -578,6 +594,7 @@ function DestinationsContent() {
                     </article>
                   );
                 })}
+                {!searchQuery.trim() && <WhereNextDoodle />}
               </div>
             </div>
           )}
