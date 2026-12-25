@@ -26,14 +26,14 @@ export default function HomePage() {
         <div className="container">
           <div className="section-header-row" style={{ marginBottom: "var(--space-2xl)" }}>
             <div>
-              <h2 className="font-serif text-3xl md:text-4xl font-bold tracking-tight" style={{ color: "var(--color-text-primary)" }}>
+              <h2 style={{ color: "var(--color-text-primary)" }}>
                 Explore the 8 Union Territories
               </h2>
               <p className="sub-text" style={{ color: "var(--color-text-secondary)" }}>
                 From the trans-Himalayan summits of Ladakh to the tropical coral lagoons of Lakshadweep.
               </p>
             </div>
-            <Link href="/destinations" className="btn btn-outline" style={{ borderRadius: "var(--radius-pill)", padding: "10px 22px", fontWeight: 600 }}>
+            <Link href="/destinations" className="btn btn-outline">
               All Destinations →
             </Link>
           </div>
@@ -66,27 +66,14 @@ export default function HomePage() {
       <section className="section-spacing container" aria-label="Popular Verified Destinations">
         <div className="section-header-row">
           <div>
-            <h2 className="font-serif text-3xl md:text-4xl font-bold tracking-tight" style={{ color: "var(--color-text-primary)" }}>
+            <h2 style={{ color: "var(--color-text-primary)" }}>
               Popular Across Bharat
             </h2>
             <p className="sub-text">
               Hand-picked destinations with verified coordinates, entry guidelines, and seasonal intelligence.
             </p>
           </div>
-          <Link
-            href="/destinations"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "6px",
-              fontSize: "0.95rem",
-              fontWeight: 600,
-              color: "var(--color-text-primary)",
-              textDecoration: "none",
-              transition: "color 0.2s ease, transform 0.2s ease",
-            }}
-            className="hover-accent"
-          >
+          <Link href="/destinations" className="btn btn-outline">
             View All Destinations →
           </Link>
         </div>
@@ -99,7 +86,7 @@ export default function HomePage() {
         <div className="container">
           <div className="section-header-row">
             <div>
-              <h2 className="font-serif text-3xl md:text-4xl font-bold tracking-tight" style={{ color: "var(--color-text-primary)" }}>
+              <h2 style={{ color: "var(--color-text-primary)" }}>
                 Cultural Festivals & Events
               </h2>
               <p className="sub-text" style={{ color: "var(--color-text-secondary)" }}>
@@ -122,21 +109,21 @@ export default function HomePage() {
                   flexDirection: "column"
                 }}
               >
-                <div className="festival-date-badge" style={{ background: "var(--color-primary)", color: "var(--color-text-inverse)" }}>
+                <div className="festival-date-badge" style={{ background: "var(--color-highlight)", color: "var(--color-on-highlight)", alignSelf: "flex-start" }}>
                   <span>{fest.displayDate}</span>
                 </div>
-                <h3 className="font-serif" style={{ fontSize: "1.2rem", color: "var(--color-text-primary)", marginTop: "6px" }}>
+                <h3 className="font-serif" style={{ fontSize: "var(--text-lg)", color: "var(--color-text-primary)", marginTop: "6px" }}>
                   {fest.name}
                 </h3>
-                <div style={{ fontSize: "0.8rem", fontWeight: 700, color: "var(--color-accent)", marginBottom: "6px" }}>
+                <div style={{ fontSize: "var(--text-xs)", fontWeight: 600, color: "var(--color-text-secondary)", marginBottom: "6px" }}>
                   {fest.location} ({fest.territoryName})
                 </div>
-                <p style={{ fontSize: "0.85rem", color: "var(--color-text-secondary)", lineHeight: 1.5, flexGrow: 1 }}>
+                <p style={{ fontSize: "var(--text-sm)", color: "var(--color-text-secondary)", lineHeight: 1.5, flexGrow: 1 }}>
                   {fest.description}
                 </p>
                 <div style={{ paddingTop: "12px", borderTop: "1px solid var(--color-border-subtle)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <span style={{ fontSize: "0.775rem", color: "var(--color-text-muted)", fontWeight: 600 }}>{fest.category}</span>
-                  <Link href="/festivals" style={{ fontSize: "0.825rem", fontWeight: 700, color: "var(--color-accent)" }} className="hover-accent">
+                  <span style={{ fontSize: "var(--text-xs)", color: "var(--color-text-muted)", fontWeight: 600 }}>{fest.category}</span>
+                  <Link href="/festivals" style={{ fontSize: "var(--text-xs)", fontWeight: 600, color: "var(--color-accent)" }} className="hover-accent">
                     View Details →
                   </Link>
                 </div>

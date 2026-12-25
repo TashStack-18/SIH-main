@@ -56,7 +56,6 @@ export default function AccordionGallery({ items, onSelect }: AccordionGalleryPr
             height: "100%",
             duration,
             ease,
-            filter: targetFilter,
             overwrite: "auto"
           });
         } else {
@@ -66,7 +65,6 @@ export default function AccordionGallery({ items, onSelect }: AccordionGalleryPr
             flex: "none",
             duration,
             ease,
-            filter: targetFilter,
             overwrite: "auto"
           });
         }
@@ -79,6 +77,7 @@ export default function AccordionGallery({ items, onSelect }: AccordionGalleryPr
         if (img) {
           gsap.to(img, {
             scale: targetImgScale,
+            filter: targetFilter, // on the photo only, so it cannot dim the labels
             duration,
             ease,
             overwrite: "auto"
@@ -146,7 +145,6 @@ export default function AccordionGallery({ items, onSelect }: AccordionGalleryPr
               display: "block",
               // Initial fallback styles before GSAP
               flex: isActive ? 4 : 1,
-              filter: isActive ? "grayscale(0%) brightness(1)" : "grayscale(80%) brightness(0.5)",
             }}
             aria-expanded={isActive}
             role="tab"
@@ -163,7 +161,8 @@ export default function AccordionGallery({ items, onSelect }: AccordionGalleryPr
                 objectFit: "cover",
                 objectPosition: item.objectPosition || "center center",
                 transformOrigin: "center center",
-                willChange: "transform"
+                willChange: "transform",
+                filter: isActive ? "grayscale(0%) brightness(1)" : "grayscale(80%) brightness(0.5)"
               }}
               loading="lazy"
             />
@@ -172,7 +171,7 @@ export default function AccordionGallery({ items, onSelect }: AccordionGalleryPr
             <div style={{
               position: "absolute",
               inset: 0,
-              background: "linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.85) 100%)",
+              background: "linear-gradient(180deg, rgba(16,20,28,0) 40%, rgba(16,20,28,0.85) 100%)",
               pointerEvents: "none",
               opacity: isActive ? 1 : 0.5,
               transition: "opacity 0.4s ease"
@@ -191,23 +190,23 @@ export default function AccordionGallery({ items, onSelect }: AccordionGalleryPr
               pointerEvents: "none"
             }}>
               <h3 className="font-serif" style={{
-                color: "#ffffff",
+                color: "var(--color-on-image)",
                 margin: "0 0 4px 0",
-                fontSize: "clamp(1.4rem, 4vw, 2rem)",
+                fontSize: "var(--text-xl)",
                 fontWeight: 700,
                 lineHeight: 1.1,
-                textShadow: "0 2px 8px rgba(0,0,0,0.5)"
+                textShadow: "0 2px 8px rgba(16,20,28,0.5)"
               }}>
                 {item.name}
               </h3>
               <span style={{
-                color: "var(--color-brand-accent, #C88E44)",
-                fontSize: "0.9rem",
-                fontWeight: 700,
+                color: "var(--color-on-image-accent)",
+                fontSize: "var(--text-sm)",
+                fontWeight: 600,
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "4px",
-                textShadow: "0 1px 4px rgba(0,0,0,0.5)"
+                textShadow: "0 1px 4px rgba(16,20,28,0.5)"
               }}>
                 Explore →
               </span>
@@ -227,10 +226,10 @@ export default function AccordionGallery({ items, onSelect }: AccordionGalleryPr
               }}
             >
               <span style={{
-                color: "#ffffff",
+                color: "var(--color-on-image)",
                 fontWeight: 600,
-                fontSize: "1.1rem",
-                textShadow: "0 2px 6px rgba(0,0,0,0.8)"
+                fontSize: "var(--text-base)",
+                textShadow: "0 2px 6px rgba(16,20,28,0.8)"
               }}>
                 {item.name}
               </span>

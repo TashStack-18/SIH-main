@@ -107,7 +107,7 @@ export function HeroCarousel() {
               className="hero-btn-secondary"
             >
               <span>Plan Experience</span>
-              <span style={{ fontSize: "1rem" }}>↗</span>
+              <span style={{ fontSize: "var(--text-base)" }}>↗</span>
             </Link>
 
             {/* Right Arrow on the right side */}

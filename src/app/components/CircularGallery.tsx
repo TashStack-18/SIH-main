@@ -27,11 +27,6 @@ function autoBind(instance: any) {
   });
 }
 
-const DEFAULT_FONT = 'bold 30px Figtree';
-// Figtree is not guaranteed to be available on the host page, so the component
-// loads it on demand whenever the default font is used.
-const DEFAULT_FONT_URL = 'https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap';
-
 function deriveFontFamilyFromUrl(url: string) {
   const fileName = (url.split('/').pop() || 'custom-font').split('?')[0];
   const base = fileName.replace(/\.(woff2?|ttf|otf|eot)$/i, '');
@@ -82,30 +77,27 @@ async function loadCustomFont(fontUrl: string) {
   return isStylesheet ? loadFontFromStylesheet(fontUrl) : loadFontFromFile(fontUrl);
 }
 
-// Loads `fontUrl` (a stylesheet such as a Google Fonts URL, or a direct font
-// file) and returns a canvas-ready font string that keeps the size/weight from
-// `font` but swaps in the freshly loaded family. Falls back to `font` on error.
-async function resolveFont(font: string, fontUrl?: string) {
-  // Use the bundled Figtree stylesheet when the caller relies on the default
-  // font, otherwise honor the explicit `fontUrl`.
-  const effectiveUrl = fontUrl || (font === DEFAULT_FONT ? DEFAULT_FONT_URL : null);
-  if (!effectiveUrl) {
-    // A custom family was supplied without a URL – make sure it is ready (in
-    // case the host page declares it) before we draw it to the canvas,
-    // otherwise the first paint silently falls back to a system font.
-    if (document.fonts && document.fonts.load) {
-      try {
-        await document.fonts.load(font);
-        await document.fonts.ready;
-      } catch {
-        // Ignore – fall back to whatever the browser provides.
-      }
+// The page's own family, so canvas text matches the rest of the UI.
+const pageFont = () => `bold 30px ${getComputedStyle(document.body).fontFamily}`;
+
+// Loads `fontUrl` (a font stylesheet or a direct font file) and returns a
+// canvas-ready font string that keeps the size/weight from `font` but swaps in
+// the freshly loaded family. Without a URL, `font` (or the page font) is used.
+async function resolveFont(font?: string, fontUrl?: string) {
+  if (!fontUrl) {
+    // Make sure the face is ready before drawing to the canvas, otherwise the
+    // first paint silently falls back to a system font.
+    try {
+      await document.fonts.ready;
+      await document.fonts.load(font || pageFont());
+    } catch {
+      // Ignore – fall back to whatever the browser provides.
     }
-    return font;
+    return font || pageFont();
   }
   try {
-    const family = await loadCustomFont(effectiveUrl);
-    const sizeMatch = font.match(/^\s*(.*?\d+px)/);
+    const family = await loadCustomFont(fontUrl);
+    const sizeMatch = font?.match(/^\s*(.*?\d+px)/);
     const prefix = sizeMatch ? sizeMatch[1].trim() : 'bold 30px';
     const resolved = `${prefix} "${family}"`;
     if (document.fonts && document.fonts.load) {
@@ -118,7 +110,7 @@ async function resolveFont(font: string, fontUrl?: string) {
     return resolved;
   } catch (error) {
     console.error('CircularGallery: unable to load font from', fontUrl, error);
-    return font;
+    return font || pageFont();
   }
 }
 
@@ -127,7 +119,7 @@ function getFontSize(font: string) {
   return match ? parseInt(match[1], 10) : 30;
 }
 
-function createTextTexture(gl: any, text: string, font = 'bold 30px monospace', color = 'black') {
+function createTextTexture(gl: any, text: string, font = 'bold 30px sans-serif', color = 'black') {
   const canvas = document.createElement('canvas');
   const context = canvas.getContext('2d')!;
   context.font = font;
@@ -156,7 +148,7 @@ class Title {
   font: string;
   mesh: any;
 
-  constructor({ gl, plane, renderer, text, textColor = '#545050', font = '30px sans-serif' }: any) {
+  constructor({ gl, plane, renderer, text, textColor, font = '30px sans-serif' }: any) {
     autoBind(this);
     this.gl = gl;
     this.plane = plane;
@@ -448,9 +440,9 @@ class App {
     {
       items,
       bend,
-      textColor = '#ffffff',
+      textColor,
       borderRadius = 0,
-      font = 'bold 30px Figtree',
+      font,
       scrollSpeed = 2,
       scrollEase = 0.05
     }: any = {}
@@ -663,9 +655,9 @@ export interface CircularGalleryProps {
 export default function CircularGallery({
   items,
   bend = 3,
-  textColor = '#ffffff',
+  textColor,
   borderRadius = 0.05,
-  font = 'bold 30px Figtree',
+  font,
   fontUrl,
   scrollSpeed = 2,
   scrollEase = 0.05
@@ -680,7 +672,8 @@ export default function CircularGallery({
       app = new App(containerRef.current, {
         items,
         bend,
-        textColor,
+        // shortcut: read once, so a live theme toggle keeps the old label colour until remount
+        textColor: textColor || getComputedStyle(containerRef.current).color,
         borderRadius,
         font: resolvedFont,
         scrollSpeed,

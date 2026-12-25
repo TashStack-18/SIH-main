@@ -85,11 +85,11 @@ export default function CinematicFestivalGallery() {
   return (
     <section 
       ref={containerRef} 
-      className="relative w-full h-screen overflow-hidden bg-black text-white"
-      style={{ isolation: "isolate" }}
+      className="relative w-full h-screen overflow-hidden"
+      style={{ isolation: "isolate", backgroundColor: "var(--color-board-dark)", color: "var(--color-on-image)" }}
     >
       {/* Overlay to ensure text readability */}
-      <div className="absolute inset-0 bg-black/30 z-10 pointer-events-none" />
+      <div className="absolute inset-0 z-10 pointer-events-none" style={{ background: "rgba(16,20,28,0.3)" }} />
       
       {VERIFIED_FESTIVALS.slice(0, 6).map((dest, idx) => (
         <div
@@ -112,10 +112,10 @@ export default function CinematicFestivalGallery() {
           
           {/* Content */}
           <div className="slide-content relative z-20 text-center max-w-4xl px-6 pointer-events-none">
-            <h3 className="font-serif text-5xl md:text-7xl font-bold tracking-tight mb-4 drop-shadow-lg" style={{ color: "var(--color-text-inverse, #fff)" }}>
+            <h3 className="font-serif font-bold mb-4 drop-shadow-lg" style={{ fontSize: "var(--text-3xl)", color: "var(--color-on-image)" }}>
               {dest.name}
             </h3>
-            <p className="text-xl md:text-2xl font-medium tracking-wide drop-shadow-md text-white/90">
+            <p className="font-medium drop-shadow-md" style={{ fontSize: "var(--text-xl)", color: "var(--color-on-image-muted)" }}>
               {dest.location} ({dest.territoryName})
             </p>
           </div>
@@ -124,7 +124,7 @@ export default function CinematicFestivalGallery() {
       
       {/* Down Indicator */}
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-2 opacity-70 animate-bounce">
-        <span className="text-sm font-semibold tracking-widest uppercase">Scroll to Explore</span>
+        <span className="font-semibold" style={{ fontSize: "var(--text-sm)" }}>Scroll to Explore</span>
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="m6 9 6 6 6-6"/>
         </svg>

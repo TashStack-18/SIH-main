@@ -258,8 +258,8 @@ export const Carousel = ({
                   width: isActive ? "9px" : "7px",
                   height: isActive ? "9px" : "7px",
                   borderRadius: "50%",
-                  backgroundColor: isActive ? "#1e293b" : "#94a3b8",
-                  opacity: isActive ? 1 : 0.55,
+                  backgroundColor: isActive ? "var(--color-text-primary)" : "var(--color-text-muted)",
+                  opacity: isActive ? 1 : 0.75,
                   border: "none",
                   padding: 0,
                   cursor: "pointer",
@@ -272,7 +272,7 @@ export const Carousel = ({
                   if (!isActive) e.currentTarget.style.opacity = "0.9";
                 }}
                 onMouseLeave={(e) => {
-                  if (!isActive) e.currentTarget.style.opacity = "0.55";
+                  if (!isActive) e.currentTarget.style.opacity = "0.75";
                 }}
               />
             );
@@ -307,10 +307,10 @@ export const Card = ({
         height: "450px",
         borderRadius: "26px",
         overflow: "hidden",
-        backgroundColor: "#0d0f14",
+        backgroundColor: "var(--color-board-dark)",
         border: isHovered
-          ? "1.5px solid rgba(255, 255, 255, 0.75)"
-          : "1px solid rgba(255, 255, 255, 0.12)",
+          ? "1.5px solid var(--color-on-image)"
+          : "1px solid var(--color-image-chip-border)",
         cursor: "pointer",
         textAlign: "left",
         userSelect: "none",
@@ -327,8 +327,8 @@ export const Card = ({
           inset: 0,
           zIndex: 30,
           background: isHovered
-            ? "linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.35) 50%, rgba(0,0,0,0) 100%)"
-            : "linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.45) 50%, rgba(0,0,0,0.05) 100%)",
+            ? "linear-gradient(to top, rgba(16,20,28,0.92) 0%, rgba(16,20,28,0.35) 50%, rgba(16,20,28,0) 100%)"
+            : "linear-gradient(to top, rgba(16,20,28,0.92) 0%, rgba(16,20,28,0.45) 50%, rgba(16,20,28,0.05) 100%)",
           transition: "background 0.3s ease",
           pointerEvents: "none",
         }}
@@ -348,12 +348,9 @@ export const Card = ({
           <p
             style={{
               textAlign: "left",
-              fontFamily: "var(--font-family-sans, sans-serif)",
-              fontSize: "0.825rem",
-              fontWeight: 700,
-              letterSpacing: "0.06em",
-              color: isHovered ? "#93c5fd" : "#e2e8f0",
-              textTransform: "uppercase",
+              fontSize: "var(--text-xs)",
+              fontWeight: 600,
+              color: isHovered ? "var(--color-on-image-accent)" : "var(--color-on-image-muted)",
               marginBottom: "6px",
               transition: "color 0.25s ease",
             }}
@@ -366,13 +363,13 @@ export const Card = ({
           style={{
             marginTop: "2px",
             textAlign: "left",
-            fontFamily: "var(--font-family-serif), 'Cormorant Garamond', Georgia, serif",
-            fontSize: "1.65rem",
+            fontFamily: "var(--font-family-display)",
+            fontStretch: "var(--display-stretch)",
+            fontSize: "var(--text-lg)",
             fontWeight: 700,
             lineHeight: 1.2,
-            color: "#ffffff",
-            letterSpacing: "-0.01em",
-            textShadow: "0 2px 8px rgba(0,0,0,0.7)",
+            color: "var(--color-on-image)",
+            textShadow: "0 2px 8px rgba(16,20,28,0.7)",
           }}
         >
           {card.title}

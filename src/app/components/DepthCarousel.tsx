@@ -57,7 +57,7 @@ const DepthCarousel = ({
   cardWidth = 300,
   cardHeight = 380,
   radius = 18,
-  tint = '#05060a',
+  tint = 'var(--color-board-dark)',
   depth = 220,
   spread = 90,
   tilt = 22,
@@ -422,16 +422,16 @@ const DepthCarousel = ({
                   left: 0,
                   right: 0,
                   padding: '24px 16px 14px',
-                  background: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 60%, transparent 100%)',
-                  color: '#ffffff',
+                  background: 'linear-gradient(to top, rgba(16,20,28,0.85) 0%, rgba(16,20,28,0.4) 60%, transparent 100%)',
+                  color: 'var(--color-on-image)',
                   pointerEvents: 'none',
                   zIndex: 2
                 }}
               >
-                <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--color-accent, #e5a93c)', fontWeight: 700, marginBottom: '2px' }}>
+                <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-on-image-accent)', fontWeight: 600, marginBottom: '2px' }}>
                   {item.territoryName || 'Union Territory'}
                 </div>
-                <div style={{ fontSize: '1.05rem', fontWeight: 700, fontFamily: 'var(--font-serif, inherit)', textShadow: '0 2px 4px rgba(0,0,0,0.5)' }}>
+                <div style={{ fontSize: 'var(--text-lg)', fontWeight: 700, fontFamily: 'var(--font-family-display)', fontStretch: 'var(--display-stretch)', textShadow: '0 2px 4px rgba(16,20,28,0.5)' }}>
                   {item.alt}
                 </div>
               </div>

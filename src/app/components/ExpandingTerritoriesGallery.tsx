@@ -92,7 +92,7 @@ export function ExpandingTerritoriesGallery({ territories }: ExpandingTerritorie
                 <div 
                   className="w-full h-full flex flex-col justify-end pointer-events-none" 
                   style={{ 
-                    background: "linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.35) 25%, transparent 50%)", 
+                    background: "linear-gradient(to top, rgba(16, 20, 28, 0.8) 0%, rgba(16, 20, 28, 0.35) 25%, transparent 50%)", 
                     padding: "0 20px 16px 20px" 
                   }}
                 >
@@ -105,10 +105,8 @@ export function ExpandingTerritoriesGallery({ territories }: ExpandingTerritorie
                     transition={{ duration: 0.2 }}
                   >
                     <div style={{ 
-                        fontSize: "0.6rem", 
-                        textTransform: "uppercase", 
-                        letterSpacing: "0.08em", 
-                        color: "rgba(255, 255, 255, 0.65)", 
+                        fontSize: "var(--text-xs)", 
+                        color: "var(--color-on-image-muted)", 
                         fontWeight: 500, 
                         marginBottom: "4px" 
                       }}>
@@ -118,11 +116,10 @@ export function ExpandingTerritoriesGallery({ territories }: ExpandingTerritorie
                     <div className="flex flex-col">
                         <h3 className="font-serif whitespace-nowrap" style={{ 
                             margin: "0 0 4px 0", 
-                            fontSize: (isActive || isDefault) ? "1.45rem" : "1.1rem", 
+                            fontSize: (isActive || isDefault) ? "var(--text-lg)" : "var(--text-base)", 
                             lineHeight: 1.15, 
-                            letterSpacing: "0.02em", 
-                            color: "#ffffff", 
-                            textShadow: "0 1px 4px rgba(0,0,0,0.4)" 
+                            color: "var(--color-on-image)", 
+                            textShadow: "0 1px 4px rgba(16,20,28,0.4)" 
                           }}>
                           {!isMobile && !isActive && !isDefault ? ut.name.substring(0, 3) + "..." : ut.name}
                         </h3>
@@ -136,22 +133,20 @@ export function ExpandingTerritoriesGallery({ territories }: ExpandingTerritorie
                                   transition={{ duration: 0.2, delay: 0.1 }}
                               >
                                   <p style={{ 
-                                      color: "rgba(255,255,255,0.8)", 
-                                      fontSize: "0.8rem", 
+                                      color: "var(--color-on-image-muted)", 
+                                      fontSize: "var(--text-xs)", 
                                       lineHeight: 1.4, 
                                       marginBottom: "12px", 
-                                      fontWeight: 300, 
-                                      textShadow: "0 1px 2px rgba(0,0,0,0.3)",
+                                      fontWeight: 400, 
+                                      textShadow: "0 1px 2px rgba(16,20,28,0.3)",
                                       whiteSpace: "normal" // allow wrapping when expanded
                                     }}>
                                     {ut.tagline}
                                   </p>
                                   <div style={{ 
-                                      fontSize: "0.75rem", 
+                                      fontSize: "var(--text-xs)", 
                                       fontWeight: 600, 
-                                      color: "var(--color-territory-accent, var(--color-accent))", 
-                                      textTransform: "uppercase", 
-                                      letterSpacing: "0.04em", 
+                                      color: "var(--color-on-image-accent)", 
                                       display: "inline-flex", 
                                       alignItems: "center" 
                                     }}>

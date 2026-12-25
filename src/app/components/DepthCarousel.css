@@ -20,7 +20,7 @@
 }
 
 .depth-carousel:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid var(--color-accent);
   outline-offset: 4px;
   border-radius: 12px;
 }
@@ -37,10 +37,8 @@
   left: 50%;
   transform-origin: center center;
   overflow: hidden;
-  background: #0b0d12;
-  box-shadow:
-    0 30px 60px -20px rgba(0, 0, 0, 0.65),
-    0 8px 20px -10px rgba(0, 0, 0, 0.5);
+  background: var(--color-board-dark);
+  box-shadow: var(--shadow-elevated);
   will-change: transform, opacity, filter;
   cursor: pointer;
   transform: translate(-50%, -50%);
@@ -72,11 +70,11 @@
   height: 42px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid var(--color-image-chip-border);
   border-radius: 999px;
-  background: rgba(18, 20, 26, 0.55);
+  background: var(--color-image-chip-bg);
   backdrop-filter: blur(8px);
-  color: #fff;
+  color: var(--color-on-image);
   cursor: pointer;
   transition:
     background 0.2s ease,
@@ -85,8 +83,8 @@
 }
 
 .depth-carousel__arrow:hover {
-  background: rgba(28, 31, 40, 0.85);
-  border-color: rgba(255, 255, 255, 0.4);
+  background: var(--color-board-dark);
+  border-color: var(--color-on-image);
 }
 
 .depth-carousel__arrow:active {
@@ -111,7 +109,7 @@
   gap: 8px;
   padding: 8px 12px;
   border-radius: 999px;
-  background: rgba(14, 16, 22, 0.4);
+  background: var(--color-image-chip-bg);
   backdrop-filter: blur(6px);
 }
 
@@ -121,7 +119,7 @@
   padding: 0;
   border: none;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.32);
+  background: color-mix(in srgb, var(--color-on-image) 45%, transparent);
   cursor: pointer;
   transition:
     width 0.25s ease,
@@ -130,7 +128,7 @@
 
 .depth-carousel__dot.is-active {
   width: 20px;
-  background: #fff;
+  background: var(--color-on-image);
 }
 
 @media (prefers-reduced-motion: reduce) {

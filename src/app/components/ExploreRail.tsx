@@ -87,17 +87,7 @@ export function ExploreRail() {
             Explore Authentic India
           </h2>
         </div>
-        <Link
-          href="/destinations"
-          style={{
-            fontSize: "0.85rem",
-            fontWeight: 700,
-            color: "var(--color-accent)",
-            textDecoration: "none",
-            textTransform: "uppercase",
-            letterSpacing: "0.05em",
-          }}
-        >
+        <Link href="/destinations" className="btn btn-outline">
           View All 8 UTs →
         </Link>
       </div>

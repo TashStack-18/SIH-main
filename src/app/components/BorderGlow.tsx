@@ -3,7 +3,7 @@ import './BorderGlow.css';
 
 function parseHSL(hslStr: string) {
   const match = hslStr.match(/([\d.]+)\s*([\d.]+)%?\s*([\d.]+)%?/);
-  if (!match) return { h: 40, s: 80, l: 80 };
+  if (!match) return { h: 43, s: 100, l: 58 };
   return { h: parseFloat(match[1]), s: parseFloat(match[2]), l: parseFloat(match[3]) };
 }
 
@@ -31,16 +31,6 @@ function buildGradientVars(colors: string[]) {
   }
   vars['--gradient-base'] = `linear-gradient(${colors[0]} 0 100%)`;
   return vars;
-}
-
-function isLightColor(color: string) {
-  const value = color.trim().replace('#', '');
-  if (!/^[\da-f]{3}([\da-f]{3})?$/i.test(value)) return false;
-  const hex = value.length === 3 ? value.split('').map(char => char + char).join('') : value;
-  const red = parseInt(hex.slice(0, 2), 16);
-  const green = parseInt(hex.slice(2, 4), 16);
-  const blue = parseInt(hex.slice(4, 6), 16);
-  return red * 0.2126 + green * 0.7152 + blue * 0.0722 > 180;
 }
 
 function easeOutCubic(x: number) { return 1 - Math.pow(1 - x, 3); }
@@ -79,14 +69,14 @@ const BorderGlow = ({
   className = '',
   style = {},
   edgeSensitivity = 30,
-  glowColor = '40 80 80',
-  backgroundColor = '#120F17',
+  glowColor = '43 100 58',
+  backgroundColor = 'var(--color-bg-surface)',
   borderRadius = 28,
   glowRadius = 40,
   glowIntensity = 1.0,
   coneSpread = 25,
   animated = false,
-  colors = ['#c084fc', '#f472b6', '#38bdf8'],
+  colors = ['var(--color-highlight)'],
   fillOpacity = 0.5,
 }: BorderGlowProps) => {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -155,13 +145,12 @@ const BorderGlow = ({
   }, [animated]);
 
   const glowVars = buildGlowVars(glowColor, glowIntensity);
-  const lightSurface = isLightColor(backgroundColor);
 
   return (
     <div
       ref={cardRef}
       onPointerMove={handlePointerMove}
-      className={`border-glow-card${lightSurface ? ' border-glow-card--light' : ''} ${className}`}
+      className={`border-glow-card ${className}`}
       style={{
         ...style,
         '--card-bg': backgroundColor,
