@@ -2105,3 +2105,10 @@ h4 { font-size: 1.25rem; font-weight: 600; }
 }
 
 
+
+/* Room to scroll the last footer rows (helplines) clear of the Yatra AI button */
+@media (max-width: 640px) {
+  .footer {
+    padding-bottom: 112px !important;
+  }
+}

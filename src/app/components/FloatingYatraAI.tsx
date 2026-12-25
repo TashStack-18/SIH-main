@@ -318,7 +318,7 @@ export function FloatingYatraAI() {
               >
                 ✦
               </span>
-              <span style={{ whiteSpace: "nowrap" }}>Yatra AI</span>
+              <span className="yatra-fab-label" style={{ whiteSpace: "nowrap" }}>Yatra AI</span>
             </>
           )}
         </button>
@@ -649,8 +649,12 @@ export function FloatingYatraAI() {
             height: calc(100vh - 100px) !important;
           }
           .yatra-floating-fab {
-            bottom: 16px !important;
-            right: 16px !important;
+            min-width: 56px;
+            justify-content: center;
+            padding: 0 14px !important;
+          }
+          .yatra-fab-label {
+            display: none;
           }
         }
       `}</style>
