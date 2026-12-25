@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { BookingPanorama, BookingSea, ServiceSticker } from "@/src/app/components/doodles/BookingDoodles";
-import { TerritoryDoodle } from "@/src/app/components/doodles/TravelDoodles";
+import { BookingHorizon } from "@/src/app/components/doodles/BookingDoodles";
 import { useSearchParams } from "next/navigation";
 import { VERIFIED_DESTINATIONS } from "@/src/lib/fixtures";
 import { VERIFIED_BOOKING_REGISTRY, UT_ESSENTIALS, BookingServiceCategory, getTourHQUrl } from "@/src/lib/bookingProviders";
@@ -16,72 +15,44 @@ const BOOKING_INTENTS = [
     id: "FLIGHTS",
     label: "Flights",
     description: "Get there",
-    stub: "#8FB2F5",
     image: "/images/bookings/flights.jpg",
     alt: "Aircraft wing above snow-covered Himalayan peaks",
-    place: "Over the Himalayas to Ladakh",
-    credit: { by: "Alosh Bennett", source: "https://commons.wikimedia.org/wiki/File:Wings_to_a_dream_(3716678459).jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0" },
   },
   {
     id: "STAYS",
     label: "Stays",
     description: "Hotels & homes",
-    stub: "#F28B7D",
     image: "/images/bookings/stays.jpg",
     alt: "Carved wooden houseboat reflected in Dal Lake",
-    place: "Dal Lake, Srinagar",
-    credit: { by: "Slyronit", source: "https://commons.wikimedia.org/wiki/File:House_Boats_on_Dal_Lake,_Srinagar_6.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
   },
   {
     id: "TRAINS",
     label: "Trains",
     description: "Rail journeys",
-    stub: "#FFC629",
     image: "/images/bookings/trains.jpg",
     alt: "Red train arriving through deep snow in Kashmir",
-    place: "Hiller station, Kashmir",
-    credit: { by: "UnpetitproleX", source: "https://commons.wikimedia.org/wiki/File:Indian_railways_train_in_snow_at_Hiller_station,_Jammu_and_Kashmir.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
   },
   {
     id: "LOCAL_TRANSPORT",
     label: "Local transport",
     description: "Cabs & transfers",
-    stub: "#6DBE8B",
     image: "/images/bookings/local-transport.jpg",
     alt: "Auto-rickshaw and cycle rickshaw passing a green Delhi bus",
-    place: "A Delhi street",
-    credit: { by: "Sumita Roy Dutta", source: "https://commons.wikimedia.org/wiki/File:Panning_of_vehicles_during_COVID_19_pandemic_in_Delhi_IMG_20210312_022502.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
   },
   {
     id: "GUIDES_EXPERIENCES",
     label: "Guides & experiences",
     description: "Local operators",
-    stub: "#BDD8FA",
     image: "/images/bookings/guides.jpg",
     alt: "Trekker walking up a valley in Ladakh",
-    place: "Near Tso Kar, Ladakh",
-    credit: { by: "McKay Savage", source: "https://commons.wikimedia.org/wiki/File:India_-_Ladakh_-_Trekking_-_046_-_leaving_camp_in_the_morning_(3906546490).jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0" },
   },
   {
     id: "TEMPLE_DARSHAN",
     label: "Temple / Darshan",
     description: "Official pilgrimage bookings",
-    stub: "#EE7FB2",
     image: "/images/bookings/temple.jpg",
     alt: "Painted figures on the temple tower of Manakula Vinayagar",
-    place: "Manakula Vinayagar, Puducherry",
-    credit: { by: "Deepak-nsk", source: "https://commons.wikimedia.org/wiki/File:Gopuram_(temple_tower)_of_Manakula_Vinayagar_Temple.jpg", license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
   },
-] as const;
-
-/** Luggage stickers beside the tickets on wide screens: [territory, side, top] */
-const MARGIN_STICKERS = [
-  ["LADAKH", "left", "9%"],
-  ["PUDUCHERRY", "right", "20%"],
-  ["LAKSHADWEEP", "left", "44%"],
-  ["CHANDIGARH", "right", "56%"],
-  ["JAMMU_KASHMIR", "left", "78%"],
-  ["ANDAMAN_NICOBAR", "right", "86%"],
 ] as const;
 
 export function BookingsContent() {
@@ -228,80 +199,46 @@ export function BookingsContent() {
   const activeEssentials = UT_ESSENTIALS.find(u => u.destinationId === destination || destination.includes(u.destinationId));
 
   return (
-    <main className="booking-page" role="main">
+    <main className="container booking-page" role="main">
       {!activeCard ? (
-        <>
-          <section className="booking-hero">
-            <div className="container booking-hero-copy">
-              <p>Book with Dishaara</p>
-              <h1>Where do you want Dishaara to help?</h1>
-            </div>
-            <BookingPanorama />
-          </section>
+        <section>
+          <div className="booking-intro">
+            <p>Book with Dishaara</p>
+            <h1>Where do you want Dishaara to help?</h1>
+          </div>
+          <BookingHorizon />
 
-          <section className="booking-journey">
-            <svg className="booking-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M5 0C5 20 4 34.5 12 34.5H88C96 34.5 95.5 42 95.5 50S96 65.5 88 65.5H12C4 65.5 5 76 5 105" />
-            </svg>
-            {MARGIN_STICKERS.map(([id, side, top], i) => (
-              <div key={id} className="booking-margin-sticker" style={{ [side]: "1.2%", top, rotate: i % 2 ? "6deg" : "-6deg" }}>
-                <TerritoryDoodle id={id} />
-              </div>
+          <div className="ticket-grid">
+            {BOOKING_INTENTS.map((intent) => (
+              <button key={intent.id} type="button" onClick={() => openIntent(intent.id)} className="ticket">
+                <span className="ticket-photo">
+                  <Image src={intent.image} alt={intent.alt} fill sizes="(max-width: 560px) 100vw, (max-width: 960px) 50vw, 420px" />
+                </span>
+                <span className="ticket-stub">
+                  <span className="ticket-label">{intent.label}</span>
+                  <span className="ticket-note">{intent.description}</span>
+                  <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
+                </span>
+              </button>
             ))}
+          </div>
 
-            <div className="ticket-grid">
-              {BOOKING_INTENTS.map((intent) => (
-                <button
-                  key={intent.id}
-                  type="button"
-                  onClick={() => openIntent(intent.id)}
-                  className="ticket"
-                  style={{ "--stub": intent.stub } as React.CSSProperties}
-                >
-                  <span className="ticket-photo">
-                    <Image src={intent.image} alt={intent.alt} fill sizes="(max-width: 700px) 100vw, 600px" />
-                    <span className="photo-tape">{intent.place}</span>
-                  </span>
-                  <span className="ticket-stub">
-                    <span className="ticket-label">{intent.label}</span>
-                    <span className="ticket-note">{intent.description}</span>
-                    <ArrowRight size={24} strokeWidth={2.5} aria-hidden="true" />
-                  </span>
-                  <ServiceSticker id={intent.id} className="ticket-sticker" />
-                </button>
-              ))}
-            </div>
-
-            <div className="booking-below">
-              {!hasImportedItinerary && hasItineraryParams && (
-                <button type="button" onClick={handleImportItinerary} className="btn btn-outline">
-                  Use my Dishaara itinerary
-                </button>
-              )}
-              <p className="photo-credits">
-                Photos (cropped):{" "}
-                {BOOKING_INTENTS.map(({ id, label, credit }, i) => (
-                  <React.Fragment key={id}>
-                    {i > 0 && ", "}
-                    {label} by <a href={credit.source} target="_blank" rel="noopener noreferrer">{credit.by}</a>{" "}
-                    (<a href={credit.licenseUrl} target="_blank" rel="noopener noreferrer">{credit.license}</a>)
-                  </React.Fragment>
-                ))}
-              </p>
-            </div>
-          </section>
-        </>
+          {!hasImportedItinerary && hasItineraryParams && (
+            <button type="button" onClick={handleImportItinerary} className="btn btn-outline booking-import">
+              Use my Dishaara itinerary
+            </button>
+          )}
+        </section>
       ) : (
-        <section className="container booking-form-wrap">
+        <section className="booking-form-wrap" style={{ marginInline: "auto" }}>
 
-          <button type="button" onClick={() => openIntent(null)} className="btn btn-outline" style={{ marginBottom: "40px" }}>
+          <button type="button" onClick={() => openIntent(null)} className="btn btn-outline">
             ← Back to options
           </button>
 
-          <div className="booking-form-ticket" style={{ "--stub": activeCard.stub } as React.CSSProperties}>
+          <div className="booking-form-ticket">
             <div className="ticket-photo">
               <Image src={activeCard.image} alt={activeCard.alt} fill sizes="900px" />
-              <span className="photo-tape">{activeCard.place}</span>
             </div>
             <div className="booking-form-body">
             <h2 className="font-serif" style={{ fontSize: "var(--text-2xl)", marginBottom: "8px", color: "var(--color-text-primary)" }}>
@@ -449,7 +386,6 @@ export function BookingsContent() {
 
             </form>
             </div>
-            <ServiceSticker id={activeCard.id} className="ticket-sticker" />
           </div>
 
           {/* Destination Specific Recommendations */}
@@ -489,8 +425,6 @@ export function BookingsContent() {
 
         </section>
       )}
-
-      <BookingSea />
     </main>
   );
 }

@@ -3,7 +3,7 @@ import { Mover, Scene, waves } from "./DoodleScene";
 
 const birds = (x: number, y: number) => `M${x} ${y}q7-9 13 0q6-9 13 0M${x + 34} ${y - 14}q6-7 11 0q5-7 11 0`;
 
-export function Palm({ x, y }: { x: number; y: number }) {
+function Palm({ x, y }: { x: number; y: number }) {
   return (
     <g transform={`translate(${x} ${y})`}>
       <path d="M-4 0C-6-26 0-48 8-62M4 0C2-24 6-46 11-60" />
@@ -15,7 +15,7 @@ export function Palm({ x, y }: { x: number; y: number }) {
   );
 }
 
-export function Fish({ x, y, tone }: { x: number; y: number; tone: string }) {
+function Fish({ x, y, tone }: { x: number; y: number; tone: string }) {
   return (
     <g transform={`translate(${x} ${y})`}>
       <path className={tone} d="M10 12L0 3V21ZM10 12C18 0 38 0 46 12C38 24 18 24 10 12Z" />
