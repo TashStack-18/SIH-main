@@ -14,42 +14,42 @@ const BOOKING_INTENTS = [
     label: "Flights",
     description: "Get there",
     icon: Plane,
-    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 12_40_50 AM.png"
+    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 12_40_50 AM.jpg"
   },
   {
     id: "STAYS",
     label: "Stays",
     description: "Hotels & homes",
     icon: Bed,
-    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 12_44_54 AM.png"
+    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 12_44_54 AM.jpg"
   },
   {
     id: "TRAINS",
     label: "Trains",
     description: "Rail journeys",
     icon: Train,
-    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 12_49_34 AM.png"
+    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 12_49_34 AM.jpg"
   },
   {
     id: "LOCAL_TRANSPORT",
     label: "Local transport",
     description: "Cabs & transfers",
     icon: Car,
-    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 01_06_55 AM.png"
+    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 01_06_55 AM.jpg"
   },
   {
     id: "GUIDES_EXPERIENCES",
     label: "Guides & experiences",
     description: "Local operators",
     icon: Users,
-    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 01_10_00 AM.png"
+    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 01_10_00 AM.jpg"
   },
   {
     id: "TEMPLE_DARSHAN",
     label: "Temple / Darshan",
     description: "Official pilgrimage bookings",
     icon: Landmark,
-    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 01_14_47 AM.png"
+    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 01_14_47 AM.jpg"
   },
 ] as const;
 

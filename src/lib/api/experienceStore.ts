@@ -212,7 +212,7 @@ const SEED_EXPERIENCES: ExperienceRecord[] = [
     photos: [
       "/images/Silvassa & Tribal Cultural Museum.jpeg",
       "/images/Satmalia Deer Sanctuary.jpeg",
-      "/images/dnhdd_hero.png"
+      "/images/dnhdd_hero.jpg"
     ],
     travelTips: "Buy authentic Warli artworks directly from artisan cooperatives at the Tribal Cultural Museum to support the indigenous artists.",
     likesCount: 88,
