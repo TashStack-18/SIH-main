@@ -17,33 +17,33 @@ export default function SafetyPage() {
       </div>
 
       <section style={{ marginBottom: "var(--space-3xl)" }}>
-        <h2 style={{ fontSize: "1.4rem", marginBottom: "var(--space-md)" }}>All-India Official Emergency Helplines</h2>
+        <h2 style={{ marginBottom: "var(--space-md)" }}>All-India Official Emergency Helplines</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "var(--space-md)" }}>
           {VERIFIED_NATIONAL_CONTACTS.map((c, idx) => (
-            <a key={idx} href={`tel:${c.number}`} className="card card-hoverable" style={{ padding: "var(--space-lg)", borderLeft: "4px solid var(--color-primary)", textDecoration: "none" }}>
-              <div style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--color-text-muted)", textTransform: "uppercase" }}>{c.category}</div>
-              <div style={{ fontSize: "1.8rem", fontWeight: 800, color: "var(--color-primary)", margin: "2px 0" }}>{c.number}</div>
-              <div style={{ fontWeight: 700, fontSize: "0.95rem", color: "var(--color-text-primary)", marginBottom: "4px" }}>{c.service}</div>
-              <div style={{ fontSize: "0.8rem", color: "var(--color-text-secondary)" }}>{c.description}</div>
+            <a key={idx} href={`tel:${c.number}`} className="card card-hoverable" style={{ padding: "var(--space-lg)", textDecoration: "none" }}>
+              <div style={{ fontSize: "var(--text-xs)", fontWeight: 600, color: "var(--color-text-muted)" }}>{c.category}</div>
+              <div style={{ fontSize: "var(--text-xl)", fontWeight: 700, fontVariantNumeric: "tabular-nums", color: "var(--color-emergency)", margin: "2px 0" }}>{c.number}</div>
+              <div style={{ fontWeight: 700, fontSize: "var(--text-sm)", color: "var(--color-text-primary)", marginBottom: "4px" }}>{c.service}</div>
+              <div style={{ fontSize: "var(--text-xs)", color: "var(--color-text-secondary)" }}>{c.description}</div>
             </a>
           ))}
         </div>
       </section>
 
       <section style={{ marginBottom: "var(--space-3xl)" }}>
-        <h2 style={{ fontSize: "1.4rem", marginBottom: "var(--space-md)" }}>Active Government Travel Advisories</h2>
+        <h2 style={{ marginBottom: "var(--space-md)" }}>Active Government Travel Advisories</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))", gap: "var(--space-lg)" }}>
           {VERIFIED_ADVISORIES.map(adv => (
-            <div key={adv.id} className="card" style={{ padding: "var(--space-lg)", borderLeft: `4px solid ${adv.severity === 'CRITICAL' ? 'var(--color-danger)' : 'var(--color-warning)'}` }}>
+            <div key={adv.id} className="card" style={{ padding: "var(--space-lg)" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
                 <span className={`badge ${adv.severity === 'CRITICAL' ? 'badge-danger' : 'badge-warning'}`}>{adv.severity} Severity</span>
-                <span style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--color-text-muted)" }}>{adv.territoryName}</span>
+                <span style={{ fontSize: "var(--text-xs)", fontWeight: 600, color: "var(--color-text-muted)" }}>{adv.territoryName}</span>
               </div>
-              <h3 style={{ fontSize: "1.15rem", marginBottom: "6px" }}>{adv.title}</h3>
-              <p style={{ fontSize: "0.875rem", color: "var(--color-text-secondary)", lineHeight: 1.5, marginBottom: "12px" }}>
+              <h3 style={{ fontSize: "var(--text-lg)", marginBottom: "6px" }}>{adv.title}</h3>
+              <p style={{ fontSize: "var(--text-sm)", color: "var(--color-text-secondary)", lineHeight: 1.5, marginBottom: "12px" }}>
                 {adv.summary}
               </p>
-              <div style={{ fontSize: "0.75rem", color: "var(--color-text-muted)", paddingTop: "8px", borderTop: "1px solid var(--color-border-subtle)" }}>
+              <div style={{ fontSize: "var(--text-xs)", color: "var(--color-text-muted)", paddingTop: "8px", borderTop: "1px solid var(--color-border-subtle)" }}>
                 Official Source: {adv.officialSource}
               </div>
             </div>
@@ -64,15 +64,15 @@ export default function SafetyPage() {
             <article key={ef.id} className="card" style={{ padding: "var(--space-lg)", display: "flex", flexDirection: "column" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
                 <span className="badge badge-verified">✓ {ef.type}</span>
-                <span className="badge badge-neutral" style={{ fontSize: "0.65rem" }}>{ef.territoryName}</span>
+                <span className="badge badge-neutral">{ef.territoryName}</span>
               </div>
 
-              <h3 style={{ fontSize: "1.15rem", marginBottom: "4px", color: "var(--color-text-primary)" }}>{ef.name}</h3>
-              <div style={{ fontSize: "0.8rem", color: "var(--color-text-muted)", marginBottom: "10px" }}>{ef.address}</div>
+              <h3 style={{ fontSize: "var(--text-lg)", marginBottom: "4px", color: "var(--color-text-primary)" }}>{ef.name}</h3>
+              <div style={{ fontSize: "var(--text-xs)", color: "var(--color-text-muted)", marginBottom: "10px" }}>{ef.address}</div>
 
               <div style={{ display: "flex", flexWrap: "wrap", gap: "4px", marginBottom: "14px" }}>
                 {ef.services.map((s, idx) => (
-                  <span key={idx} className="badge badge-neutral" style={{ fontSize: "0.65rem" }}>{s}</span>
+                  <span key={idx} className="badge badge-neutral">{s}</span>
                 ))}
               </div>
 

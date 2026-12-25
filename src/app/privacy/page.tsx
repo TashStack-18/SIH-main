@@ -8,8 +8,8 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <main className="container section-spacing" role="main">
-      <div className="section-header" style={{ textAlign: "left", maxWidth: "800px", margin: "0 auto" }}>
-        <h1 className="font-serif" style={{ fontSize: "clamp(2rem, 5vw, 3rem)", marginBottom: "16px" }}>
+      <div className="section-header" style={{ textAlign: "left", maxWidth: "70ch", margin: "0 auto", fontSize: "var(--text-base)" }}>
+        <h1 className="font-serif" style={{ marginBottom: "16px" }}>
           Privacy Policy
         </h1>
         <p className="lead-text">
@@ -17,9 +17,9 @@ export default function PrivacyPolicyPage() {
         </p>
       </div>
 
-      <div style={{ maxWidth: "800px", margin: "0 auto", lineHeight: 1.8, fontSize: "1rem" }}>
+      <div style={{ maxWidth: "70ch", margin: "0 auto", lineHeight: 1.8, fontSize: "var(--text-base)" }}>
         <section style={{ marginBottom: "32px" }}>
-          <h2 className="font-serif" style={{ fontSize: "1.8rem", marginBottom: "12px", color: "var(--color-accent)" }}>
+          <h2 className="font-serif" style={{ fontSize: "var(--text-xl)", marginBottom: "12px", color: "var(--color-text-primary)" }}>
             1. Introduction
           </h2>
           <p>
@@ -28,7 +28,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section style={{ marginBottom: "32px" }}>
-          <h2 className="font-serif" style={{ fontSize: "1.8rem", marginBottom: "12px", color: "var(--color-accent)" }}>
+          <h2 className="font-serif" style={{ fontSize: "var(--text-xl)", marginBottom: "12px", color: "var(--color-text-primary)" }}>
             2. Information We Collect
           </h2>
           <p>
@@ -45,7 +45,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section style={{ marginBottom: "32px" }}>
-          <h2 className="font-serif" style={{ fontSize: "1.8rem", marginBottom: "12px", color: "var(--color-accent)" }}>
+          <h2 className="font-serif" style={{ fontSize: "var(--text-xl)", marginBottom: "12px", color: "var(--color-text-primary)" }}>
             3. AI Disclosure (Yatra AI)
           </h2>
           <p>
@@ -65,7 +65,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section style={{ marginBottom: "32px" }}>
-          <h2 className="font-serif" style={{ fontSize: "1.8rem", marginBottom: "12px", color: "var(--color-accent)" }}>
+          <h2 className="font-serif" style={{ fontSize: "var(--text-xl)", marginBottom: "12px", color: "var(--color-text-primary)" }}>
             4. Third-Party Services
           </h2>
           <p>
@@ -82,7 +82,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section style={{ marginBottom: "32px" }}>
-          <h2 className="font-serif" style={{ fontSize: "1.8rem", marginBottom: "12px", color: "var(--color-accent)" }}>
+          <h2 className="font-serif" style={{ fontSize: "var(--text-xl)", marginBottom: "12px", color: "var(--color-text-primary)" }}>
             5. Data Security & Storage
           </h2>
           <p>
@@ -91,7 +91,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section style={{ marginBottom: "32px" }}>
-          <h2 className="font-serif" style={{ fontSize: "1.8rem", marginBottom: "12px", color: "var(--color-accent)" }}>
+          <h2 className="font-serif" style={{ fontSize: "var(--text-xl)", marginBottom: "12px", color: "var(--color-text-primary)" }}>
             6. Changes to This Privacy Policy
           </h2>
           <p>
@@ -100,7 +100,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section style={{ marginBottom: "32px" }}>
-          <h2 className="font-serif" style={{ fontSize: "1.8rem", marginBottom: "12px", color: "var(--color-accent)" }}>
+          <h2 className="font-serif" style={{ fontSize: "var(--text-xl)", marginBottom: "12px", color: "var(--color-text-primary)" }}>
             7. Contact Us
           </h2>
           <p>

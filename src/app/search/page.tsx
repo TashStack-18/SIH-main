@@ -101,13 +101,13 @@ export default async function SearchPage({
       <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "var(--space-2xl)" }}>
         {matchedDestinations.length > 0 ? (
           <section>
-            <h2 style={{ fontSize: "1.35rem", marginBottom: "12px" }}>Destinations ({matchedDestinations.length})</h2>
+            <h2 style={{ marginBottom: "12px" }}>Destinations ({matchedDestinations.length})</h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: "var(--space-lg)" }}>
               {matchedDestinations.map(d => (
                 <div key={d.id} className="card card-hoverable" style={{ padding: "var(--space-lg)" }}>
-                  <div style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--color-accent)", textTransform: "uppercase", marginBottom: "4px" }}>{d.territoryName} • {d.type}</div>
-                  <h3 style={{ fontSize: "1.15rem", marginBottom: "6px" }}>{d.name}</h3>
-                  <p style={{ fontSize: "0.85rem", color: "var(--color-text-secondary)", marginBottom: "12px" }}>{d.shortDescription}</p>
+                  <div style={{ fontSize: "var(--text-xs)", fontWeight: 600, color: "var(--color-text-muted)", marginBottom: "4px" }}>{d.territoryName} • {d.type}</div>
+                  <h3 style={{ fontSize: "var(--text-lg)", marginBottom: "6px" }}>{d.name}</h3>
+                  <p style={{ fontSize: "var(--text-sm)", color: "var(--color-text-secondary)", marginBottom: "12px" }}>{d.shortDescription}</p>
                   <Link href={`/destinations/${d.slug}`} className="btn btn-sm btn-outline">Explore Place →</Link>
                 </div>
               ))}
@@ -117,13 +117,13 @@ export default async function SearchPage({
 
         {matchedTerritories.length > 0 ? (
           <section>
-            <h2 style={{ fontSize: "1.35rem", marginBottom: "12px" }}>Union Territories ({matchedTerritories.length})</h2>
+            <h2 style={{ marginBottom: "12px" }}>Union Territories ({matchedTerritories.length})</h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: "var(--space-lg)" }}>
               {matchedTerritories.map(t => (
                 <div key={t.id} className="card card-hoverable" style={{ padding: "var(--space-lg)" }}>
-                  <h3 style={{ fontSize: "1.15rem", marginBottom: "4px" }}>{t.name}</h3>
-                  <div style={{ fontSize: "0.8rem", color: "var(--color-text-muted)", marginBottom: "8px" }}>Capital: {t.capital}</div>
-                  <p style={{ fontSize: "0.85rem", color: "var(--color-text-secondary)", marginBottom: "12px" }}>{t.tagline}</p>
+                  <h3 style={{ fontSize: "var(--text-lg)", marginBottom: "4px" }}>{t.name}</h3>
+                  <div style={{ fontSize: "var(--text-xs)", color: "var(--color-text-muted)", marginBottom: "8px" }}>Capital: {t.capital}</div>
+                  <p style={{ fontSize: "var(--text-sm)", color: "var(--color-text-secondary)", marginBottom: "12px" }}>{t.tagline}</p>
                   <Link href={`/destinations?ut=${t.slug}`} className="btn btn-sm btn-primary">Explore Territory →</Link>
                 </div>
               ))}
@@ -133,13 +133,13 @@ export default async function SearchPage({
 
         {matchedFestivals.length > 0 ? (
           <section>
-            <h2 style={{ fontSize: "1.35rem", marginBottom: "12px" }}>2026 Cultural Festivals ({matchedFestivals.length})</h2>
+            <h2 style={{ marginBottom: "12px" }}>2026 Cultural Festivals ({matchedFestivals.length})</h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: "var(--space-lg)" }}>
               {matchedFestivals.map(f => (
                 <div key={f.id} className="card card-hoverable" style={{ padding: "var(--space-lg)" }}>
-                  <h3 style={{ fontSize: "1.15rem", marginBottom: "4px" }}>{f.name}</h3>
-                  <div style={{ fontSize: "0.85rem", color: "var(--color-accent)", fontWeight: 600, marginBottom: "8px" }}>{f.displayDate} • {f.location}</div>
-                  <p style={{ fontSize: "0.85rem", color: "var(--color-text-secondary)", marginBottom: "12px" }}>{f.description}</p>
+                  <h3 style={{ fontSize: "var(--text-lg)", marginBottom: "4px" }}>{f.name}</h3>
+                  <div style={{ fontSize: "var(--text-sm)", color: "var(--color-text-primary)", fontWeight: 600, fontVariantNumeric: "tabular-nums", marginBottom: "8px" }}>{f.displayDate} • {f.location}</div>
+                  <p style={{ fontSize: "var(--text-sm)", color: "var(--color-text-secondary)", marginBottom: "12px" }}>{f.description}</p>
                   <Link href="/festivals" className="btn btn-sm btn-outline">View in Calendar →</Link>
                 </div>
               ))}
@@ -149,15 +149,15 @@ export default async function SearchPage({
 
         {matchedBookings.length > 0 ? (
           <section>
-            <h2 style={{ fontSize: "1.35rem", marginBottom: "12px" }}>Verified Bookings & Passes ({matchedBookings.length})</h2>
+            <h2 style={{ marginBottom: "12px" }}>Verified Bookings & Passes ({matchedBookings.length})</h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: "var(--space-lg)" }}>
               {matchedBookings.map(b => (
-                <div key={b.id} className="card card-hoverable" style={{ padding: "var(--space-lg)", borderLeft: "4px solid var(--color-brand-accent)" }}>
-                  <div style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--color-accent)", textTransform: "uppercase", marginBottom: "4px" }}>{b.location} • {b.providerName}</div>
-                  <h3 style={{ fontSize: "1.15rem", marginBottom: "6px" }}>{b.title}</h3>
-                  <p style={{ fontSize: "0.85rem", color: "var(--color-text-secondary)", marginBottom: "12px" }}>{b.description}</p>
+                <div key={b.id} className="card card-hoverable" style={{ padding: "var(--space-lg)" }}>
+                  <div style={{ fontSize: "var(--text-xs)", fontWeight: 600, color: "var(--color-text-muted)", marginBottom: "4px" }}>{b.location} • {b.providerName}</div>
+                  <h3 style={{ fontSize: "var(--text-lg)", marginBottom: "6px" }}>{b.title}</h3>
+                  <p style={{ fontSize: "var(--text-sm)", color: "var(--color-text-secondary)", marginBottom: "12px" }}>{b.description}</p>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: "8px", borderTop: "1px solid var(--color-border-subtle)" }}>
-                    <span style={{ fontSize: "0.85rem", fontWeight: 700 }}>{b.pricing}</span>
+                    <span style={{ fontSize: "var(--text-sm)", fontWeight: 700 }}>{b.pricing}</span>
                     <Link href="/bookings" className="btn btn-sm btn-outline">View Booking →</Link>
                   </div>
                 </div>
@@ -168,14 +168,14 @@ export default async function SearchPage({
 
         {matchedSafety.length > 0 ? (
           <section>
-            <h2 style={{ fontSize: "1.35rem", marginBottom: "12px" }}>Official Safety Helplines ({matchedSafety.length})</h2>
+            <h2 style={{ marginBottom: "12px" }}>Official Safety Helplines ({matchedSafety.length})</h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: "var(--space-md)" }}>
               {matchedSafety.map((c, idx) => (
-                <a key={idx} href={`tel:${c.number}`} className="card card-hoverable" style={{ padding: "var(--space-lg)", borderLeft: "4px solid var(--color-emergency)", textDecoration: "none" }}>
-                  <div style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--color-text-muted)", textTransform: "uppercase" }}>{c.category}</div>
-                  <div style={{ fontSize: "1.6rem", fontWeight: 800, color: "var(--color-primary)", margin: "2px 0" }}>{c.number}</div>
-                  <div style={{ fontWeight: 700, fontSize: "0.95rem", color: "var(--color-text-primary)", marginBottom: "4px" }}>{c.service}</div>
-                  <div style={{ fontSize: "0.8rem", color: "var(--color-text-secondary)" }}>{c.description}</div>
+                <a key={idx} href={`tel:${c.number}`} className="card card-hoverable" style={{ padding: "var(--space-lg)", textDecoration: "none" }}>
+                  <div style={{ fontSize: "var(--text-xs)", fontWeight: 600, color: "var(--color-text-muted)" }}>{c.category}</div>
+                  <div style={{ fontSize: "var(--text-xl)", fontWeight: 700, fontVariantNumeric: "tabular-nums", color: "var(--color-emergency)", margin: "2px 0" }}>{c.number}</div>
+                  <div style={{ fontWeight: 700, fontSize: "var(--text-sm)", color: "var(--color-text-primary)", marginBottom: "4px" }}>{c.service}</div>
+                  <div style={{ fontSize: "var(--text-xs)", color: "var(--color-text-secondary)" }}>{c.description}</div>
                 </a>
               ))}
             </div>
@@ -184,7 +184,7 @@ export default async function SearchPage({
 
         {totalResults === 0 ? (
           <div className="card" style={{ padding: "var(--space-2xl)", textAlign: "center" }}>
-            <h3 style={{ fontSize: "1.25rem", marginBottom: "8px" }}>No verified records matched your search</h3>
+            <h3 style={{ fontSize: "var(--text-lg)", marginBottom: "8px" }}>No verified records matched your search</h3>
             <p style={{ color: "var(--color-text-secondary)", maxWidth: "480px", margin: "0 auto 16px" }}>
               Try searching by territory name (e.g. Ladakh, Andaman, Delhi), destination (Cellular Jail, Pangong, Red Fort), or festival.
             </p>

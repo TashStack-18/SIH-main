@@ -156,19 +156,19 @@ function DestinationsContent() {
       <div className="section-header" style={{ marginBottom: "var(--space-xl)" }}>
         {selectedTerritoryId && currentTerritory ? (
           <div>
-            <h1 style={{ fontSize: "clamp(2rem, 4vw, 2.8rem)", marginBottom: "8px" }}>
+            <h1 style={{ marginBottom: "8px" }}>
               {currentTerritory.name}
             </h1>
-            <p className="lead-text" style={{ maxWidth: "800px" }}>
+            <p className="lead-text" style={{ maxWidth: "70ch" }}>
               {currentTerritory.tagline} • Capital: {currentTerritory.capital}
             </p>
           </div>
         ) : (
           <div>
-            <h1 style={{ fontSize: "clamp(2.2rem, 4vw, 3rem)", marginBottom: "10px" }}>
+            <h1 style={{ marginBottom: "10px" }}>
               Destinations Across the 8 UTs
             </h1>
-            <p className="lead-text" style={{ maxWidth: "850px" }}>
+            <p className="lead-text" style={{ maxWidth: "70ch" }}>
               Browse verified destinations, ancient monasteries, high-altitude lakes, coral atolls, and UNESCO heritage monuments organized by Union Territory.
             </p>
           </div>
@@ -226,10 +226,10 @@ function DestinationsContent() {
             <div
               style={{
                 background: "var(--color-bg-surface)",
-                border: isSearchFocused ? "1px solid var(--stitch-accent, #C88E44)" : "1px solid var(--color-border-subtle)",
+                border: isSearchFocused ? "1px solid var(--color-accent)" : "1px solid var(--color-border-subtle)",
                 borderRadius: "var(--radius-pill)",
                 padding: "10px 18px",
-                boxShadow: isSearchFocused ? "0 4px 20px rgba(200, 142, 68, 0.15)" : "var(--shadow-card)",
+                boxShadow: isSearchFocused ? "var(--shadow-elevated)" : "var(--shadow-card)",
                 display: "flex",
                 alignItems: "center",
                 gap: "12px",
@@ -256,7 +256,7 @@ function DestinationsContent() {
                   boxShadow: "none",
                   background: "transparent",
                   width: "100%",
-                  fontSize: "1rem",
+                  fontSize: "var(--text-base)",
                   color: "var(--color-text-primary)",
                   padding: 0
                 }}
@@ -271,7 +271,7 @@ function DestinationsContent() {
                   aria-label="Clear search"
                   style={{
                     border: "none",
-                    background: "rgba(0,0,0,0.08)",
+                    background: "var(--color-bg-surface-alt)",
                     color: "var(--color-text-secondary)",
                     width: "24px",
                     height: "24px",
@@ -280,7 +280,7 @@ function DestinationsContent() {
                     alignItems: "center",
                     justifyContent: "center",
                     cursor: "pointer",
-                    fontSize: "0.75rem",
+                    fontSize: "var(--text-xs)",
                     fontWeight: 700,
                     flexShrink: 0,
                     transition: "all 0.15s ease"
@@ -300,10 +300,10 @@ function DestinationsContent() {
                   left: 0,
                   right: 0,
                   zIndex: 60,
-                  background: "var(--color-bg-surface-elevated, #ffffff)",
+                  background: "var(--color-bg-surface-elevated)",
                   border: "1px solid var(--color-border-subtle)",
                   borderRadius: "var(--radius-lg)",
-                  boxShadow: "0 12px 32px -4px rgba(0, 0, 0, 0.15)",
+                  boxShadow: "var(--shadow-elevated)",
                   overflow: "hidden",
                   maxHeight: "380px",
                   overflowY: "auto"
@@ -311,7 +311,7 @@ function DestinationsContent() {
               >
                 {searchSuggestions.territories.length > 0 && (
                   <div style={{ padding: "8px 0" }}>
-                    <div style={{ padding: "6px 16px", fontSize: "0.72rem", fontWeight: 700, textTransform: "uppercase", color: "var(--color-text-muted)", letterSpacing: "0.05em" }}>
+                    <div style={{ padding: "6px 16px", fontSize: "var(--text-xs)", fontWeight: 600, color: "var(--color-text-muted)" }}>
                       Union Territories
                     </div>
                     {searchSuggestions.territories.map(ut => (
@@ -331,11 +331,11 @@ function DestinationsContent() {
                       >
                         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                           <div>
-                            <div style={{ fontWeight: 600, fontSize: "0.925rem", color: "var(--color-text-primary)" }}>{ut.name}</div>
-                            <div style={{ fontSize: "0.78rem", color: "var(--color-text-secondary)" }}>Capital: {ut.capital}</div>
+                            <div style={{ fontWeight: 600, fontSize: "var(--text-sm)", color: "var(--color-text-primary)" }}>{ut.name}</div>
+                            <div style={{ fontSize: "var(--text-xs)", color: "var(--color-text-secondary)" }}>Capital: {ut.capital}</div>
                           </div>
                         </div>
-                        <span style={{ fontSize: "0.75rem", color: "var(--stitch-accent, #C88E44)", fontWeight: 600 }}>Explore →</span>
+                        <span style={{ fontSize: "var(--text-xs)", color: "var(--color-accent)", fontWeight: 600 }}>Explore →</span>
                       </div>
                     ))}
                   </div>
@@ -343,7 +343,7 @@ function DestinationsContent() {
 
                 {searchSuggestions.destinations.length > 0 && (
                   <div style={{ padding: "8px 0", borderTop: searchSuggestions.territories.length > 0 ? "1px solid var(--color-border-subtle)" : "none" }}>
-                    <div style={{ padding: "6px 16px", fontSize: "0.72rem", fontWeight: 700, textTransform: "uppercase", color: "var(--color-text-muted)", letterSpacing: "0.05em" }}>
+                    <div style={{ padding: "6px 16px", fontSize: "var(--text-xs)", fontWeight: 600, color: "var(--color-text-muted)" }}>
                       Destinations & Places
                     </div>
                     {searchSuggestions.destinations.map(d => (
@@ -365,18 +365,18 @@ function DestinationsContent() {
                       >
                         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                           <div>
-                            <div style={{ fontWeight: 600, fontSize: "0.925rem", color: "var(--color-text-primary)" }}>{d.name}</div>
-                            <div style={{ fontSize: "0.78rem", color: "var(--color-text-secondary)" }}>{d.territoryName} • {d.type}</div>
+                            <div style={{ fontWeight: 600, fontSize: "var(--text-sm)", color: "var(--color-text-primary)" }}>{d.name}</div>
+                            <div style={{ fontSize: "var(--text-xs)", color: "var(--color-text-secondary)" }}>{d.territoryName} • {d.type}</div>
                           </div>
                         </div>
-                        <span style={{ fontSize: "0.75rem", color: "var(--color-text-muted)" }}>View Place →</span>
+                        <span style={{ fontSize: "var(--text-xs)", color: "var(--color-text-muted)" }}>View Place →</span>
                       </Link>
                     ))}
                   </div>
                 )}
 
                 {searchSuggestions.territories.length === 0 && searchSuggestions.destinations.length === 0 && (
-                  <div style={{ padding: "20px 16px", textAlign: "center", color: "var(--color-text-muted)", fontSize: "0.875rem" }}>
+                  <div style={{ padding: "20px 16px", textAlign: "center", color: "var(--color-text-muted)", fontSize: "var(--text-sm)" }}>
                     No territories or places match &ldquo;{searchQuery}&rdquo;
                   </div>
                 )}
@@ -387,7 +387,7 @@ function DestinationsContent() {
           {/* Results when searching from main hub */}
           {searchQuery.trim() && globalMatchingDestinations.length > 0 && (
             <div style={{ marginBottom: "var(--space-3xl)" }}>
-              <h2 style={{ fontSize: "1.35rem", fontWeight: 700, marginBottom: "var(--space-lg)", color: "var(--color-text-primary)" }}>
+              <h2 style={{ marginBottom: "var(--space-lg)" }}>
                 Destinations & Places ({globalMatchingDestinations.length})
               </h2>
               <div
@@ -421,16 +421,16 @@ function DestinationsContent() {
                     </div>
 
                     <div className="destination-card-body" style={{ padding: "var(--space-lg)", display: "flex", flexDirection: "column", flexGrow: 1 }}>
-                      <h2 className="destination-card-title" style={{ fontSize: "1.25rem", fontWeight: 700, marginBottom: "8px" }}>
+                      <h2 className="destination-card-title" style={{ fontSize: "var(--text-lg)", fontWeight: 700, marginBottom: "8px" }}>
                         {dest.name}
                       </h2>
-                      <p className="destination-card-desc" style={{ fontSize: "0.875rem", color: "var(--color-text-secondary)", lineHeight: 1.5, marginBottom: "14px", flexGrow: 1 }}>
+                      <p className="destination-card-desc" style={{ fontSize: "var(--text-sm)", color: "var(--color-text-secondary)", lineHeight: 1.5, marginBottom: "14px", flexGrow: 1 }}>
                         {dest.shortDescription}
                       </p>
 
                       <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", marginBottom: "14px" }}>
                         {(dest.categories || []).map((c, idx) => (
-                          <span key={idx} className="badge badge-neutral" style={{ fontSize: "0.68rem", padding: "2px 8px" }}>
+                          <span key={idx} className="badge badge-neutral" style={{ padding: "2px 8px" }}>
                             {c}
                           </span>
                         ))}
@@ -474,7 +474,7 @@ function DestinationsContent() {
           {filteredTerritories.length > 0 && (
             <div>
               {searchQuery.trim() && (
-                <h2 style={{ fontSize: "1.35rem", fontWeight: 700, marginBottom: "var(--space-lg)", color: "var(--color-text-primary)" }}>
+                <h2 style={{ marginBottom: "var(--space-lg)" }}>
                   Union Territories ({filteredTerritories.length})
                 </h2>
               )}
@@ -501,7 +501,7 @@ function DestinationsContent() {
                       onClick={() => handleSelectTerritory(ut.id)}
                     >
                       {/* Hero Media Thumbnail */}
-                      <div style={{ position: "relative", height: "280px", overflow: "hidden", background: "#1a1a1a" }}>
+                      <div style={{ position: "relative", height: "280px", overflow: "hidden", background: "var(--color-board-dark)" }}>
                         <img
                           src={ut.heroImage || ut.thumbnailImage}
                           alt={ut.name}
@@ -517,22 +517,22 @@ function DestinationsContent() {
                           style={{
                             position: "absolute",
                             inset: 0,
-                            background: "linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.45) 100%)"
+                            background: "linear-gradient(180deg, rgba(16,20,28,0.05) 0%, rgba(16,20,28,0.45) 100%)"
                           }}
                         />
                       </div>
 
                       {/* Body Content */}
                       <div style={{ padding: "var(--space-lg)", display: "flex", flexDirection: "column", flexGrow: 1 }}>
-                        <h2 style={{ fontSize: "1.35rem", fontWeight: 700, marginBottom: "6px", color: "var(--color-text-primary)" }}>
+                        <h2 style={{ fontSize: "var(--text-lg)", fontWeight: 700, marginBottom: "6px", color: "var(--color-text-primary)" }}>
                           {ut.name}
                         </h2>
-                        <p style={{ fontSize: "0.85rem", color: "var(--stitch-accent, #C88E44)", fontWeight: 600, marginBottom: "10px" }}>
+                        <p style={{ fontSize: "var(--text-sm)", color: "var(--color-text-primary)", fontWeight: 600, marginBottom: "10px" }}>
                           {ut.tagline}
                         </p>
                         <p
                           style={{
-                            fontSize: "0.875rem",
+                            fontSize: "var(--text-sm)",
                             color: "var(--color-text-secondary)",
                             lineHeight: 1.55,
                             marginBottom: "var(--space-md)",
@@ -548,16 +548,17 @@ function DestinationsContent() {
                             display: "flex",
                             justifyContent: "space-between",
                             alignItems: "center",
+                            gap: "12px",
                             paddingTop: "14px",
                             borderTop: "1px solid var(--color-border-subtle)",
                             marginTop: "auto"
                           }}
                         >
                           <div>
-                            <div style={{ fontSize: "0.72rem", color: "var(--color-text-muted)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: "2px" }}>
+                            <div style={{ fontSize: "var(--text-xs)", color: "var(--color-text-muted)", fontWeight: 600, marginBottom: "2px" }}>
                               Best time to visit
                             </div>
-                            <div style={{ fontSize: "0.85rem", fontWeight: 700, color: "var(--color-text-primary)" }}>
+                            <div style={{ fontSize: "var(--text-sm)", fontWeight: 700, color: "var(--color-text-primary)" }}>
                               {ut.weatherSnapshot.bestMonths}
                             </div>
                           </div>
@@ -612,7 +613,7 @@ function DestinationsContent() {
               display: "flex",
               alignItems: "flex-end",
               padding: "56px 40px",
-              color: "#ffffff",
+              color: "var(--color-on-image)",
               backgroundImage: `url('${currentTerritory.heroImage || currentTerritory.thumbnailImage}')`,
               backgroundSize: "cover",
               backgroundPosition: "center",
@@ -623,17 +624,17 @@ function DestinationsContent() {
               style={{
                 position: "absolute",
                 inset: 0,
-                background: "linear-gradient(180deg, rgba(15,23,42,0.15) 0%, rgba(15,23,42,0.85) 100%)"
+                background: "linear-gradient(180deg, rgba(16,20,28,0.15) 0%, rgba(16,20,28,0.85) 100%)"
               }}
             />
             <div style={{ position: "relative", zIndex: 2, maxWidth: "880px" }}>
-              <h2 style={{ color: "#ffffff", fontSize: "clamp(2rem, 4.5vw, 3rem)", fontWeight: 800, marginBottom: "12px", lineHeight: 1.2 }}>
+              <h2 style={{ color: "var(--color-on-image)", marginBottom: "12px" }}>
                 All Places in {currentTerritory.name}
               </h2>
-              <p style={{ color: "rgba(255,255,255,0.92)", fontSize: "1.05rem", lineHeight: 1.6, maxWidth: "840px", marginBottom: "8px" }}>
+              <p style={{ color: "var(--color-on-image-muted)", fontSize: "var(--text-base)", lineHeight: 1.6, maxWidth: "70ch", marginBottom: "8px" }}>
                 {currentTerritory.description}
               </p>
-              <p style={{ color: "rgba(255,255,255,0.95)", fontSize: "1rem", fontWeight: 600 }}>
+              <p style={{ color: "var(--color-on-image)", fontSize: "var(--text-base)", fontWeight: 600 }}>
                 Best time to visit: {currentTerritory.weatherSnapshot.bestMonths}
               </p>
             </div>
@@ -660,7 +661,7 @@ function DestinationsContent() {
             >
               {/* Search within Territory */}
               <div>
-                <label className="search-label" htmlFor="territory-place-search" style={{ fontSize: "0.75rem", fontWeight: 700, textTransform: "uppercase", color: "var(--color-text-muted)", display: "block", marginBottom: "6px" }}>
+                <label className="search-label" htmlFor="territory-place-search" style={{ fontSize: "var(--text-xs)", fontWeight: 600, color: "var(--color-text-muted)", display: "block", marginBottom: "6px" }}>
                   Search Places in {currentTerritory.shortName}
                 </label>
                 <div
@@ -684,7 +685,7 @@ function DestinationsContent() {
                       background: "transparent",
                       padding: "10px 0",
                       width: "100%",
-                      fontSize: "0.9rem",
+                      fontSize: "var(--text-sm)",
                       color: "var(--color-text-primary)"
                     }}
                     placeholder={`Search in ${currentTerritory.shortName}...`}
@@ -698,7 +699,7 @@ function DestinationsContent() {
                       aria-label="Clear search"
                       style={{
                         border: "none",
-                        background: "rgba(0,0,0,0.08)",
+                        background: "var(--color-bg-surface-alt)",
                         color: "var(--color-text-secondary)",
                         width: "20px",
                         height: "20px",
@@ -707,7 +708,7 @@ function DestinationsContent() {
                         alignItems: "center",
                         justifyContent: "center",
                         cursor: "pointer",
-                        fontSize: "0.7rem",
+                        fontSize: "var(--text-xs)",
                         fontWeight: 700
                       }}
                     >
@@ -719,7 +720,7 @@ function DestinationsContent() {
 
               {/* Styled Category Dropdown */}
               <div>
-                <label className="search-label" htmlFor="territory-category-filter" style={{ fontSize: "0.75rem", fontWeight: 700, textTransform: "uppercase", color: "var(--color-text-muted)", display: "block", marginBottom: "6px" }}>
+                <label className="search-label" htmlFor="territory-category-filter" style={{ fontSize: "var(--text-xs)", fontWeight: 600, color: "var(--color-text-muted)", display: "block", marginBottom: "6px" }}>
                   Experience / Category
                 </label>
                 <div style={{ position: "relative" }}>
@@ -732,7 +733,7 @@ function DestinationsContent() {
                       borderRadius: "var(--radius-md)",
                       border: "1px solid var(--color-border-subtle)",
                       width: "100%",
-                      fontSize: "0.9rem",
+                      fontSize: "var(--text-sm)",
                       color: "var(--color-text-primary)",
                       cursor: "pointer",
                       outline: "none",
@@ -822,16 +823,16 @@ function DestinationsContent() {
 
                 {/* Content: Title, description, tags, footer without UT name or Best time */}
                 <div className="destination-card-body" style={{ padding: "var(--space-lg)", display: "flex", flexDirection: "column", flexGrow: 1 }}>
-                  <h2 className="destination-card-title" style={{ fontSize: "1.25rem", fontWeight: 700, marginBottom: "8px" }}>
+                  <h2 className="destination-card-title" style={{ fontSize: "var(--text-lg)", fontWeight: 700, marginBottom: "8px" }}>
                     {dest.name}
                   </h2>
-                  <p className="destination-card-desc" style={{ fontSize: "0.875rem", color: "var(--color-text-secondary)", lineHeight: 1.5, marginBottom: "14px", flexGrow: 1 }}>
+                  <p className="destination-card-desc" style={{ fontSize: "var(--text-sm)", color: "var(--color-text-secondary)", lineHeight: 1.5, marginBottom: "14px", flexGrow: 1 }}>
                     {dest.shortDescription}
                   </p>
 
                   <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", marginBottom: "14px" }}>
                     {dest.categories.map((c, idx) => (
-                      <span key={idx} className="badge badge-neutral" style={{ fontSize: "0.68rem", padding: "2px 8px" }}>
+                      <span key={idx} className="badge badge-neutral" style={{ padding: "2px 8px" }}>
                         {c}
                       </span>
                     ))}
@@ -891,20 +892,20 @@ function DestinationsContent() {
           {/* Verified Emergency Support for Current Territory (Positioned at bottom) */}
           <div
             style={{
-              background: "var(--color-bg-surface-elevated, #F0EADE)",
-              borderRadius: "var(--radius-xl, 20px)",
+              background: "var(--color-bg-surface-elevated)",
+              borderRadius: "var(--radius-xl)",
               padding: "28px 32px",
               marginTop: "var(--space-2xl)",
-              borderLeft: "5px solid var(--color-danger, #BA1A1A)",
+              border: "1px solid var(--color-emergency)",
               boxShadow: "var(--shadow-subtle)",
             }}
           >
             <h3
               className="font-serif"
               style={{
-                fontSize: "1.45rem",
+                fontSize: "var(--text-xl)",
                 fontWeight: 700,
-                color: "var(--color-danger, #BA1A1A)",
+                color: "var(--color-emergency)",
                 marginBottom: "20px",
                 lineHeight: 1.25,
               }}
@@ -925,8 +926,8 @@ function DestinationsContent() {
                   key={idx}
                   href={`tel:${contact.number.replace(/[^0-9]/g, "")}`}
                   style={{
-                    background: "var(--color-bg-surface, #FFFFFF)",
-                    borderRadius: "var(--radius-lg, 14px)",
+                    background: "var(--color-bg-surface)",
+                    borderRadius: "var(--radius-lg)",
                     padding: "16px 20px",
                     border: "1px solid var(--color-border-subtle)",
                     textDecoration: "none",
@@ -936,7 +937,7 @@ function DestinationsContent() {
                   }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.transform = "translateY(-2px)";
-                    e.currentTarget.style.borderColor = "var(--color-danger, #BA1A1A)";
+                    e.currentTarget.style.borderColor = "var(--color-emergency)";
                     e.currentTarget.style.boxShadow = "var(--shadow-card)";
                   }}
                   onMouseLeave={(e) => {
@@ -947,7 +948,7 @@ function DestinationsContent() {
                 >
                   <div
                     style={{
-                      fontSize: "0.78rem",
+                      fontSize: "var(--text-xs)",
                       fontWeight: 600,
                       color: "var(--color-text-secondary)",
                       marginBottom: "6px",
@@ -957,9 +958,10 @@ function DestinationsContent() {
                   </div>
                   <div
                     style={{
-                      fontSize: "1.45rem",
-                      fontWeight: 800,
-                      color: "var(--color-danger, #BA1A1A)",
+                      fontSize: "var(--text-xl)",
+                      fontWeight: 700,
+                      fontVariantNumeric: "tabular-nums",
+                      color: "var(--color-emergency)",
                       lineHeight: 1.1,
                     }}
                   >
@@ -970,7 +972,7 @@ function DestinationsContent() {
             </div>
 
             {currentTerritory.officialPortal && (
-              <div style={{ fontSize: "0.825rem", color: "var(--color-text-muted)", marginTop: "12px" }}>
+              <div style={{ fontSize: "var(--text-xs)", color: "var(--color-text-muted)", marginTop: "12px" }}>
                 Official Portal:{" "}
                 <a
                   href={currentTerritory.officialPortal}

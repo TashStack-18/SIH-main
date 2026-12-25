@@ -15,60 +15,42 @@ const BOOKING_INTENTS = [
     label: "Flights",
     description: "Get there",
     icon: Plane,
-    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 12_40_50 AM.png",
-    accentColor: "#f0f8ff",
-    iconBg: "rgba(240,248,255,0.7)",
-    iconTint: "#0070f3"
+    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 12_40_50 AM.png"
   },
   {
     id: "STAYS",
     label: "Stays",
     description: "Hotels & homes",
     icon: Bed,
-    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 12_44_54 AM.png",
-    accentColor: "#fffaf0",
-    iconBg: "rgba(255,235,214,0.7)",
-    iconTint: "#d97706"
+    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 12_44_54 AM.png"
   },
   {
     id: "TRAINS",
     label: "Trains",
     description: "Rail journeys",
     icon: Train,
-    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 12_49_34 AM.png",
-    accentColor: "#f0fdf4",
-    iconBg: "rgba(220,252,231,0.7)",
-    iconTint: "#16a34a"
+    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 12_49_34 AM.png"
   },
   {
     id: "LOCAL_TRANSPORT",
     label: "Local transport",
     description: "Cabs & transfers",
     icon: Car,
-    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 01_06_55 AM.png",
-    accentColor: "#fffbeb",
-    iconBg: "rgba(254,243,199,0.7)",
-    iconTint: "#d97706"
+    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 01_06_55 AM.png"
   },
   {
     id: "GUIDES_EXPERIENCES",
     label: "Guides & experiences",
     description: "Local operators",
     icon: Users,
-    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 01_10_00 AM.png",
-    accentColor: "#f5f3ff",
-    iconBg: "rgba(237,233,254,0.7)",
-    iconTint: "#7c3aed"
+    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 01_10_00 AM.png"
   },
   {
     id: "TEMPLE_DARSHAN",
     label: "Temple / Darshan",
     description: "Official pilgrimage bookings",
     icon: Landmark,
-    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 01_14_47 AM.png",
-    accentColor: "#fff1f2",
-    iconBg: "rgba(255,228,230,0.7)",
-    iconTint: "#e11d48"
+    image: "/images/bookingcards/ChatGPT Image Sep 20, 2026, 01_14_47 AM.png"
   },
 ] as const;
 
@@ -237,14 +219,14 @@ export function BookingsContent() {
           transition: all 0.3s ease-out;
           outline: none;
           border-radius: 20px;
-          border: 1px solid var(--color-border-subtle, rgba(0,0,0,0.05));
-          box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+          border: 1px solid var(--color-border-subtle);
+          box-shadow: var(--shadow-card);
           height: 280px;
           cursor: pointer;
         }
         .booking-card-item:hover, .booking-card-item:focus-visible {
           transform: translateY(-4px);
-          box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+          box-shadow: var(--shadow-elevated);
         }
         .booking-card-image-wrapper {
           position: absolute;
@@ -267,7 +249,7 @@ export function BookingsContent() {
           left: 0;
           right: 0;
           height: 60%;
-          background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.60));
+          background: linear-gradient(to bottom, transparent, rgba(16,20,28,0.82));
           pointer-events: none;
           z-index: 1;
         }
@@ -291,7 +273,9 @@ export function BookingsContent() {
           flex-shrink: 0;
           width: 48px;
           height: 48px;
-          backdrop-filter: blur(4px);
+          background-color: var(--color-image-chip-bg);
+          border: 1px solid var(--color-image-chip-border);
+          color: var(--color-on-image-accent);
         }
         .booking-card-arrow-circle {
           display: flex;
@@ -301,15 +285,13 @@ export function BookingsContent() {
           flex-shrink: 0;
           width: 36px;
           height: 36px;
-          background-color: rgba(255,255,255,0.2);
-          backdrop-filter: blur(4px);
-          border: 1px solid rgba(255,255,255,0.4);
-          color: #ffffff;
+          background-color: var(--color-image-chip-bg);
+          border: 1px solid var(--color-image-chip-border);
+          color: var(--color-on-image);
           transition: transform 0.3s ease, background-color 0.3s ease;
         }
         .booking-card-item:hover .booking-card-arrow-circle, .booking-card-item:focus-visible .booking-card-arrow-circle {
           transform: translateX(4px);
-          background-color: rgba(255,255,255,0.3);
         }
       `}</style>
 
@@ -331,10 +313,10 @@ export function BookingsContent() {
 
       {!activeIntent ? (
         <section style={{ maxWidth: "1000px", margin: "40px auto", textAlign: "center" }}>
-          <h4 style={{ fontSize: "0.85rem", textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--color-accent, #C88E44)", fontWeight: 800, marginBottom: "16px" }}>
+          <h4 style={{ fontSize: "var(--text-sm)", color: "var(--color-text-secondary)", fontWeight: 600, marginBottom: "16px" }}>
             Book with Dishaara
           </h4>
-          <h1 className="font-serif" style={{ fontSize: "clamp(2rem, 4vw, 3.5rem)", marginBottom: "var(--space-2xl)", color: "var(--color-text-primary, #2D1B14)", lineHeight: 1.1 }}>
+          <h1 className="font-serif" style={{ marginBottom: "var(--space-2xl)", color: "var(--color-text-primary)" }}>
             Where do you want Dishaara to help?
           </h1>
 
@@ -346,7 +328,7 @@ export function BookingsContent() {
                   key={intent.id}
                   onClick={() => setActiveIntent(intent.id as BookingServiceCategory)}
                   className="booking-card-item"
-                  style={{ backgroundColor: "#1c1c28" }}
+                  style={{ backgroundColor: "var(--color-board-dark)" }}
                 >
                   <div className="booking-card-image-wrapper">
                     <Image
@@ -362,16 +344,13 @@ export function BookingsContent() {
 
                   <div className="booking-card-content">
                     <div style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: "16px" }}>
-                      <div
-                        className="booking-card-icon-circle"
-                        style={{ backgroundColor: intent.iconBg, color: intent.iconTint }}
-                      >
+                      <div className="booking-card-icon-circle">
                         <Icon size={24} strokeWidth={2} />
                       </div>
 
                       <div style={{ display: "flex", flexDirection: "column", textAlign: "left" }}>
-                        <h3 style={{ fontSize: "1.15rem", fontWeight: 700, color: "#ffffff", margin: "0 0 2px 0", lineHeight: 1.2 }}>{intent.label}</h3>
-                        <p style={{ fontSize: "0.9rem", color: "rgba(255,255,255,0.85)", margin: 0 }}>{intent.description}</p>
+                        <h3 style={{ fontSize: "var(--text-lg)", fontWeight: 700, color: "var(--color-on-image)", margin: "0 0 2px 0", lineHeight: 1.2 }}>{intent.label}</h3>
+                        <p style={{ fontSize: "var(--text-sm)", color: "var(--color-on-image-muted)", margin: 0 }}>{intent.description}</p>
                       </div>
                     </div>
 
@@ -391,7 +370,7 @@ export function BookingsContent() {
                 background: "transparent",
                 border: "none",
                 color: "var(--color-text-secondary)",
-                fontSize: "0.95rem",
+                fontSize: "var(--text-sm)",
                 textDecoration: "underline",
                 cursor: "pointer",
                 padding: "8px 16px"
@@ -410,7 +389,7 @@ export function BookingsContent() {
               background: "transparent",
               border: "none",
               color: "var(--color-text-secondary)",
-              fontSize: "0.9rem",
+              fontSize: "var(--text-sm)",
               cursor: "pointer",
               marginBottom: "24px",
               display: "flex",
@@ -422,16 +401,16 @@ export function BookingsContent() {
           </button>
 
           <div style={{
-            background: "var(--color-bg-surface-elevated, #FFFFFF)",
+            background: "var(--color-bg-surface)",
             borderRadius: "20px",
             padding: "40px",
             border: "1px solid var(--color-border-subtle)",
-            boxShadow: "0 12px 40px rgba(45,27,20,0.05)"
+            boxShadow: "var(--shadow-card)"
           }}>
-            <h2 className="font-serif" style={{ fontSize: "2.2rem", marginBottom: "8px", color: "var(--color-text-primary)" }}>
+            <h2 className="font-serif" style={{ fontSize: "var(--text-2xl)", marginBottom: "8px", color: "var(--color-text-primary)" }}>
               {BOOKING_INTENTS.find(i => i.id === activeIntent)?.label}
             </h2>
-            <p style={{ color: "var(--color-text-secondary)", marginBottom: "32px", fontSize: "1.05rem" }}>
+            <p style={{ color: "var(--color-text-secondary)", marginBottom: "32px", fontSize: "var(--text-base)" }}>
               {activeIntent === "GUIDES_EXPERIENCES"
                 ? "Find local guides and experiences for your destination."
                 : "Provide the details below to construct your verified handoff."}
@@ -443,20 +422,20 @@ export function BookingsContent() {
 
               {(activeIntent === "FLIGHTS" || activeIntent === "TRAINS" || activeIntent === "LOCAL_TRANSPORT") && (
                 <div>
-                  <label style={{ display: "block", fontSize: "0.9rem", fontWeight: 600, marginBottom: "8px" }}>From</label>
+                  <label style={{ display: "block", fontSize: "var(--text-sm)", fontWeight: 600, marginBottom: "8px" }}>From</label>
                   <input
                     type="text"
                     value={origin}
                     onChange={(e) => setOrigin(e.target.value)}
                     placeholder="City or Airport"
-                    style={{ width: "100%", padding: "14px", borderRadius: "10px", border: "1px solid var(--color-border-subtle)", fontSize: "1rem" }}
+                    style={{ width: "100%", padding: "14px", borderRadius: "10px", border: "1px solid var(--color-border-medium)", fontSize: "var(--text-base)", background: "var(--color-bg-surface)", color: "var(--color-text-primary)" }}
                   />
                 </div>
               )}
 
               {activeIntent !== "LOCAL_TRANSPORT" && (
                 <div>
-                  <label style={{ display: "block", fontSize: "0.9rem", fontWeight: 600, marginBottom: "8px" }}>
+                  <label style={{ display: "block", fontSize: "var(--text-sm)", fontWeight: 600, marginBottom: "8px" }}>
                     {activeIntent === "TEMPLE_DARSHAN" ? "Temple / Shrine Location" : "Destination"}
                   </label>
                   <input
@@ -464,20 +443,20 @@ export function BookingsContent() {
                     value={destination}
                     onChange={(e) => setDestination(e.target.value)}
                     placeholder="City, State, or Region"
-                    style={{ width: "100%", padding: "14px", borderRadius: "10px", border: "1px solid var(--color-border-subtle)", fontSize: "1rem" }}
+                    style={{ width: "100%", padding: "14px", borderRadius: "10px", border: "1px solid var(--color-border-medium)", fontSize: "var(--text-base)", background: "var(--color-bg-surface)", color: "var(--color-text-primary)" }}
                   />
                 </div>
               )}
 
               {activeIntent === "LOCAL_TRANSPORT" && (
                 <div>
-                  <label style={{ display: "block", fontSize: "0.9rem", fontWeight: 600, marginBottom: "8px" }}>Drop-off</label>
+                  <label style={{ display: "block", fontSize: "var(--text-sm)", fontWeight: 600, marginBottom: "8px" }}>Drop-off</label>
                   <input
                     type="text"
                     value={destination}
                     onChange={(e) => setDestination(e.target.value)}
                     placeholder="Destination"
-                    style={{ width: "100%", padding: "14px", borderRadius: "10px", border: "1px solid var(--color-border-subtle)", fontSize: "1rem" }}
+                    style={{ width: "100%", padding: "14px", borderRadius: "10px", border: "1px solid var(--color-border-medium)", fontSize: "var(--text-base)", background: "var(--color-bg-surface)", color: "var(--color-text-primary)" }}
                   />
                 </div>
               )}
@@ -485,7 +464,7 @@ export function BookingsContent() {
               {(activeIntent === "FLIGHTS" || activeIntent === "STAYS" || activeIntent === "TRAINS") && (
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
                   <div>
-                    <label style={{ display: "block", fontSize: "0.9rem", fontWeight: 600, marginBottom: "8px" }}>
+                    <label style={{ display: "block", fontSize: "var(--text-sm)", fontWeight: 600, marginBottom: "8px" }}>
                       {activeIntent === "STAYS" ? "Check-in" : "Departure"}
                     </label>
                     <input
@@ -493,12 +472,12 @@ export function BookingsContent() {
                       min={minDateStr}
                       value={startDate}
                       onChange={(e) => setStartDate(e.target.value)}
-                      style={{ width: "100%", padding: "14px", borderRadius: "10px", border: "1px solid var(--color-border-subtle)", fontSize: "1rem" }}
+                      style={{ width: "100%", padding: "14px", borderRadius: "10px", border: "1px solid var(--color-border-medium)", fontSize: "var(--text-base)", background: "var(--color-bg-surface)", color: "var(--color-text-primary)" }}
                     />
                   </div>
                   {(activeIntent === "FLIGHTS" || activeIntent === "STAYS") && (
                     <div>
-                      <label style={{ display: "block", fontSize: "0.9rem", fontWeight: 600, marginBottom: "8px" }}>
+                      <label style={{ display: "block", fontSize: "var(--text-sm)", fontWeight: 600, marginBottom: "8px" }}>
                         {activeIntent === "STAYS" ? "Check-out" : "Return (Optional)"}
                       </label>
                       <input
@@ -506,7 +485,7 @@ export function BookingsContent() {
                         min={startDate || minDateStr}
                         value={endDate}
                         onChange={(e) => setEndDate(e.target.value)}
-                        style={{ width: "100%", padding: "14px", borderRadius: "10px", border: "1px solid var(--color-border-subtle)", fontSize: "1rem" }}
+                        style={{ width: "100%", padding: "14px", borderRadius: "10px", border: "1px solid var(--color-border-medium)", fontSize: "var(--text-base)", background: "var(--color-bg-surface)", color: "var(--color-text-primary)" }}
                       />
                     </div>
                   )}
@@ -515,11 +494,11 @@ export function BookingsContent() {
 
               {(activeIntent === "FLIGHTS" || activeIntent === "STAYS" || activeIntent === "TRAINS") && (
                 <div>
-                  <label style={{ display: "block", fontSize: "0.9rem", fontWeight: 600, marginBottom: "8px" }}>Travellers / Guests</label>
+                  <label style={{ display: "block", fontSize: "var(--text-sm)", fontWeight: 600, marginBottom: "8px" }}>Travellers / Guests</label>
                   <select
                     value={travellers}
                     onChange={(e) => setTravellers(e.target.value)}
-                    style={{ width: "100%", padding: "14px", borderRadius: "10px", border: "1px solid var(--color-border-subtle)", fontSize: "1rem", background: "white" }}
+                    style={{ width: "100%", padding: "14px", borderRadius: "10px", border: "1px solid var(--color-border-medium)", fontSize: "var(--text-base)", background: "var(--color-bg-surface)", color: "var(--color-text-primary)" }}
                   >
                     {[1, 2, 3, 4, 5, 6].map(n => <option key={n} value={n}>{n}</option>)}
                   </select>
@@ -528,7 +507,7 @@ export function BookingsContent() {
 
               <div style={{ marginTop: "16px", paddingTop: "24px", borderTop: "1px solid var(--color-border-subtle)" }}>
                 {activeIntent === "GUIDES_EXPERIENCES" && destination && !getTourHQUrl(destination) && (
-                  <p style={{ textAlign: "center", fontSize: "0.9rem", color: "var(--color-text-secondary)", marginBottom: "16px", padding: "12px", background: "var(--color-bg-canvas)", borderRadius: "8px", border: "1px dashed var(--color-border-subtle)" }}>
+                  <p style={{ textAlign: "center", fontSize: "var(--text-sm)", color: "var(--color-text-secondary)", marginBottom: "16px", padding: "12px", background: "var(--color-bg-canvas)", borderRadius: "8px", border: "1px dashed var(--color-border-subtle)" }}>
                     TourHQ guides aren't mapped for this destination yet.
                   </p>
                 )}
@@ -542,22 +521,22 @@ export function BookingsContent() {
                     width: "100%",
                     textAlign: "center",
                     background: (activeIntent === "GUIDES_EXPERIENCES" && destination && !getTourHQUrl(destination))
-                      ? "var(--color-bg-canvas, #FAF7F2)"
-                      : "var(--color-accent, #C88E44)",
+                      ? "var(--color-bg-surface-elevated)"
+                      : "var(--color-highlight)",
                     color: (activeIntent === "GUIDES_EXPERIENCES" && destination && !getTourHQUrl(destination))
-                      ? "var(--color-text-primary, #2D1B14)"
-                      : "#ffffff",
+                      ? "var(--color-text-primary)"
+                      : "var(--color-on-highlight)",
                     border: (activeIntent === "GUIDES_EXPERIENCES" && destination && !getTourHQUrl(destination))
                       ? "1px solid var(--color-border-subtle)"
                       : "none",
                     padding: "16px",
                     borderRadius: "12px",
-                    fontSize: "1.1rem",
-                    fontWeight: 800,
+                    fontSize: "var(--text-base)",
+                    fontWeight: 700,
                     textDecoration: "none",
                     boxShadow: (activeIntent === "GUIDES_EXPERIENCES" && destination && !getTourHQUrl(destination))
                       ? "none"
-                      : "0 4px 14px rgba(200, 142, 68, 0.3)",
+                      : "var(--shadow-card)",
                     opacity: buildHandoffUrl() === "#" ? 0.6 : 1,
                     cursor: buildHandoffUrl() === "#" ? "not-allowed" : "pointer"
                   }}
@@ -566,7 +545,7 @@ export function BookingsContent() {
                     ? "Enter destination to continue"
                     : `Continue to ${getProviderName()} ↗`}
                 </a>
-                <p style={{ textAlign: "center", fontSize: "0.8rem", color: "var(--color-text-muted)", marginTop: "12px" }}>
+                <p style={{ textAlign: "center", fontSize: "var(--text-xs)", color: "var(--color-text-muted)", marginTop: "12px" }}>
                   Booking is completed securely on the official provider's website.
                 </p>
               </div>
@@ -579,14 +558,14 @@ export function BookingsContent() {
             <div style={{
               marginTop: "32px",
               padding: "24px",
-              background: "var(--color-bg-canvas, #FAF7F2)",
+              background: "var(--color-bg-surface-elevated)",
               borderRadius: "16px",
               border: "1px solid var(--color-border-subtle)"
             }}>
-              <h4 style={{ fontSize: "0.8rem", fontWeight: 800, letterSpacing: "0.05em", color: "var(--color-text-secondary)", marginBottom: "8px" }}>
+              <h4 style={{ fontSize: "var(--text-xs)", fontWeight: 600, color: "var(--color-text-secondary)", marginBottom: "8px" }}>
                 {activeEssentials.title}
               </h4>
-              <p style={{ fontSize: "0.95rem", color: "var(--color-text-primary)", marginBottom: "16px" }}>
+              <p style={{ fontSize: "var(--text-sm)", color: "var(--color-text-primary)", marginBottom: "16px" }}>
                 {activeEssentials.description}
               </p>
               <a
@@ -596,11 +575,11 @@ export function BookingsContent() {
                 style={{
                   display: "inline-block",
                   padding: "10px 20px",
-                  border: "1px solid var(--color-accent, #C88E44)",
-                  color: "var(--color-accent, #C88E44)",
+                  border: "1px solid var(--color-accent)",
+                  color: "var(--color-accent)",
                   borderRadius: "8px",
-                  fontSize: "0.9rem",
-                  fontWeight: 700,
+                  fontSize: "var(--text-sm)",
+                  fontWeight: 600,
                   textDecoration: "none"
                 }}
               >
