@@ -54,6 +54,8 @@ const config: Config = {
       }
     },
   },
+  // main.css owns the reset and .container
+  corePlugins: { preflight: false, container: false },
   plugins: [],
 };
 export default config;

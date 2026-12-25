@@ -1,0 +1,15 @@
+/* Loaded before main.css so the hand-written styles win on ties.
+   Preflight is off (tailwind.config.ts) because main.css has its own reset;
+   the border rule below is the one part of it that border utilities need. */
+@tailwind base;
+
+@layer base {
+  *, ::before, ::after {
+    border-width: 0;
+    border-style: solid;
+    border-color: var(--color-border-subtle);
+  }
+}
+
+@tailwind components;
+@tailwind utilities;

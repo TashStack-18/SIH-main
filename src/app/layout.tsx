@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Anek_Latin, Kalam } from "next/font/google";
+import "@/src/css/tailwind.css";
 import "@/src/css/main.css";
 import "mapbox-gl/dist/mapbox-gl.css";
 import { siteConfig } from "@/src/config/site";
