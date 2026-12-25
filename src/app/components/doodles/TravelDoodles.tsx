@@ -94,18 +94,21 @@ const TERRITORY_ART: Record<string, ReactNode> = {
   ),
 };
 
-/** Die-cut sticker of a territory's landmark. */
-export function TerritoryDoodle({ id, className = "" }: { id: string; className?: string }) {
-  const art = TERRITORY_ART[id];
-  if (!art) return null;
+/** Die-cut sticker: the drawing twice, first as a white outline, then in ink. */
+export function Sticker({ className = "", children }: { className?: string; children: ReactNode }) {
   return (
     <svg className={`doodle doodle-sticker ${className}`} viewBox="-6 0 132 124" aria-hidden="true">
       <g filter="url(#doodle-ink)">
-        <g className="doodle-halo">{art}</g>
-        <g>{art}</g>
+        <g className="doodle-halo">{children}</g>
+        <g>{children}</g>
       </g>
     </svg>
   );
+}
+
+export function TerritoryDoodle({ id, className }: { id: string; className?: string }) {
+  const art = TERRITORY_ART[id];
+  return art ? <Sticker className={className}>{art}</Sticker> : null;
 }
 
 /** Auto-rickshaw road trip beside the page title. */
