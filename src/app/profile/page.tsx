@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BackpackDoodle } from "@/src/app/components/doodles/PageDoodles";
 import { VERIFIED_DESTINATIONS } from "@/src/lib/fixtures";
 
 export const metadata = {
@@ -11,10 +12,13 @@ export default function ProfilePage() {
 
   return (
     <main className="container section-spacing" role="main">
-      <div className="section-header">
-        <span className="badge badge-verified" style={{ width: "fit-content" }}>Yatri Vault</span>
-        <h1>My Profile & Travel Vault</h1>
-        <p className="lead-text">Manage your travel preferences, saved destinations, and trusted emergency contacts.</p>
+      <div className="section-header doodle-header">
+        <div>
+          <span className="badge badge-verified" style={{ width: "fit-content" }}>Yatri Vault</span>
+          <h1>My Profile & Travel Vault</h1>
+          <p className="lead-text">Manage your travel preferences, saved destinations, and trusted emergency contacts.</p>
+        </div>
+        <BackpackDoodle />
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "var(--space-2xl)" }}>

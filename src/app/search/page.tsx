@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SearchDoodle } from "@/src/app/components/doodles/PageDoodles";
 import { formatLabel } from "@/src/lib/utils";
 import {
   VERIFIED_DESTINATIONS,
@@ -81,10 +82,13 @@ export default async function SearchPage({
 
   return (
     <main className="container section-spacing" role="main">
-      <div className="section-header">
-        <span className="badge badge-verified" style={{ width: "fit-content" }}>Universal Tourism Search</span>
-        <h1>Search Results {query ? `for "${query}"` : territoryCode ? `for ${matchedTerritories[0]?.name || territoryCode}` : ""}</h1>
-        <p className="lead-text">Found {totalResults} verified records across the 8 Union Territories.</p>
+      <div className="section-header doodle-header">
+        <div>
+          <span className="badge badge-verified" style={{ width: "fit-content" }}>Universal Tourism Search</span>
+          <h1>Search Results {query ? `for "${query}"` : territoryCode ? `for ${matchedTerritories[0]?.name || territoryCode}` : ""}</h1>
+          <p className="lead-text">Found {totalResults} verified records across the 8 Union Territories.</p>
+        </div>
+        <SearchDoodle />
       </div>
 
       <form action="/search" method="GET" style={{ display: "flex", gap: "8px", marginBottom: "var(--space-2xl)", maxWidth: "680px" }}>

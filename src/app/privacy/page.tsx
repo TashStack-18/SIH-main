@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PadlockDoodle } from "@/src/app/components/doodles/PageDoodles";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -8,13 +9,16 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <main className="container section-spacing" role="main">
-      <div className="section-header" style={{ textAlign: "left", maxWidth: "70ch", margin: "0 auto", fontSize: "var(--text-base)" }}>
-        <h1 className="font-serif" style={{ marginBottom: "16px" }}>
-          Privacy Policy
-        </h1>
-        <p className="lead-text">
-          Effective Date: {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
-        </p>
+      <div className="section-header doodle-header" style={{ textAlign: "left", maxWidth: "70ch", margin: "0 auto", fontSize: "var(--text-base)" }}>
+        <div>
+          <h1 className="font-serif" style={{ marginBottom: "16px" }}>
+            Privacy Policy
+          </h1>
+          <p className="lead-text">
+            Effective Date: {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+          </p>
+        </div>
+        <PadlockDoodle />
       </div>
 
       <div style={{ maxWidth: "70ch", margin: "0 auto", lineHeight: 1.8, fontSize: "var(--text-base)" }}>

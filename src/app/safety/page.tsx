@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CareDoodle } from "@/src/app/components/doodles/PageDoodles";
 import { formatLabel } from "@/src/lib/utils";
 import { VERIFIED_NATIONAL_CONTACTS, VERIFIED_EMERGENCY_FACILITIES, VERIFIED_ADVISORIES } from "@/src/lib/fixtures";
 
@@ -10,11 +11,14 @@ export const metadata = {
 export default function SafetyPage() {
   return (
     <main className="container section-spacing" role="main">
-      <div className="section-header">
-        <h1>Safety Center & Emergency Hub</h1>
-        <p className="lead-text">
-          Instant access to verified 24x7 trauma centers, national emergency helplines, maritime rescue, and official travel advisories across India's 8 Union Territories.
-        </p>
+      <div className="section-header doodle-header">
+        <div>
+          <h1>Safety Center & Emergency Hub</h1>
+          <p className="lead-text">
+            Instant access to verified 24x7 trauma centers, national emergency helplines, maritime rescue, and official travel advisories across India's 8 Union Territories.
+          </p>
+        </div>
+        <CareDoodle />
       </div>
 
       <section style={{ marginBottom: "var(--space-3xl)" }}>
