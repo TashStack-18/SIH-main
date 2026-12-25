@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { DiaryDoodle } from '@/src/app/components/doodles/PageDoodles';
 import { ExperienceForm } from '@/src/app/components/experience/ExperienceForm';
 
 export const metadata: Metadata = {
@@ -12,6 +13,7 @@ export default function AddExperiencePage() {
       <div className="container mx-auto px-4">
         <div className="max-w-2xl mx-auto bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-2xl p-6 md:p-10 shadow-card">
           <div className="mb-8">
+            <DiaryDoodle />
             <h1 className="font-bold text-[var(--color-text-primary)] mb-2">
               Share Your Experience
             </h1>

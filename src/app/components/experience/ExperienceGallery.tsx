@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
+import { CameraDoodle } from "@/src/app/components/doodles/PageDoodles";
 import Link from "next/link";
 import { VERIFIED_DESTINATIONS } from "@/src/lib/fixtures";
 import type { ExperienceRecord } from "@/src/lib/api/experienceStore";
@@ -425,6 +426,7 @@ export function ExperienceGallery() {
             </div>
 
             {/* Handwritten Note: Bottom Right */}
+            <CameraDoodle />
             <div className="exp-note-bottomright">
               "Different places.<br />Same beautiful people."
             </div>

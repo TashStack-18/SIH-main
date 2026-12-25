@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { TerritoryScene } from "@/src/app/components/doodles/TerritoryScene";
 import Link from "next/link";
 import { VERIFIED_DESTINATIONS } from "@/src/lib/fixtures";
 import type { ExperienceRecord } from "@/src/lib/api/experienceStore";
@@ -277,6 +278,10 @@ export function ExperienceDetail({ id }: { id: string }) {
                 "{experience.travelTips}"
               </p>
             </div>
+          )}
+
+          {experience.territoryId && (
+            <TerritoryScene id={experience.territoryId} className="territory-scene-centered mt-12" />
           )}
 
           {/* Destination Link CTA if destination matches */}
