@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { formatLabel } from "@/src/lib/utils";
 import Link from 'next/link';
 import { VERIFIED_DESTINATIONS, VERIFIED_TERRITORIES } from '@/src/lib/fixtures';
 import { Coordinates } from '@/src/types/common';
@@ -187,7 +188,7 @@ export function YatraAiTravelContext({
               }}
             >
               <span className="badge badge-neutral" style={{ width: 'fit-content', background: 'var(--color-image-chip-bg)', border: '1px solid var(--color-image-chip-border)', color: 'var(--color-on-image)', fontSize: 'var(--text-xs)', marginBottom: '4px' }}>
-                {context.destinationData.territoryName} • {context.destinationData.type}
+                {context.destinationData.territoryName} • {formatLabel(context.destinationData.type)}
               </span>
               <h3 className="font-serif" style={{ color: 'var(--color-on-image)', fontSize: 'var(--text-lg)', margin: 0 }}>
                 {context.destinationData.name}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { formatLabel } from "@/src/lib/utils";
 import { VERIFIED_NATIONAL_CONTACTS, VERIFIED_EMERGENCY_FACILITIES, VERIFIED_ADVISORIES } from "@/src/lib/fixtures";
 
 export const metadata = {
@@ -21,7 +22,7 @@ export default function SafetyPage() {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "var(--space-md)" }}>
           {VERIFIED_NATIONAL_CONTACTS.map((c, idx) => (
             <a key={idx} href={`tel:${c.number}`} className="card card-hoverable" style={{ padding: "var(--space-lg)", textDecoration: "none" }}>
-              <div style={{ fontSize: "var(--text-xs)", fontWeight: 600, color: "var(--color-text-muted)" }}>{c.category}</div>
+              <div style={{ fontSize: "var(--text-xs)", fontWeight: 600, color: "var(--color-text-muted)" }}>{formatLabel(c.category)}</div>
               <div style={{ fontSize: "var(--text-xl)", fontWeight: 700, fontVariantNumeric: "tabular-nums", color: "var(--color-emergency)", margin: "2px 0" }}>{c.number}</div>
               <div style={{ fontWeight: 700, fontSize: "var(--text-sm)", color: "var(--color-text-primary)", marginBottom: "4px" }}>{c.service}</div>
               <div style={{ fontSize: "var(--text-xs)", color: "var(--color-text-secondary)" }}>{c.description}</div>
@@ -36,7 +37,7 @@ export default function SafetyPage() {
           {VERIFIED_ADVISORIES.map(adv => (
             <div key={adv.id} className="card" style={{ padding: "var(--space-lg)" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-                <span className={`badge ${adv.severity === 'CRITICAL' ? 'badge-danger' : 'badge-warning'}`}>{adv.severity} Severity</span>
+                <span className={`badge ${adv.severity === 'CRITICAL' ? 'badge-danger' : 'badge-warning'}`}>{formatLabel(adv.severity)} severity</span>
                 <span style={{ fontSize: "var(--text-xs)", fontWeight: 600, color: "var(--color-text-muted)" }}>{adv.territoryName}</span>
               </div>
               <h3 style={{ fontSize: "var(--text-lg)", marginBottom: "6px" }}>{adv.title}</h3>
@@ -63,7 +64,7 @@ export default function SafetyPage() {
           {VERIFIED_EMERGENCY_FACILITIES.map(ef => (
             <article key={ef.id} className="card" style={{ padding: "var(--space-lg)", display: "flex", flexDirection: "column" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
-                <span className="badge badge-verified">✓ {ef.type}</span>
+                <span className="badge badge-verified">✓ {formatLabel(ef.type)}</span>
                 <span className="badge badge-neutral">{ef.territoryName}</span>
               </div>
 

@@ -15,6 +15,7 @@
  */
 
 import React, { useState, useEffect, useCallback, useRef, Suspense } from 'react';
+import { formatLabel } from "@/src/lib/utils";
 import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { VERIFIED_DESTINATIONS, VERIFIED_TERRITORIES, VERIFIED_BOOKING_PROVIDERS } from '@/src/lib/fixtures';
@@ -172,9 +173,9 @@ function ItineraryContent() {
 
   // Async concurrency & cancellation ref
   const versionRef = useRef(1);
-  const abortControllerRef = useRef<AbortController | null>(null);
   // URL trip the user has just left; stops the loader below from rebuilding it
   const dismissedTripRef = useRef<string | null>(null);
+  const abortControllerRef = useRef<AbortController | null>(null);
 
   // Live real-time stop telemetry state
   const [liveStopWeather, setLiveStopWeather] = useState<{
@@ -406,8 +407,8 @@ function ItineraryContent() {
   };
 
   const handleChangeDestination = () => {
-    setItinerary(null);
     dismissedTripRef.current = destinationParam || territoryParam;
+    setItinerary(null);
     setSelectedDestination(null);
     setSelectedUt(null);
     setStep('DESTINATION');
@@ -652,7 +653,7 @@ function ItineraryContent() {
           boxShadow: 'var(--shadow-card)',
         }}>
           <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)', fontWeight: 700, marginBottom: '24px', textAlign: 'center' }}>
-            JOURNEY DETAILS
+            Journey details
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
@@ -748,7 +749,7 @@ function ItineraryContent() {
               className="btn btn-primary"
               style={{ width: '100%', padding: '16px', fontSize: 'var(--text-base)', fontWeight: 600 }}
             >
-              BUILD MY JOURNEY &rarr;
+              Build my journey &rarr;
             </button>
           </div>
         </div>
@@ -911,7 +912,7 @@ function ItineraryContent() {
         >
           <div>
             <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--color-text-muted)', marginBottom: '4px' }}>
-              JOURNEY CHECK • {feasibility.overallHealth}
+              Journey check • {formatLabel(feasibility.overallHealth)}
             </div>
             <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-primary)' }}>
               {feasibility.headlineExplanation}
@@ -982,7 +983,7 @@ function ItineraryContent() {
                               color: 'var(--color-text-secondary)',
                               fontWeight: 700,
                             }}>
-                              {item.type}
+                              {formatLabel(item.type)}
                             </div>
                           </div>
 
@@ -1032,7 +1033,7 @@ function ItineraryContent() {
           {detourRecommendations.length > 0 && (
             <div style={{ marginTop: '20px', padding: '32px 0', borderTop: '1px solid var(--color-border-subtle)' }}>
               <div style={{ fontSize: 'var(--text-sm)', fontWeight: 700, color: 'var(--color-text-primary)', marginBottom: '16px' }}>
-                ALONG YOUR ROUTE RECOMMENDATIONS
+                Recommended along your route
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -1108,7 +1109,7 @@ function ItineraryContent() {
           {/* Official Booking Providers Section */}
           <div style={{ marginTop: '32px' }}>
             <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--color-text-muted)', marginBottom: '12px' }}>
-              BOOKING & OFFICIAL LINKS
+              Booking & official links
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {VERIFIED_BOOKING_PROVIDERS.filter((p) => p.territoryCoverage?.includes(itinerary.territoryId as any)).map((p) => (

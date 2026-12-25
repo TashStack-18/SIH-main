@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { formatLabel } from "@/src/lib/utils";
 import {
   VERIFIED_DESTINATIONS,
   VERIFIED_TERRITORIES,
@@ -105,7 +106,7 @@ export default async function SearchPage({
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: "var(--space-lg)" }}>
               {matchedDestinations.map(d => (
                 <div key={d.id} className="card card-hoverable" style={{ padding: "var(--space-lg)" }}>
-                  <div style={{ fontSize: "var(--text-xs)", fontWeight: 600, color: "var(--color-text-muted)", marginBottom: "4px" }}>{d.territoryName} • {d.type}</div>
+                  <div style={{ fontSize: "var(--text-xs)", fontWeight: 600, color: "var(--color-text-muted)", marginBottom: "4px" }}>{d.territoryName} • {formatLabel(d.type)}</div>
                   <h3 style={{ fontSize: "var(--text-lg)", marginBottom: "6px" }}>{d.name}</h3>
                   <p style={{ fontSize: "var(--text-sm)", color: "var(--color-text-secondary)", marginBottom: "12px" }}>{d.shortDescription}</p>
                   <Link href={`/destinations/${d.slug}`} className="btn btn-sm btn-outline">Explore Place →</Link>
@@ -172,7 +173,7 @@ export default async function SearchPage({
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: "var(--space-md)" }}>
               {matchedSafety.map((c, idx) => (
                 <a key={idx} href={`tel:${c.number}`} className="card card-hoverable" style={{ padding: "var(--space-lg)", textDecoration: "none" }}>
-                  <div style={{ fontSize: "var(--text-xs)", fontWeight: 600, color: "var(--color-text-muted)" }}>{c.category}</div>
+                  <div style={{ fontSize: "var(--text-xs)", fontWeight: 600, color: "var(--color-text-muted)" }}>{formatLabel(c.category)}</div>
                   <div style={{ fontSize: "var(--text-xl)", fontWeight: 700, fontVariantNumeric: "tabular-nums", color: "var(--color-emergency)", margin: "2px 0" }}>{c.number}</div>
                   <div style={{ fontWeight: 700, fontSize: "var(--text-sm)", color: "var(--color-text-primary)", marginBottom: "4px" }}>{c.service}</div>
                   <div style={{ fontSize: "var(--text-xs)", color: "var(--color-text-secondary)" }}>{c.description}</div>

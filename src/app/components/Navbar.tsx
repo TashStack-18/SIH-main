@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { formatLabel } from "@/src/lib/utils";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { BrandLogo } from "./BrandLogo";
@@ -160,7 +161,7 @@ export function Navbar() {
         results.push({
           id: `dest-${d.id}`,
           title: d.name,
-          subtitle: `${d.territoryName} • ${d.type}`,
+          subtitle: `${d.territoryName} • ${formatLabel(d.type)}`,
           category: "Destination",
           badge: d.type || "Attraction",
           href: `/destinations/${d.slug}`,
@@ -219,7 +220,7 @@ export function Navbar() {
         results.push({
           id: `safety-${idx}`,
           title: `${c.service} (${c.number})`,
-          subtitle: `${c.category} • ${c.description}`,
+          subtitle: `${formatLabel(c.category)} • ${c.description}`,
           category: "Safety",
           badge: "Emergency Helpline",
           href: "/safety",

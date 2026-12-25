@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { formatLabel } from "@/src/lib/utils";
 import { VERIFIED_TERRITORIES, VERIFIED_DESTINATIONS, VERIFIED_FESTIVALS } from "@/src/lib/fixtures";
 import { HeroCarousel } from "@/src/app/components/HeroCarousel";
 import AccordionGallery from "@/src/app/components/AccordionGallery";
@@ -122,7 +123,7 @@ export default function HomePage() {
                   {fest.description}
                 </p>
                 <div style={{ paddingTop: "12px", borderTop: "1px solid var(--color-border-subtle)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <span style={{ fontSize: "var(--text-xs)", color: "var(--color-text-muted)", fontWeight: 600 }}>{fest.category}</span>
+                  <span style={{ fontSize: "var(--text-xs)", color: "var(--color-text-muted)", fontWeight: 600 }}>{formatLabel(fest.category)}</span>
                   <Link href="/festivals" style={{ fontSize: "var(--text-xs)", fontWeight: 600, color: "var(--color-accent)" }} className="hover-accent">
                     View Details →
                   </Link>

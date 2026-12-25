@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { formatLabel } from "@/src/lib/utils";
 import { notFound } from "next/navigation";
 import { VERIFIED_DESTINATIONS } from "@/src/lib/fixtures";
 
@@ -46,7 +47,7 @@ export default async function DestinationDetailPage({
           </div>
 
           <div style={{ display: "flex", gap: "8px", marginBottom: "12px", flexWrap: "wrap" }}>
-            <span className="badge badge-neutral" style={{ background: "var(--color-image-chip-bg)", borderColor: "var(--color-image-chip-border)", color: "var(--color-on-image)" }}>{dest.type}</span>
+            <span className="badge badge-neutral" style={{ background: "var(--color-image-chip-bg)", borderColor: "var(--color-image-chip-border)", color: "var(--color-on-image)" }}>{formatLabel(dest.type)}</span>
             <span className="badge badge-official" style={{ background: "var(--color-image-chip-bg)", borderColor: "var(--color-image-chip-border)", color: "var(--color-on-image)" }}>{dest.source.name}</span>
             {dest.coordinates.altitude ? (
               <span className="badge badge-neutral" style={{ background: "var(--color-image-chip-bg)", borderColor: "var(--color-image-chip-border)", color: "var(--color-on-image)" }}>
@@ -144,7 +145,7 @@ export default async function DestinationDetailPage({
 
           <section className="card" style={{ padding: "var(--space-lg)", background: "var(--color-bg-surface-elevated)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "var(--space-md)" }}>
             <div>
-              <div className="caption-text">POSTGIS GEOSPATIAL COORDINATES (EPSG:4326)</div>
+              <div className="caption-text">Coordinates</div>
               <div className="font-mono" style={{ fontWeight: 700, fontSize: "var(--text-sm)", fontVariantNumeric: "tabular-nums", color: "var(--color-text-primary)" }}>
                 {dest.coordinates.lat.toFixed(4)}° N, {dest.coordinates.lng.toFixed(4)}° E
               </div>

@@ -349,7 +349,7 @@ export function ExperienceGallery() {
                 className="exp-primary-btn"
               >
                 <span style={{ fontSize: 'var(--text-base)' }}>↑</span>
-                <span>SHARE YOUR EXPERIENCE</span>
+                <span>Share your experience</span>
                 <span style={{ fontSize: 'var(--text-base)' }}>→</span>
               </button>
 
@@ -844,7 +844,7 @@ export function ExperienceGallery() {
               <form onSubmit={handleQuickSubmit}>
                 <div style={{ marginBottom: '20px' }}>
                   <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--color-accent)' }}>
-                    TRAVELER COMMUNITY
+                    Traveler community
                   </span>
                   <h3 style={{ fontFamily: 'var(--font-family-display)', fontStretch: 'var(--display-stretch)', fontSize: 'var(--text-xl)', fontWeight: 700, color: 'var(--color-text-primary)', marginTop: '2px' }}>
                     Share Your Experience

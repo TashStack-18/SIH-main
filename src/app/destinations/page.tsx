@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect, useRef, Suspense } from "react";
+import { formatLabel } from "@/src/lib/utils";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { VERIFIED_TERRITORIES, VERIFIED_DESTINATIONS } from "@/src/lib/fixtures";
@@ -366,7 +367,7 @@ function DestinationsContent() {
                         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                           <div>
                             <div style={{ fontWeight: 600, fontSize: "var(--text-sm)", color: "var(--color-text-primary)" }}>{d.name}</div>
-                            <div style={{ fontSize: "var(--text-xs)", color: "var(--color-text-secondary)" }}>{d.territoryName} • {d.type}</div>
+                            <div style={{ fontSize: "var(--text-xs)", color: "var(--color-text-secondary)" }}>{d.territoryName} • {formatLabel(d.type)}</div>
                           </div>
                         </div>
                         <span style={{ fontSize: "var(--text-xs)", color: "var(--color-text-muted)" }}>View Place →</span>

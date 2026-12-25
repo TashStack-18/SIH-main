@@ -10,7 +10,6 @@ export default function FestivalsPage() {
   return (
     <main className="container section-spacing" role="main">
       <div className="section-header">
-        <span className="badge badge-warning" style={{ width: "fit-content" }}>Phase 5 Research Standard</span>
         <h1>2026 Cultural Festival Calendar</h1>
         <p className="lead-text">
           Verified annual monastic ceremonies, island food galas, and national cultural carnivals across India's 8 Union Territories with strict date precision.

@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { formatLabel } from "@/src/lib/utils";
 import { Carousel, Card } from '@/components/ui/specials-linear-carousel';
 
 export interface PopularDestinationsCarouselProps {
@@ -22,7 +23,7 @@ export default function PopularDestinationsCarousel({ destinations }: PopularDes
       card={{
         src: dest.image,
         title: dest.name,
-        category: `${dest.territoryName} • ${dest.type}`,
+        category: `${dest.territoryName} • ${formatLabel(dest.type)}`,
         content: <p>{dest.shortDescription}</p>,
         href: `/destinations/${dest.slug || dest.id}`,
       }}

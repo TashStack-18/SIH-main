@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { formatLabel } from "@/src/lib/utils";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -280,7 +281,7 @@ export function LiveSafetyAlertsPopover({ isTransparent, isMobile, onCloseMobile
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <span style={{ fontSize: "var(--text-sm)", fontWeight: 700 }}>LIVE SAFETY ALERTS</span>
+              <span style={{ fontSize: "var(--text-sm)", fontWeight: 700 }}>Live safety alerts</span>
               {activeCount > 0 && (
                 <span style={{ fontSize: "var(--text-xs)", color: "var(--color-text-muted)", fontWeight: 600 }}>
                   {activeCount} active
@@ -362,7 +363,7 @@ export function LiveSafetyAlertsPopover({ isTransparent, isMobile, onCloseMobile
                             fontSize: "var(--text-xs)",
                           }}
                         >
-                          {alert.severity}
+                          {formatLabel(alert.severity)}
                         </span>
                         <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "var(--color-text-muted)" }}></span>
                         <span

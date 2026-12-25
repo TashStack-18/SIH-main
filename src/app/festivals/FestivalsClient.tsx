@@ -1,15 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import { formatLabel } from "@/src/lib/utils";
 import Link from "next/link";
 import BorderGlow from "../components/BorderGlow";
 import { palette } from "@/src/config/palette";
 
 export default function FestivalsClient({ festivals }: { festivals: any[] }) {
-  const [selectedUT, setSelectedUT] = useState<string>("ALL UNION TERRITORIES");
+  const [selectedUT, setSelectedUT] = useState<string>("All Union Territories");
 
   const utOptions = [
-    "ALL UNION TERRITORIES",
+    "All Union Territories",
     "Andaman & Nicobar Islands",
     "Chandigarh",
     "Dadra & Nagar Haveli and Daman & Diu",
@@ -20,7 +21,7 @@ export default function FestivalsClient({ festivals }: { festivals: any[] }) {
     "Puducherry"
   ];
 
-  const filteredFestivals = selectedUT === "ALL UNION TERRITORIES" 
+  const filteredFestivals = selectedUT === "All Union Territories" 
     ? festivals 
     : festivals.filter(f => f.territoryName === selectedUT || f.ut === selectedUT);
 
@@ -93,7 +94,7 @@ export default function FestivalsClient({ festivals }: { festivals: any[] }) {
                   {fest.ut}
                 </span>
                 <span style={{ fontSize: "var(--text-xs)", fontWeight: 600, color: "var(--color-text-muted)" }}>
-                  • {fest.category}
+                  • {formatLabel(fest.category)}
                 </span>
 
                 <div style={{ 

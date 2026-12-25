@@ -188,7 +188,7 @@ export function YatraAiItineraryEditor({
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '10px' }}>
-            <span style={{ color: 'var(--color-on-image-accent)', fontWeight: 700 }}>⚡ PROPOSED CHANGES PREVIEW</span>
+            <span style={{ color: 'var(--color-on-image-accent)', fontWeight: 700 }}>⚡ Proposed changes</span>
             <span className="badge badge-warning" style={{ fontSize: 'var(--text-xs)', marginLeft: 'auto' }}>
               Requires Confirmation
             </span>
