@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TerritoryScene } from "@/src/app/components/doodles/TerritoryScene";
 import { formatLabel } from "@/src/lib/utils";
 import { notFound } from "next/navigation";
 import { VERIFIED_DESTINATIONS } from "@/src/lib/fixtures";
@@ -41,7 +42,7 @@ export default async function DestinationDetailPage({
           <div style={{ display: "flex", gap: "8px", alignItems: "center", marginBottom: "12px", fontSize: "var(--text-sm)", flexWrap: "wrap" }}>
             <Link href="/destinations" style={{ color: "var(--color-on-image-muted)", textDecoration: "none" }}>Destinations</Link>
             <span>/</span>
-            <Link href={`/destinations?ut=${dest.territoryId.toLowerCase().replace(/_/g, '-')}`} style={{ color: "var(--color-on-image-muted)", textDecoration: "none" }}>{dest.territoryName}</Link>
+            <Link href={`/destinations?ut=${dest.territoryId}`} style={{ color: "var(--color-on-image-muted)", textDecoration: "none" }}>{dest.territoryName}</Link>
             <span>/</span>
             <span style={{ color: "var(--color-on-image)", fontWeight: 600 }}>{dest.name}</span>
           </div>
@@ -84,6 +85,7 @@ export default async function DestinationDetailPage({
       </section>
 
       <div className="container section-spacing">
+        <TerritoryScene id={dest.territoryId} className="territory-scene-centered" />
         <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "var(--space-2xl)" }}>
           
           <section className="card" style={{ padding: "var(--space-xl)" }}>
