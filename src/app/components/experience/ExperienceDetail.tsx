@@ -244,7 +244,7 @@ export function ExperienceDetail({ id }: { id: string }) {
             </div>
 
             {/* Rating Badge */}
-            <div className="flex items-center sm:flex-col items-start sm:items-end gap-2 bg-[var(--color-bg-surface-elevated)] px-4 py-3 rounded-2xl border border-[var(--color-border-subtle)] self-start">
+            <div className="flex shrink-0 items-center sm:flex-col sm:items-end gap-2 bg-[var(--color-bg-surface-elevated)] px-4 py-3 rounded-2xl border border-[var(--color-border-subtle)] self-start">
               <div className="flex items-center gap-1">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <svg key={star} width="18" height="18" viewBox="0 0 24 24" fill={experience.rating >= star ? "var(--color-highlight)" : "none"} stroke={experience.rating >= star ? "var(--color-text-primary)" : "var(--color-text-muted)"} strokeWidth="1.5">
@@ -252,7 +252,7 @@ export function ExperienceDetail({ id }: { id: string }) {
                   </svg>
                 ))}
               </div>
-              <span className="text-[length:var(--text-xl)] tabular-nums font-bold text-[var(--color-text-primary)]">
+              <span className="whitespace-nowrap text-[length:var(--text-xl)] tabular-nums font-bold text-[var(--color-text-primary)]">
                 {experience.rating.toFixed(1)} / 5.0
               </span>
             </div>
