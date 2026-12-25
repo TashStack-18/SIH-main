@@ -4,7 +4,8 @@ import { useState, useMemo, useEffect, useRef, Suspense } from "react";
 import { formatLabel } from "@/src/lib/utils";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
-import { DoodleDefs, RoadTripDoodle, TerritoryDoodle, WhereNextDoodle } from "@/src/app/components/TravelDoodles";
+import { TerritoryScene } from "@/src/app/components/doodles/TerritoryScene";
+import { RoadTripDoodle, TerritoryDoodle, WhereNextDoodle } from "@/src/app/components/doodles/TravelDoodles";
 import { VERIFIED_TERRITORIES, VERIFIED_DESTINATIONS } from "@/src/lib/fixtures";
 
 function DestinationsContent() {
@@ -154,7 +155,6 @@ function DestinationsContent() {
 
   return (
     <main className="container section-spacing" role="main" style={{ paddingTop: "6rem" }}>
-      <DoodleDefs />
       {/* Top Header Section */}
       <div className="section-header" style={{ marginBottom: "var(--space-xl)" }}>
         {selectedTerritoryId && currentTerritory ? (
@@ -167,7 +167,7 @@ function DestinationsContent() {
                 {currentTerritory.tagline} • Capital: {currentTerritory.capital}
               </p>
             </div>
-            <TerritoryDoodle id={currentTerritory.id} className="doodle-title-sticker" />
+            <TerritoryScene id={currentTerritory.id} />
           </div>
         ) : (
           <div className="doodle-header">

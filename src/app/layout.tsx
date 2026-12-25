@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Anek_Latin, Kalam } from "next/font/google";
 import "@/src/css/tailwind.css";
 import "@/src/css/main.css";
+import "@/src/css/doodles.css";
+import { DoodleDefs } from "@/src/app/components/doodles/DoodleScene";
 import "mapbox-gl/dist/mapbox-gl.css";
 import { siteConfig } from "@/src/config/site";
 
@@ -77,6 +79,7 @@ export default function RootLayout({
         />
       </head>
       <body style={{ minHeight: "100vh", display: "flex", flexDirection: "column", backgroundColor: "var(--color-bg-canvas)", color: "var(--color-text-primary)", fontFamily: "var(--font-family-body)", overflowX: "hidden" }}>
+        <DoodleDefs />
         <div id="root" style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
           {/* TEMPORARILY DISABLED: IntroAnimation is excluded from this deployment */}
           <Navbar />

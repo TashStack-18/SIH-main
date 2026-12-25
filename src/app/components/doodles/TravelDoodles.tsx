@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/* Hand-drawn travel doodles. Colours and motion live in main.css (.doodle-*). */
+/* Hand-drawn travel doodles. Colours and motion live in doodles.css. */
 
 const TERRITORY_ART: Record<string, ReactNode> = {
   // Palm island
@@ -93,18 +93,6 @@ const TERRITORY_ART: Record<string, ReactNode> = {
     </>
   ),
 };
-
-/** Shared wobble that makes the vector lines look inked by hand. Render once per page. */
-export function DoodleDefs() {
-  return (
-    <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
-      <filter id="doodle-ink" x="-10%" y="-10%" width="120%" height="120%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" />
-        <feDisplacementMap in="SourceGraphic" scale="3.2" />
-      </filter>
-    </svg>
-  );
-}
 
 /** Die-cut sticker of a territory's landmark. */
 export function TerritoryDoodle({ id, className = "" }: { id: string; className?: string }) {

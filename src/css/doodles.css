@@ -1,0 +1,244 @@
+/* Hand-drawn travel doodles: src/app/components/doodles */
+.doodle {
+  --doodle-ink: var(--color-text-primary);
+  --doodle-paper: var(--color-bg-canvas);
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.doodle path {
+  fill: none;
+  stroke: var(--doodle-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.doodle .w { fill: var(--doodle-paper); }
+.doodle .y { fill: #FFC629; }
+.doodle .g { fill: #6DBE8B; }
+.doodle .r { fill: #F28B7D; }
+.doodle .p { fill: #EE7FB2; }
+.doodle .s { fill: #BDD8FA; }
+.doodle .k { fill: var(--doodle-ink); }
+.doodle .light { fill: rgba(255, 198, 41, 0.45); stroke: none; }
+.doodle .glass { fill: rgba(189, 216, 250, 0.6); }
+.doodle .flat { stroke: none; }
+.doodle .b { stroke: #3F74DB; }
+.doodle .b.fill { fill: #8FB2F5; stroke: var(--doodle-ink); }
+.doodle .dash { stroke-dasharray: 9 11; }
+
+/* Stickers stay paper-white in dark mode, like real ones */
+.doodle-sticker {
+  --doodle-ink: #141A24;
+  --doodle-paper: #FFFFFF;
+  filter: drop-shadow(0 3px 4px rgba(16, 20, 28, 0.28));
+}
+
+.doodle-sticker .doodle-halo path,
+.doodle-sticker .doodle-halo path[class] {
+  fill: #FFFFFF;
+  stroke: #FFFFFF;
+  stroke-width: 15;
+}
+
+.doodle-on-card {
+  position: absolute;
+  top: 194px;
+  right: 14px;
+  width: 116px;
+  transform: rotate(5deg);
+  transition: transform var(--duration-slow) var(--ease-out-smooth);
+}
+
+article:nth-child(even) > .doodle-on-card { transform: rotate(-6deg); }
+.card-hoverable:hover > .doodle-on-card { transform: translateY(-8px) rotate(-3deg) scale(1.14); }
+
+.doodle-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+}
+
+.doodle-scene { flex: 0 1 330px; min-width: 0; }
+
+.doodle-underlined {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  isolation: isolate;
+}
+
+.doodle-underlined svg {
+  position: absolute;
+  z-index: -1;
+  left: -4%;
+  bottom: -0.14em;
+  width: 108%;
+  height: 0.36em;
+  overflow: visible;
+}
+
+.doodle-underlined path {
+  fill: none;
+  stroke: var(--color-highlight);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-theme="dark"] .doodle-underlined path { opacity: 0.55; }
+
+.doodle-next { display: none; }
+
+@media (min-width: 1208px) {
+  .doodle-next {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-lg);
+  }
+}
+
+.doodle-next p {
+  font-family: var(--font-family-handwriting);
+  font-size: 2.25rem;
+  line-height: 1.1;
+  color: var(--color-text-primary);
+  transform: rotate(-4deg);
+}
+
+.doodle-next svg { width: min(78%, 300px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .doodle-rickshaw { animation: doodle-drive 1.4s var(--ease-out-smooth) both; }
+}
+
+@keyframes doodle-drive {
+  from { transform: translateX(-46px); }
+}
+
+@media (max-width: 900px) {
+  .doodle-header { flex-direction: column; align-items: flex-start; gap: var(--space-md); }
+  .doodle-scene { flex: none; width: min(100%, 300px); }
+}
+
+/* --- Scenes: a still drawing plus moving parts --- */
+.doodle-stage {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+
+.doodle-stage > .doodle { position: absolute; }
+.doodle-stage > .doodle:not(.doodle-mover) { inset: 0; width: 100%; height: 100%; }
+
+.doodle-mover {
+  left: calc(var(--x) / var(--scene-w) * 100%);
+  top: calc(var(--y) / var(--scene-h) * 100%);
+  width: calc(var(--w) / var(--scene-w) * 100%);
+}
+
+.doodle-spot { flex: none; width: 300px; }
+.doodle-compass { width: 220px; }
+.doodle-strip { max-width: 600px; margin-inline: auto; }
+
+/* Heading on the left, drawing on the right */
+.doodle-header > :first-child { flex: 1 1 0; min-width: 0; }
+
+.territory-scene { width: 100%; max-width: 560px; }
+
+.territory-hello {
+  font-family: var(--font-family-handwriting);
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+  transform: rotate(-2deg);
+  transform-origin: left;
+}
+
+.territory-hello small {
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.doodle-header > .territory-scene { flex: 0 1 540px; }
+.itinerary-side { display: grid; gap: 16px; width: min(100%, 500px); }
+.territory-scene-centered { margin: 12px auto 0; text-align: center; }
+.territory-scene-centered .territory-hello { transform-origin: center; }
+
+.doodle-camera {
+  position: absolute;
+  right: 6%;
+  bottom: 19%;
+  width: 132px;
+  transform: rotate(8deg);
+}
+
+@media (max-width: 1100px) { .doodle-camera { display: none; } }
+
+@media (max-width: 900px) {
+  .doodle-header > :first-child { flex: none; }
+  .doodle-header > .territory-scene { flex: none; }
+  .doodle-spot { width: min(100%, 260px); }
+  .doodle-compass { width: 160px; }
+  /* Helpline numbers come first on a phone */
+  .doodle-care { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .doodle-mover { animation: 4s ease-in-out infinite; }
+  .move-cross { animation-name: doodle-cross; animation-duration: 18s; animation-timing-function: linear; }
+  .move-bob { animation-name: doodle-bob; transform-origin: 50% 90%; }
+  .move-float { animation-name: doodle-float; }
+  .move-soar { animation-name: doodle-soar; animation-duration: 9s; }
+  .move-rise { animation-name: doodle-rise; animation-timing-function: ease-in; }
+  .move-fall { animation-name: doodle-fall; animation-duration: 7s; animation-timing-function: linear; }
+  .move-turn { animation-name: doodle-turn; animation-duration: 8s; transform-origin: 53% 100%; }
+  .move-kite { animation-name: doodle-kite; animation-duration: 6s; transform-origin: 50% 100%; }
+  .move-flutter { animation-name: doodle-flutter; animation-duration: 1.8s; transform-origin: 50% 0; }
+  .move-beam { animation-name: doodle-beam; animation-duration: 6s; transform-origin: 0 50%; }
+  .move-flicker { animation-name: doodle-flicker; animation-duration: 1.4s; transform-origin: 50% 100%; }
+  .move-pulse { animation-name: doodle-pulse; animation-duration: 1.8s; }
+  .move-wander { animation-name: doodle-wander; animation-duration: 9s; }
+  .move-needle { animation-name: doodle-needle; animation-duration: 7s; }
+  .move-swing { animation-name: doodle-swing; transform-origin: 50% 0; }
+  .move-scribble { animation-name: doodle-scribble; animation-duration: 3s; }
+  .move-flash { animation-name: doodle-flash; }
+  .move-sign { animation-name: doodle-sign; }
+}
+
+@keyframes doodle-cross {
+  from { transform: translateX(calc((var(--x) + var(--w)) / var(--scene-w) * -100cqw)); }
+  to { transform: translateX(calc((var(--scene-w) - var(--x)) / var(--scene-w) * 100cqw)); }
+}
+@keyframes doodle-bob { 0%, 100% { transform: rotate(-3deg); } 50% { transform: translateY(-5%) rotate(3deg); } }
+@keyframes doodle-float { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(14%, -16%) rotate(-5deg); } }
+@keyframes doodle-soar { 0%, 100% { transform: translate(-40%, 10%); } 50% { transform: translate(60%, -10%); } }
+@keyframes doodle-rise { 0% { transform: translateY(40%); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-60%); opacity: 0; } }
+@keyframes doodle-fall {
+  0% { transform: translate(0, 0); opacity: 0; }
+  10%, 80% { opacity: 1; }
+  50% { transform: translate(120%, 260%) rotate(140deg); }
+  100% { transform: translate(-20%, 560%) rotate(300deg); opacity: 0; }
+}
+@keyframes doodle-turn { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.55); } }
+@keyframes doodle-kite { 0%, 100% { transform: translate(-6%, 3%) rotate(-7deg); } 50% { transform: translate(8%, -4%) rotate(8deg); } }
+@keyframes doodle-flutter { 0%, 100% { transform: skewX(-7deg); } 50% { transform: skewX(9deg) scaleY(0.93); } }
+@keyframes doodle-beam { 0%, 100% { transform: rotate(-9deg); opacity: 0.5; } 50% { transform: rotate(9deg); opacity: 1; } }
+@keyframes doodle-flicker { 0%, 100% { transform: scale(1); } 35% { transform: scale(0.94, 1.08) rotate(2deg); } 70% { transform: scale(1.05, 0.92) rotate(-2deg); } }
+@keyframes doodle-pulse { 0%, 40%, 100% { transform: scale(1); } 15% { transform: scale(1.1); } 28% { transform: scale(1.05); } }
+@keyframes doodle-wander { 0%, 100% { transform: translate(0, 0); } 33% { transform: translate(-72%, 8%); } 66% { transform: translate(18%, 12%); } }
+@keyframes doodle-needle { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(38deg); } 40% { transform: rotate(-22deg); } 58% { transform: rotate(11deg); } 74% { transform: rotate(-4deg); } 86% { transform: rotate(0); } }
+@keyframes doodle-swing { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+@keyframes doodle-scribble { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(9%, -5%); } 50% { transform: translate(16%, 3%); } 75% { transform: translate(5%, 7%); } }
+@keyframes doodle-flash { 0%, 70%, 100% { opacity: 0; transform: scale(0.7); } 78%, 88% { opacity: 1; transform: scale(1); } }
+@keyframes doodle-sign { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
