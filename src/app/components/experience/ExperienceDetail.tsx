@@ -64,25 +64,25 @@ export function ExperienceDetail({ id }: { id: string }) {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-32 space-y-4">
-        <div className="w-10 h-10 border-4 border-[#172B5B]/20 border-t-[#172B5B] rounded-full animate-spin"></div>
-        <p className="text-xs font-bold text-[#7980A3] uppercase tracking-widest">Opening Traveler Journal...</p>
+        <div className="w-10 h-10 border-4 border-[var(--color-border-subtle)] border-t-[var(--color-accent)] rounded-full animate-spin"></div>
+        <p className="text-[length:var(--text-xs)] font-bold text-[var(--color-text-muted)]">Opening Traveler Journal...</p>
       </div>
     );
   }
 
   if (error || !experience) {
     return (
-      <div className="text-center py-20 max-w-lg mx-auto bg-white rounded-3xl p-8 border border-[#172B5B]/10 shadow-sm">
-        <div className="w-16 h-16 rounded-full bg-red-50 text-red-500 mx-auto mb-4 flex items-center justify-center text-2xl font-bold">
+      <div className="text-center py-20 max-w-lg mx-auto bg-[var(--color-bg-surface)] rounded-3xl p-8 border border-[var(--color-border-subtle)] shadow-card">
+        <div className="w-16 h-16 rounded-full bg-[var(--color-danger-bg)] text-[var(--color-danger-text)] mx-auto mb-4 flex items-center justify-center text-2xl font-bold">
           !
         </div>
-        <h2 className="text-2xl font-serif font-bold text-[#172B5B] mb-3">Experience Not Found</h2>
-        <p className="text-sm text-[#5A6080] mb-8 leading-relaxed">
+        <h2 className="font-bold text-[var(--color-text-primary)] mb-3">Experience Not Found</h2>
+        <p className="text-[length:var(--text-sm)] text-[var(--color-text-secondary)] mb-8 leading-relaxed">
           The story you are looking for may have been moved or is no longer available.
         </p>
         <Link 
           href="/experience" 
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#172B5B] text-white font-bold text-xs uppercase tracking-wider hover:bg-[#323652] transition-colors"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--color-primary)] text-[var(--color-on-primary)] font-semibold text-[length:var(--text-xs)] hover:bg-[var(--color-primary-hover)] transition-colors"
         >
           ← Back to Traveler Journal
         </Link>
@@ -106,7 +106,7 @@ export function ExperienceDetail({ id }: { id: string }) {
       <div className="flex items-center justify-between gap-4 mb-8">
         <Link
           href="/experience"
-          className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#172B5B] hover:text-[#159BC5] transition-colors px-4 py-2 rounded-full bg-white border border-[#172B5B]/10 shadow-sm"
+          className="inline-flex items-center gap-2 text-[length:var(--text-xs)] sm:text-[length:var(--text-sm)] font-bold text-[var(--color-text-primary)] hover:text-[var(--color-accent)] transition-colors px-4 py-2 rounded-full bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] shadow-subtle"
         >
           <span>←</span>
           <span>Back to All Stories</span>
@@ -142,18 +142,18 @@ export function ExperienceDetail({ id }: { id: string }) {
           <button
             type="button"
             onClick={toggleLike}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all ${
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[length:var(--text-xs)] font-bold transition-all ${
               isLiked
-                ? "bg-red-50 text-red-500 border border-red-200 shadow-sm"
-                : "bg-white text-[#172B5B] border border-[#172B5B]/10 hover:bg-[#F7F6F1]"
+                ? "bg-[var(--color-highlight)] text-[var(--color-on-highlight)] border border-[var(--color-highlight)] shadow-subtle"
+                : "bg-[var(--color-bg-surface)] text-[var(--color-text-primary)] border border-[var(--color-border-subtle)] hover:bg-[var(--color-bg-surface-elevated)]"
             }`}
           >
             <svg
               width="16"
               height="16"
               viewBox="0 0 24 24"
-              fill={isLiked ? "#EF4444" : "none"}
-              stroke={isLiked ? "#EF4444" : "currentColor"}
+              fill={isLiked ? "currentColor" : "none"}
+              stroke="currentColor"
               strokeWidth="2"
             >
               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
@@ -164,11 +164,11 @@ export function ExperienceDetail({ id }: { id: string }) {
       </div>
 
       {/* Main Journal Entry Card */}
-      <div className="bg-white border border-[#172B5B]/10 rounded-3xl overflow-hidden shadow-[0_8px_32px_rgba(23,43,91,0.06)]">
+      <div className="bg-[var(--color-bg-surface)] border border-[var(--color-border-subtle)] rounded-3xl overflow-hidden shadow-card">
         
         {/* Photo Gallery Banner */}
         {experience.photos && experience.photos.length > 0 && (
-          <div className="w-full bg-[#F7F6F1]">
+          <div className="w-full bg-[var(--color-bg-surface-elevated)]">
             {experience.photos.length === 1 ? (
               <div className="w-full aspect-[16/9] sm:aspect-[21/9] overflow-hidden">
                 <img
@@ -178,7 +178,7 @@ export function ExperienceDetail({ id }: { id: string }) {
                 />
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-2 bg-[#F7F6F1]">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-2 bg-[var(--color-bg-surface-elevated)]">
                 <div className="sm:col-span-2 aspect-[16/10] overflow-hidden rounded-2xl">
                   <img
                     src={experience.photos[0]}
@@ -205,63 +205,63 @@ export function ExperienceDetail({ id }: { id: string }) {
         <div className="p-6 sm:p-10 lg:p-12">
           
           {/* Header Metadata */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-[#172B5B]/10 mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-[var(--color-border-subtle)] mb-8">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#172B5B]/[0.06] text-[11px] font-bold text-[#172B5B] uppercase tracking-wider mb-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--color-bg-surface-elevated)] text-[length:var(--text-xs)] font-bold text-[var(--color-text-primary)] mb-3">
                 <span>📍 {territoryLabel}</span>
                 {dest && (
                   <>
                     <span>•</span>
-                    <Link href={`/destinations/${dest.slug}`} className="text-[#159BC5] hover:underline">
+                    <Link href={`/destinations/${dest.slug}`} className="text-[var(--color-accent)] hover:underline">
                       {dest.name}
                     </Link>
                   </>
                 )}
               </div>
 
-              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#172B5B] leading-[1.18] mb-4">
+              <h1 className="font-bold text-[var(--color-text-primary)] mb-4">
                 {experienceTitle}
               </h1>
 
               {/* Author Row */}
-              <div className="flex items-center gap-3 text-xs sm:text-sm text-[#5A6080]">
+              <div className="flex items-center gap-3 text-[length:var(--text-xs)] sm:text-[length:var(--text-sm)] text-[var(--color-text-secondary)]">
                 {experience.userAvatar ? (
                   <img
                     src={experience.userAvatar}
                     alt={authorName}
-                    className="w-9 h-9 rounded-full object-cover border border-[#172B5B]/20"
+                    className="w-9 h-9 rounded-full object-cover border border-[var(--color-border-medium)]"
                   />
                 ) : (
-                  <div className="w-9 h-9 rounded-full bg-[#172B5B] text-white flex items-center justify-center font-bold text-sm">
+                  <div className="w-9 h-9 rounded-full bg-[var(--color-primary)] text-[var(--color-on-primary)] flex items-center justify-center font-bold text-[length:var(--text-sm)]">
                     {authorName.charAt(0).toUpperCase()}
                   </div>
                 )}
                 <div>
-                  <p className="font-bold text-[#172B5B]">{authorName}</p>
-                  <p className="text-[11px] text-[#7980A3]">{formattedDate}</p>
+                  <p className="font-bold text-[var(--color-text-primary)]">{authorName}</p>
+                  <p className="text-[length:var(--text-xs)] text-[var(--color-text-muted)]">{formattedDate}</p>
                 </div>
               </div>
             </div>
 
             {/* Rating Badge */}
-            <div className="flex items-center sm:flex-col items-start sm:items-end gap-2 bg-[#F7F6F1] px-4 py-3 rounded-2xl border border-[#172B5B]/10 self-start">
-              <div className="flex items-center gap-1 text-[#D4A94E]">
+            <div className="flex items-center sm:flex-col items-start sm:items-end gap-2 bg-[var(--color-bg-surface-elevated)] px-4 py-3 rounded-2xl border border-[var(--color-border-subtle)] self-start">
+              <div className="flex items-center gap-1">
                 {[1, 2, 3, 4, 5].map((star) => (
-                  <svg key={star} width="18" height="18" viewBox="0 0 24 24" fill={experience.rating >= star ? "#D4A94E" : "none"} stroke={experience.rating >= star ? "#D4A94E" : "#7980A3"} strokeWidth="1.5">
+                  <svg key={star} width="18" height="18" viewBox="0 0 24 24" fill={experience.rating >= star ? "var(--color-highlight)" : "none"} stroke={experience.rating >= star ? "var(--color-text-primary)" : "var(--color-text-muted)"} strokeWidth="1.5">
                     <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
                   </svg>
                 ))}
               </div>
-              <span className="text-xl font-serif font-bold text-[#172B5B]">
+              <span className="text-[length:var(--text-xl)] tabular-nums font-bold text-[var(--color-text-primary)]">
                 {experience.rating.toFixed(1)} / 5.0
               </span>
             </div>
           </div>
 
           {/* Story Content */}
-          <div className="space-y-6 text-base sm:text-lg text-[#323652] leading-relaxed font-sans">
+          <div className="space-y-6 text-[length:var(--text-base)] sm:text-[length:var(--text-lg)] text-[var(--color-text-primary)] leading-relaxed">
             {experience.text.split("\n").map((para, idx) => (
-              <p key={idx} className="first-letter:font-serif first-letter:text-4xl first-letter:font-bold first-letter:text-[#172B5B] first-letter:float-left first-letter:mr-2 first-letter:leading-none">
+              <p key={idx} className="first-letter:text-4xl first-letter:font-bold first-letter:text-[var(--color-text-primary)] first-letter:float-left first-letter:mr-2 first-letter:leading-none">
                 {para}
               </p>
             ))}
@@ -269,11 +269,11 @@ export function ExperienceDetail({ id }: { id: string }) {
 
           {/* Practical Travel Tips Box */}
           {experience.travelTips && (
-            <div className="mt-10 p-6 rounded-2xl bg-[#159BC5]/[0.08] border border-[#159BC5]/20 text-[#172B5B]">
-              <div className="flex items-center gap-2 font-bold text-sm text-[#159BC5] uppercase tracking-wider mb-2">
+            <div className="mt-10 p-6 rounded-2xl bg-[var(--color-accent-light)] border border-[color-mix(in_srgb,var(--color-accent)_20%,transparent)] text-[var(--color-text-primary)]">
+              <div className="flex items-center gap-2 font-bold text-[length:var(--text-sm)] text-[var(--color-accent)] mb-2">
                 <span>💡 Practical Traveler Recommendation</span>
               </div>
-              <p className="text-sm sm:text-base leading-relaxed text-[#464B71]">
+              <p className="text-[length:var(--text-sm)] sm:text-[length:var(--text-base)] leading-relaxed text-[var(--color-text-secondary)]">
                 "{experience.travelTips}"
               </p>
             </div>
@@ -281,16 +281,16 @@ export function ExperienceDetail({ id }: { id: string }) {
 
           {/* Destination Link CTA if destination matches */}
           {dest && (
-            <div className="mt-12 pt-8 border-t border-[#172B5B]/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="mt-12 pt-8 border-t border-[var(--color-border-subtle)] flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
-                <span className="text-xs text-[#7980A3] uppercase tracking-wider font-bold">Explore More</span>
-                <h4 className="font-serif text-xl font-bold text-[#172B5B]">
+                <span className="text-[length:var(--text-xs)] text-[var(--color-text-muted)] font-bold">Explore More</span>
+                <h4 className="text-[length:var(--text-lg)] font-bold text-[var(--color-text-primary)]">
                   Planning a visit to {dest.name}?
                 </h4>
               </div>
               <Link
                 href={`/destinations/${dest.slug}`}
-                className="px-6 py-3 rounded-full bg-[#172B5B] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#323652] transition-colors"
+                className="px-6 py-3 rounded-full bg-[var(--color-highlight)] text-[var(--color-on-highlight)] text-[length:var(--text-xs)] font-semibold hover:bg-[var(--color-highlight-hover)] transition-colors"
               >
                 View Destination Guide →
               </Link>

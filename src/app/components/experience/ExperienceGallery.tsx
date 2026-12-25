@@ -262,10 +262,10 @@ export function ExperienceGallery() {
         <svg style={{ width: '100%', height: '100%' }} xmlns="http://www.w3.org/2000/svg">
           <defs>
             <pattern id="topo-pattern" width="600" height="600" patternUnits="userSpaceOnUse">
-              <path d="M 50 150 Q 150 50 300 120 T 550 180 M 30 250 Q 180 140 320 230 T 580 260 M 70 380 Q 220 280 370 360 T 590 400 M 20 480 Q 160 410 330 470 T 570 510" fill="none" stroke="#172B5B" strokeWidth="1.5" strokeDasharray="4 6" />
-              <circle cx="200" cy="200" r="140" fill="none" stroke="#172B5B" strokeWidth="1" />
-              <circle cx="450" cy="380" r="110" fill="none" stroke="#172B5B" strokeWidth="1" />
-              <path d="M 120 50 L 140 80 L 160 50 Z M 480 200 L 500 230 L 520 200 Z" fill="none" stroke="#172B5B" strokeWidth="1" />
+              <path d="M 50 150 Q 150 50 300 120 T 550 180 M 30 250 Q 180 140 320 230 T 580 260 M 70 380 Q 220 280 370 360 T 590 400 M 20 480 Q 160 410 330 470 T 570 510" fill="none" stroke="var(--color-text-muted)" strokeWidth="1.5" strokeDasharray="4 6" />
+              <circle cx="200" cy="200" r="140" fill="none" stroke="var(--color-text-muted)" strokeWidth="1" />
+              <circle cx="450" cy="380" r="110" fill="none" stroke="var(--color-text-muted)" strokeWidth="1" />
+              <path d="M 120 50 L 140 80 L 160 50 Z M 480 200 L 500 230 L 520 200 Z" fill="none" stroke="var(--color-text-muted)" strokeWidth="1" />
             </pattern>
           </defs>
           <rect width="100%" height="100%" fill="url(#topo-pattern)" />
@@ -296,7 +296,7 @@ export function ExperienceGallery() {
             <div className="exp-stats-container">
               <div className="exp-stat-item">
                 <div className="exp-stat-header">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#159BC5" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
                     <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
                   </svg>
@@ -307,7 +307,7 @@ export function ExperienceGallery() {
 
               <div className="exp-stat-item">
                 <div className="exp-stat-header">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#159BC5" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                     <circle cx="9" cy="7" r="4"></circle>
                     <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
@@ -320,7 +320,7 @@ export function ExperienceGallery() {
 
               <div className="exp-stat-item">
                 <div className="exp-stat-header">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#D4A94E" stroke="#D4A94E" strokeWidth="1.5">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-highlight)" stroke="var(--color-text-primary)" strokeWidth="1.5">
                     <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
                   </svg>
                   <span className="exp-stat-num">{avgRating}</span>
@@ -330,7 +330,7 @@ export function ExperienceGallery() {
 
               <div className="exp-stat-item">
                 <div className="exp-stat-header">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#159BC5" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
                     <circle cx="8.5" cy="8.5" r="1.5"></circle>
                     <polyline points="21 15 16 10 5 21"></polyline>
@@ -348,9 +348,9 @@ export function ExperienceGallery() {
                 onClick={() => setIsModalOpen(true)}
                 className="exp-primary-btn"
               >
-                <span style={{ fontSize: '1.1rem' }}>↑</span>
+                <span style={{ fontSize: 'var(--text-base)' }}>↑</span>
                 <span>SHARE YOUR EXPERIENCE</span>
-                <span style={{ fontSize: '1.1rem' }}>→</span>
+                <span style={{ fontSize: 'var(--text-base)' }}>→</span>
               </button>
 
               {/* Handwritten annotation beside button */}
@@ -437,7 +437,7 @@ export function ExperienceGallery() {
                   d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"
                   fill="none"
                 />
-                <text style={{ fontSize: '9px', fontWeight: 700, letterSpacing: '0.16em', fill: '#F7F6F1', textTransform: 'uppercase' }}>
+                <text textLength="230" style={{ fontSize: '9px', fontWeight: 700, fill: 'var(--color-on-highlight)' }}>
                   <textPath xlinkHref="#circlePath">
                     REAL PEOPLE • REAL STORIES • REAL BHARAT •
                   </textPath>
@@ -445,7 +445,7 @@ export function ExperienceGallery() {
               </svg>
               <div className="exp-stamp-center">
                 <span style={{ fontSize: '18px' }}>🇮🇳</span>
-                <span style={{ fontSize: '7.5px', fontWeight: 700, letterSpacing: '0.12em', color: '#159BC5' }}>JOURNAL</span>
+                <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--color-on-highlight)' }}>JOURNAL</span>
               </div>
             </div>
 
@@ -542,23 +542,23 @@ export function ExperienceGallery() {
         <div className="exp-grid" style={{ padding: '32px 0' }}>
           {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
             <div key={i} className="exp-card" style={{ opacity: 0.7 }}>
-              <div className="exp-card-image-box" style={{ backgroundColor: '#E8E6DF' }}></div>
+              <div className="exp-card-image-box" style={{ backgroundColor: 'var(--color-bg-surface-alt)' }}></div>
               <div className="exp-card-body" style={{ gap: '12px' }}>
-                <div style={{ height: '14px', width: '40%', backgroundColor: '#E8E6DF', borderRadius: '4px' }}></div>
-                <div style={{ height: '22px', width: '80%', backgroundColor: '#E8E6DF', borderRadius: '4px' }}></div>
-                <div style={{ height: '40px', width: '100%', backgroundColor: '#E8E6DF', borderRadius: '4px' }}></div>
+                <div style={{ height: '14px', width: '40%', backgroundColor: 'var(--color-bg-surface-alt)', borderRadius: '4px' }}></div>
+                <div style={{ height: '22px', width: '80%', backgroundColor: 'var(--color-bg-surface-alt)', borderRadius: '4px' }}></div>
+                <div style={{ height: '40px', width: '100%', backgroundColor: 'var(--color-bg-surface-alt)', borderRadius: '4px' }}></div>
               </div>
             </div>
           ))}
         </div>
       ) : error ? (
-        <div style={{ textAlign: 'center', padding: '64px 20px', background: '#FFFFFF', borderRadius: '18px', border: '1px solid #FCA5A5', color: '#BA1A1A' }}>
+        <div style={{ textAlign: 'center', padding: '64px 20px', background: 'var(--color-bg-surface)', borderRadius: '18px', border: '1px solid var(--color-danger)', color: 'var(--color-danger-text)' }}>
           <p style={{ fontWeight: 700, marginBottom: '8px' }}>Failed to load experiences</p>
-          <p style={{ fontSize: '0.85rem', color: '#7980A3', marginBottom: '16px' }}>{error}</p>
+          <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-muted)', marginBottom: '16px' }}>{error}</p>
           <button
             onClick={() => window.location.reload()}
             className="exp-primary-btn"
-            style={{ padding: '8px 20px', fontSize: '0.8rem' }}
+            style={{ padding: '8px 20px', fontSize: 'var(--text-xs)' }}
           >
             Retry
           </button>
@@ -671,8 +671,8 @@ export function ExperienceGallery() {
                       width="16"
                       height="16"
                       viewBox="0 0 24 24"
-                      fill={isFav ? "#EF4444" : "none"}
-                      stroke={isFav ? "#EF4444" : "currentColor"}
+                      fill={isFav ? "currentColor" : "none"}
+                      stroke="currentColor"
                       strokeWidth="2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -698,7 +698,7 @@ export function ExperienceGallery() {
                       {dest?.name || exp.destinationName || "Verified Destination"}
                     </span>
                     <div className="exp-card-rating">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="#D4A94E" stroke="#D4A94E" strokeWidth="1.5">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--color-highlight)" stroke="var(--color-text-primary)" strokeWidth="1.5">
                         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
                       </svg>
                       <span className="exp-card-rating-num">
@@ -722,7 +722,7 @@ export function ExperienceGallery() {
                   {/* Optional Travel Tip */}
                   {exp.travelTips && (
                     <div className="exp-card-tip">
-                      <strong style={{ color: '#159BC5' }}>💡 Tip: </strong>
+                      <strong style={{ color: 'var(--color-accent)' }}>💡 Tip: </strong>
                       {exp.travelTips}
                     </div>
                   )}
@@ -774,9 +774,6 @@ export function ExperienceGallery() {
           10. BOTTOM EDITORIAL CTA CONTAINER
           ========================================================================= */}
       <section className="exp-bottom-banner">
-        <div className="exp-banner-glow-1"></div>
-        <div className="exp-banner-glow-2"></div>
-
         <div className="exp-banner-content">
           <div className="exp-banner-left">
             {/* Camera Badge */}
@@ -833,32 +830,32 @@ export function ExperienceGallery() {
 
             {formSuccess ? (
               <div style={{ padding: '48px 0', textAlign: 'center' }}>
-                <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: '#DCFCE7', color: '#16A34A', margin: '0 auto 16px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '24px', fontWeight: 700 }}>
+                <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'var(--color-success-bg)', color: 'var(--color-success-text)', margin: '0 auto 16px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '24px', fontWeight: 700 }}>
                   ✓
                 </div>
-                <h3 style={{ fontFamily: 'var(--font-family-serif), serif', fontSize: '1.75rem', fontWeight: 700, color: '#172B5B', marginBottom: '8px' }}>
+                <h3 style={{ fontFamily: 'var(--font-family-display)', fontStretch: 'var(--display-stretch)', fontSize: 'var(--text-xl)', fontWeight: 700, color: 'var(--color-text-primary)', marginBottom: '8px' }}>
                   Story Published!
                 </h3>
-                <p style={{ fontSize: '0.9rem', color: '#5A6080' }}>
+                <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)' }}>
                   Thank you for contributing to the Dishaara Traveler Journal.
                 </p>
               </div>
             ) : (
               <form onSubmit={handleQuickSubmit}>
                 <div style={{ marginBottom: '20px' }}>
-                  <span style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#159BC5' }}>
+                  <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--color-accent)' }}>
                     TRAVELER COMMUNITY
                   </span>
-                  <h3 style={{ fontFamily: 'var(--font-family-serif), serif', fontSize: '1.75rem', fontWeight: 700, color: '#172B5B', marginTop: '2px' }}>
+                  <h3 style={{ fontFamily: 'var(--font-family-display)', fontStretch: 'var(--display-stretch)', fontSize: 'var(--text-xl)', fontWeight: 700, color: 'var(--color-text-primary)', marginTop: '2px' }}>
                     Share Your Experience
                   </h3>
-                  <p style={{ fontSize: '0.82rem', color: '#5A6080', marginTop: '4px' }}>
+                  <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', marginTop: '4px' }}>
                     Inspire thousands of travelers exploring India's Union Territories.
                   </p>
                 </div>
 
                 {formError && (
-                  <div style={{ padding: '12px 16px', borderRadius: '12px', background: '#FEE2E2', border: '1px solid #FCA5A5', color: '#BA1A1A', fontSize: '0.8rem', marginBottom: '16px' }}>
+                  <div style={{ padding: '12px 16px', borderRadius: '12px', background: 'var(--color-danger-bg)', border: '1px solid var(--color-danger)', color: 'var(--color-danger-text)', fontSize: 'var(--text-xs)', marginBottom: '16px' }}>
                     {formError}
                   </div>
                 )}
@@ -866,7 +863,7 @@ export function ExperienceGallery() {
                 {/* Destination Dropdown */}
                 <div className="exp-form-field">
                   <label className="exp-form-label">
-                    Where did you go? <span style={{ color: '#BA1A1A' }}>*</span>
+                    Where did you go? <span style={{ color: 'var(--color-danger)' }}>*</span>
                   </label>
                   <select
                     value={formDestinationId}
@@ -916,15 +913,15 @@ export function ExperienceGallery() {
                           width="24"
                           height="24"
                           viewBox="0 0 24 24"
-                          fill={formRating >= star ? "#D4A94E" : "none"}
-                          stroke={formRating >= star ? "#D4A94E" : "#7980A3"}
+                          fill={formRating >= star ? "var(--color-highlight)" : "none"}
+                          stroke={formRating >= star ? "var(--color-text-primary)" : "var(--color-text-muted)"}
                           strokeWidth="1.5"
                         >
                           <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
                         </svg>
                       </button>
                     ))}
-                    <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#172B5B', marginLeft: '8px' }}>
+                    <span style={{ fontSize: 'var(--text-sm)', fontWeight: 700, fontVariantNumeric: 'tabular-nums', color: 'var(--color-text-primary)', marginLeft: '8px' }}>
                       {formRating}.0 / 5.0
                     </span>
                   </div>
@@ -933,7 +930,7 @@ export function ExperienceGallery() {
                 {/* Story / Experience */}
                 <div className="exp-form-field">
                   <label className="exp-form-label">
-                    Your Story <span style={{ color: '#BA1A1A' }}>*</span>
+                    Your Story <span style={{ color: 'var(--color-danger)' }}>*</span>
                   </label>
                   <textarea
                     rows={4}

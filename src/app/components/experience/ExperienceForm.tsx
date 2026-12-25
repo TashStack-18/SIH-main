@@ -93,15 +93,15 @@ export function ExperienceForm() {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
       {error && (
-        <div className="bg-red-50 text-red-600 p-4 rounded-xl text-sm border border-red-200">
+        <div className="bg-[var(--color-danger-bg)] text-[var(--color-danger-text)] p-4 rounded-xl text-[length:var(--text-sm)] border border-[var(--color-danger)]">
           {error}
         </div>
       )}
 
       {/* 1. Destination Select */}
       <div className="flex flex-col gap-2">
-        <label htmlFor="destination" className="text-xs font-bold uppercase tracking-wider text-[#172B5B]">
-          Where did you explore? <span className="text-red-500">*</span>
+        <label htmlFor="destination" className="text-[length:var(--text-xs)] font-bold text-[var(--color-text-primary)]">
+          Where did you explore? <span className="text-[var(--color-danger)]">*</span>
         </label>
         <select
           id="destination"
@@ -109,7 +109,7 @@ export function ExperienceForm() {
           onChange={(e) => setDestinationId(e.target.value)}
           disabled={isSubmitting}
           required
-          className="w-full px-4 py-3 bg-[#F7F6F1] border border-[#172B5B]/15 rounded-xl text-sm text-[#172B5B] focus:outline-none focus:border-[#159BC5] cursor-pointer"
+          className="w-full px-4 py-3 bg-[var(--color-bg-surface-elevated)] border border-[var(--color-border-medium)] rounded-xl text-[length:var(--text-sm)] text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-accent)] cursor-pointer"
         >
           <option value="" disabled>Select a destination across the 8 Union Territories...</option>
           {VERIFIED_DESTINATIONS.map((dest) => (
@@ -122,7 +122,7 @@ export function ExperienceForm() {
 
       {/* 2. Story Headline */}
       <div className="flex flex-col gap-2">
-        <label htmlFor="title" className="text-xs font-bold uppercase tracking-wider text-[#172B5B]">
+        <label htmlFor="title" className="text-[length:var(--text-xs)] font-bold text-[var(--color-text-primary)]">
           Story Headline
         </label>
         <input
@@ -132,14 +132,14 @@ export function ExperienceForm() {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           disabled={isSubmitting}
-          className="w-full px-4 py-3 bg-[#F7F6F1] border border-[#172B5B]/15 rounded-xl text-sm text-[#172B5B] placeholder:text-[#7980A3] focus:outline-none focus:border-[#159BC5]"
+          className="w-full px-4 py-3 bg-[var(--color-bg-surface-elevated)] border border-[var(--color-border-medium)] rounded-xl text-[length:var(--text-sm)] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-accent)]"
         />
       </div>
 
       {/* 3. Rating */}
       <div className="flex flex-col gap-2">
-        <label className="text-xs font-bold uppercase tracking-wider text-[#172B5B]">
-          Your Rating <span className="text-red-500">*</span>
+        <label className="text-[length:var(--text-xs)] font-bold text-[var(--color-text-primary)]">
+          Your Rating <span className="text-[var(--color-danger)]">*</span>
         </label>
         <div className="flex items-center gap-2" onMouseLeave={() => setHoverRating(0)}>
           {[1, 2, 3, 4, 5].map((star) => (
@@ -156,8 +156,8 @@ export function ExperienceForm() {
                 width="28" 
                 height="28" 
                 viewBox="0 0 24 24" 
-                fill={(hoverRating || rating) >= star ? "#D4A94E" : "none"} 
-                stroke={(hoverRating || rating) >= star ? "#D4A94E" : "#7980A3"} 
+                fill={(hoverRating || rating) >= star ? "var(--color-highlight)" : "none"} 
+                stroke={(hoverRating || rating) >= star ? "var(--color-text-primary)" : "var(--color-text-muted)"} 
                 strokeWidth="1.5"
                 className="transition-colors"
               >
@@ -165,7 +165,7 @@ export function ExperienceForm() {
               </svg>
             </button>
           ))}
-          <span className="text-sm font-serif font-bold text-[#172B5B] ml-2">
+          <span className="text-[length:var(--text-sm)] font-bold tabular-nums text-[var(--color-text-primary)] ml-2">
             {(hoverRating || rating)}.0 / 5.0
           </span>
         </div>
@@ -173,8 +173,8 @@ export function ExperienceForm() {
 
       {/* 4. Story Text */}
       <div className="flex flex-col gap-2">
-        <label htmlFor="experience" className="text-xs font-bold uppercase tracking-wider text-[#172B5B]">
-          Your Story & Reflections <span className="text-red-500">*</span>
+        <label htmlFor="experience" className="text-[length:var(--text-xs)] font-bold text-[var(--color-text-primary)]">
+          Your Story & Reflections <span className="text-[var(--color-danger)]">*</span>
         </label>
         <textarea
           id="experience"
@@ -184,13 +184,13 @@ export function ExperienceForm() {
           disabled={isSubmitting}
           required
           placeholder="Describe your journey, encounters with locals, scenic views, and unforgettable moments..."
-          className="w-full bg-[#F7F6F1] border border-[#172B5B]/15 rounded-xl px-4 py-3 text-sm text-[#172B5B] placeholder:text-[#7980A3] focus:outline-none focus:border-[#159BC5] resize-y"
+          className="w-full bg-[var(--color-bg-surface-elevated)] border border-[var(--color-border-medium)] rounded-xl px-4 py-3 text-[length:var(--text-sm)] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-accent)] resize-y"
         />
       </div>
 
       {/* 5. Practical Tips */}
       <div className="flex flex-col gap-2">
-        <label htmlFor="tips" className="text-xs font-bold uppercase tracking-wider text-[#172B5B]">
+        <label htmlFor="tips" className="text-[length:var(--text-xs)] font-bold text-[var(--color-text-primary)]">
           Practical Recommendations / Hidden Tips (Optional)
         </label>
         <input
@@ -200,13 +200,13 @@ export function ExperienceForm() {
           value={travelTips}
           onChange={(e) => setTravelTips(e.target.value)}
           disabled={isSubmitting}
-          className="w-full px-4 py-3 bg-[#F7F6F1] border border-[#172B5B]/15 rounded-xl text-sm text-[#172B5B] placeholder:text-[#7980A3] focus:outline-none focus:border-[#159BC5]"
+          className="w-full px-4 py-3 bg-[var(--color-bg-surface-elevated)] border border-[var(--color-border-medium)] rounded-xl text-[length:var(--text-sm)] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-accent)]"
         />
       </div>
 
       {/* 6. Author Name */}
       <div className="flex flex-col gap-2">
-        <label htmlFor="author" className="text-xs font-bold uppercase tracking-wider text-[#172B5B]">
+        <label htmlFor="author" className="text-[length:var(--text-xs)] font-bold text-[var(--color-text-primary)]">
           Your Name
         </label>
         <input
@@ -216,27 +216,27 @@ export function ExperienceForm() {
           value={userName}
           onChange={(e) => setUserName(e.target.value)}
           disabled={isSubmitting}
-          className="w-full px-4 py-3 bg-[#F7F6F1] border border-[#172B5B]/15 rounded-xl text-sm text-[#172B5B] placeholder:text-[#7980A3] focus:outline-none focus:border-[#159BC5]"
+          className="w-full px-4 py-3 bg-[var(--color-bg-surface-elevated)] border border-[var(--color-border-medium)] rounded-xl text-[length:var(--text-sm)] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-accent)]"
         />
       </div>
 
       {/* 7. Photos */}
       <div className="flex flex-col gap-2">
-        <label className="text-xs font-bold uppercase tracking-wider text-[#172B5B]">
+        <label className="text-[length:var(--text-xs)] font-bold text-[var(--color-text-primary)]">
           Travel Photography (Up to 5 Photos)
         </label>
         <div className="flex flex-wrap gap-4 mt-1">
           {photos.map((photo, idx) => (
             <div 
               key={idx} 
-              className="relative w-28 h-20 rounded-xl overflow-hidden border border-[#172B5B]/15 bg-white shadow-sm"
+              className="relative w-28 h-20 rounded-xl overflow-hidden border border-[var(--color-border-medium)] bg-[var(--color-bg-surface)] shadow-subtle"
             >
               <img src={photo.url} alt="Preview" className="w-full h-full object-cover" />
               <button
                 type="button"
                 onClick={() => removePhoto(idx)}
                 disabled={isSubmitting}
-                className="absolute top-1.5 right-1.5 w-6 h-6 bg-black/60 text-white rounded-full flex items-center justify-center text-xs backdrop-blur-sm hover:bg-black/80"
+                className="absolute top-1.5 right-1.5 w-6 h-6 bg-[var(--color-image-chip-bg)] text-[var(--color-on-image)] rounded-full flex items-center justify-center text-[length:var(--text-xs)] backdrop-blur-sm hover:bg-[var(--color-board-dark)]"
               >
                 ✕
               </button>
@@ -244,9 +244,9 @@ export function ExperienceForm() {
           ))}
 
           {photos.length < 5 && (
-            <label className="w-28 h-20 flex flex-col items-center justify-center border-2 border-dashed border-[#172B5B]/20 rounded-xl cursor-pointer hover:border-[#159BC5] hover:text-[#159BC5] text-[#7980A3] transition-colors">
+            <label className="w-28 h-20 flex flex-col items-center justify-center border-2 border-dashed border-[var(--color-border-medium)] rounded-xl cursor-pointer hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] text-[var(--color-text-muted)] transition-colors">
               <span className="text-xl font-bold">+</span>
-              <span className="text-[11px] font-bold">Add Photo</span>
+              <span className="text-[length:var(--text-xs)] font-bold">Add Photo</span>
               <input 
                 type="file" 
                 accept="image/*" 
@@ -261,15 +261,15 @@ export function ExperienceForm() {
       </div>
 
       {/* Submit CTA */}
-      <div className="pt-4 border-t border-[#172B5B]/10">
+      <div className="pt-4 border-t border-[var(--color-border-subtle)]">
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-4 rounded-full bg-[#172B5B] text-white font-bold text-sm tracking-wide shadow-md hover:bg-[#323652] hover:shadow-lg disabled:opacity-70 transition-all cursor-pointer"
+          className="w-full py-4 rounded-full bg-[var(--color-highlight)] text-[var(--color-on-highlight)] font-semibold text-[length:var(--text-sm)] shadow-card hover:bg-[var(--color-highlight-hover)] hover:shadow-hover disabled:opacity-70 transition-all cursor-pointer"
         >
           {isSubmitting ? (
             <span className="inline-flex items-center gap-2">
-              <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin"></span>
+              <span className="w-4 h-4 border-2 border-[color-mix(in_srgb,var(--color-on-highlight)_40%,transparent)] border-t-[var(--color-on-highlight)] rounded-full animate-spin"></span>
               Publishing Your Story...
             </span>
           ) : (
