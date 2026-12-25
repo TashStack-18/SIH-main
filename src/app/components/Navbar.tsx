@@ -336,6 +336,8 @@ export function Navbar() {
   const isHome = pathname === "/";
   const isTransparent = isHome && !isScrolled;
 
+  const onPhoto = isTransparent && !isMobileSearchExpanded;
+
   return (
     <>
       <style>{`
@@ -451,7 +453,7 @@ export function Navbar() {
             right: 0;
             width: calc(100vw - 32px);
             max-width: 400px;
-            background: var(--color-bg-surface, #fff) !important;
+            background: var(--color-bg-surface) !important;
             border: 1px solid var(--color-border-subtle) !important;
             padding: 7px 14px;
             z-index: 50;
@@ -471,7 +473,7 @@ export function Navbar() {
         <div
           style={{
             position: 'fixed', inset: 0, zIndex: 9999,
-            background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)',
+            background: 'var(--color-bg-scrim)', backdropFilter: 'blur(4px)',
             WebkitBackdropFilter: 'blur(4px)'
           }}
           onClick={() => setIsMenuOpen(false)}
@@ -480,8 +482,8 @@ export function Navbar() {
             style={{
               position: 'absolute', top: 0, right: 0, bottom: 0,
               width: 'min(320px, 85vw)',
-              background: isDark ? 'rgba(19, 27, 46, 0.98)' : 'rgba(250, 247, 242, 0.98)',
-              boxShadow: '-10px 0 40px rgba(0,0,0,0.2)',
+              background: 'var(--color-bg-surface)',
+              boxShadow: 'var(--shadow-modal)',
               padding: '24px',
               display: 'flex', flexDirection: 'column',
               overflowY: 'auto'
@@ -492,14 +494,14 @@ export function Navbar() {
             aria-label="Mobile Navigation Menu"
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px' }}>
-              <BrandLogo size="sm" textColor={isDark ? '#FFFFFF' : undefined} />
+              <BrandLogo size="sm" isDark={isDark} />
               <button
                 onClick={() => setIsMenuOpen(false)}
                 aria-label="Close navigation menu"
                 style={{
                   background: 'transparent', border: 'none',
-                  color: isDark ? '#FFFFFF' : 'var(--color-text-primary)',
-                  fontSize: '1.5rem', cursor: 'pointer',
+                  color: 'var(--color-text-primary)',
+                  fontSize: 'var(--text-xl)', cursor: 'pointer',
                   padding: '4px'
                 }}
               >✕</button>
@@ -514,8 +516,10 @@ export function Navbar() {
                     href={l.href}
                     onClick={() => setIsMenuOpen(false)}
                     style={{
-                      fontSize: '1.1rem', fontWeight: isActive ? 700 : 500, textDecoration: 'none',
-                      color: isActive ? 'var(--color-accent)' : (isDark ? '#FFFFFF' : 'var(--color-text-primary)'),
+                      fontSize: 'var(--text-base)', fontWeight: isActive ? 600 : 500,
+                      textDecoration: isActive ? 'underline' : 'none',
+                      textDecorationColor: 'var(--color-highlight)', textDecorationThickness: '3px', textUnderlineOffset: '6px',
+                      color: 'var(--color-text-primary)',
                       padding: '8px 0'
                     }}
                   >{l.label}</Link>
@@ -529,16 +533,16 @@ export function Navbar() {
                 href="/profile"
                 onClick={() => setIsMenuOpen(false)}
                 style={{
-                  fontSize: '1.1rem', fontWeight: 500, textDecoration: 'none',
-                  color: isDark ? '#FFFFFF' : 'var(--color-text-primary)', padding: '8px 0'
+                  fontSize: 'var(--text-base)', fontWeight: 500, textDecoration: 'none',
+                  color: 'var(--color-text-primary)', padding: '8px 0'
                 }}
               >Profile</Link>
 
               <button
                 onClick={() => { toggleTheme(); setIsMenuOpen(false); }}
                 style={{
-                  fontSize: '1.1rem', fontWeight: 500, textAlign: 'left', padding: '8px 0',
-                  color: isDark ? '#FFFFFF' : 'var(--color-text-primary)', background: 'transparent', border: 'none', cursor: 'pointer'
+                  fontSize: 'var(--text-base)', fontWeight: 500, textAlign: 'left', padding: '8px 0',
+                  color: 'var(--color-text-primary)', background: 'transparent', border: 'none', cursor: 'pointer'
                 }}
               >Theme: {isDark ? 'Dark' : 'Light'}</button>
 
@@ -551,7 +555,7 @@ export function Navbar() {
                   }
                 }}
                 style={{
-                  fontSize: '1.1rem', fontWeight: 600, textDecoration: 'none',
+                  fontSize: 'var(--text-base)', fontWeight: 600, textDecoration: 'none',
                   color: 'var(--color-accent)', padding: '8px 0',
                   background: 'transparent', border: 'none', textAlign: 'left',
                   cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px'
@@ -562,11 +566,11 @@ export function Navbar() {
                 href="/safety"
                 onClick={() => setIsMenuOpen(false)}
                 style={{
-                  fontSize: '1.1rem', fontWeight: 700, textDecoration: 'none', color: '#dc2626',
+                  fontSize: 'var(--text-base)', fontWeight: 700, textDecoration: 'none', color: 'var(--color-emergency)',
                   marginTop: '16px', display: 'flex', alignItems: 'center', gap: '8px'
                 }}
               >
-                <span style={{ background: '#dc2626', color: '#fff', padding: '2px 8px', borderRadius: '4px', fontSize: '0.8rem' }}>SOS</span>
+                <span style={{ background: 'var(--color-emergency)', color: 'var(--color-on-emergency)', padding: '2px 8px', borderRadius: '4px', fontSize: 'var(--text-xs)' }}>SOS</span>
                 Emergency
               </Link>
             </nav>
@@ -579,26 +583,18 @@ export function Navbar() {
       <header
         className={`navbar fixed top-0 w-full z-50 transition-all duration-300 ${isTransparent ? "navbar-transparent" : "navbar-scrolled"}`}
         style={{
-          background: isTransparent
-            ? "transparent"
-            : isDark
-            ? "#131B2E"
-            : "#FAF7F2",
-          backdropFilter: isTransparent ? "none" : "blur(16px)",
-          WebkitBackdropFilter: isTransparent ? "none" : "blur(16px)",
-          borderBottom: isTransparent
-            ? "none"
-            : isDark
-            ? "1px solid rgba(255, 255, 255, 0.08)"
-            : "1px solid var(--color-border-subtle)",
-          boxShadow: isTransparent ? "none" : isScrolled ? "0 10px 30px -15px rgba(0, 0, 0, 0.25)" : "none",
+          background: isTransparent ? "transparent" : "var(--color-bg-surface)",
+          backdropFilter: "none",
+          WebkitBackdropFilter: "none",
+          borderBottom: isTransparent ? "none" : "1px solid var(--color-border-subtle)",
+          boxShadow: isTransparent ? "none" : isScrolled ? "var(--shadow-card)" : "none",
         }}
         role="banner"
       >
         <div className="bsy-navbar-container">
           {/* Left Corner: Brand Logo */}
           <div className="bsy-nav-left" style={{ opacity: isMobileSearchExpanded ? 0 : 1, pointerEvents: isMobileSearchExpanded ? 'none' : 'auto', transition: 'opacity 0.2s' }}>
-            <BrandLogo size="md" textColor={isDark ? "#FFFFFF" : isTransparent ? "#FFFFFF" : undefined} isDark={isDark} />
+            <BrandLogo size="md" isDark={isDark || isTransparent} />
           </div>
 
           {/* Desktop Navigation Links — STATE 1 Only */}
@@ -631,21 +627,19 @@ export function Navbar() {
                   className={`nav-link ${isActive ? "active" : ""}`}
                   style={{
                     padding: "8px 14px",
-                    fontSize: "0.875rem",
+                    fontSize: "var(--text-sm)",
                     fontWeight: isHighlight ? 600 : 500,
                     textDecoration: "none",
                     color: isTransparent
-                      ? isHighlight
-                        ? "#FFFFFF"
-                        : "rgba(255, 255, 255, 0.75)"
+                      ? "var(--color-on-image)"
                       : isHighlight
-                      ? "var(--color-brand-accent, #C88E44)"
+                      ? "var(--color-text-primary)"
                       : "var(--color-text-secondary)",
                     background: "transparent",
                     border: "none",
                     borderRadius: 0,
                     position: "relative",
-                    textShadow: isTransparent ? "0 1px 4px rgba(0, 0, 0, 0.6)" : "none",
+                    textShadow: isTransparent ? "0 1px 4px rgba(16, 20, 28, 0.6)" : "none",
                     transition: "color 0.2s ease",
                   }}
                 >
@@ -662,11 +656,9 @@ export function Navbar() {
                 bottom: "16px",
                 left: `${indicatorStyle.left}px`,
                 width: `${indicatorStyle.width}px`,
-                height: "2.5px",
+                height: "3px",
                 borderRadius: "3px",
-                background: isTransparent
-                  ? "#FFFFFF"
-                  : "var(--color-brand-accent, #C88E44)",
+                background: "var(--color-highlight)",
                 boxShadow: "none",
                 opacity: indicatorStyle.opacity,
                 transition: "left 0.3s cubic-bezier(0.25, 1, 0.5, 1), width 0.3s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s ease, background-color 0.25s ease",
@@ -685,14 +677,8 @@ export function Navbar() {
               onSubmit={handleSearchSubmit}
               className="bsy-search-form"
               style={{
-                background: (isDark || (isTransparent && !isMobileSearchExpanded))
-                  ? "rgba(255, 255, 255, 0.14)"
-                  : "rgba(45, 27, 20, 0.05)",
-                border: (isDark || (isTransparent && !isMobileSearchExpanded))
-                  ? "1px solid rgba(255, 255, 255, 0.25)"
-                  : "1px solid var(--color-border-subtle)",
-                backdropFilter: (isDark || isTransparent) ? "blur(12px)" : "none",
-                WebkitBackdropFilter: (isDark || isTransparent) ? "blur(12px)" : "none",
+                background: onPhoto ? "var(--color-image-chip-bg)" : "var(--color-bg-surface-elevated)",
+                border: onPhoto ? "1px solid var(--color-image-chip-border)" : "1px solid var(--color-border-subtle)",
               }}
             >
               <button
@@ -713,7 +699,7 @@ export function Navbar() {
                   stroke="currentColor"
                   strokeWidth="2.2"
                   style={{
-                    color: (isDark || (isTransparent && !isMobileSearchExpanded)) ? "rgba(255, 255, 255, 0.9)" : "var(--color-text-muted)",
+                    color: onPhoto ? "var(--color-on-image)" : "var(--color-text-muted)",
                     flexShrink: 0,
                   }}
                 >
@@ -738,11 +724,11 @@ export function Navbar() {
                     border: "none",
                     background: "transparent",
                     outline: "none",
-                    fontSize: "0.85rem",
-                    color: (isDark || (isTransparent && !isMobileSearchExpanded)) ? "#FFFFFF" : "var(--color-text-primary)",
+                    fontSize: "var(--text-sm)",
+                    color: onPhoto ? "var(--color-on-image)" : "var(--color-text-primary)",
                     width: "100%",
                   }}
-                  className={(isDark || (isTransparent && !isMobileSearchExpanded)) ? "hero-search-input" : ""}
+                  className={isDark || onPhoto ? "hero-search-input" : ""}
                 />
               </div>
 
@@ -760,9 +746,9 @@ export function Navbar() {
                     background: "transparent",
                     border: "none",
                     cursor: "pointer",
-                    color: (isDark || (isTransparent && !isMobileSearchExpanded)) ? "#FFFFFF" : "var(--color-text-muted)",
+                    color: onPhoto ? "var(--color-on-image)" : "var(--color-text-muted)",
                     padding: "0 2px",
-                    fontSize: "0.8rem",
+                    fontSize: "var(--text-xs)",
                     lineHeight: 1,
                   }}
                   aria-label="Clear Search"
@@ -782,14 +768,10 @@ export function Navbar() {
                   width: "min(440px, 92vw)",
                   maxHeight: "440px",
                   overflowY: "auto",
-                  background: isDark
-                    ? "rgba(19, 27, 46, 0.98)"
-                    : "rgba(255, 255, 255, 0.98)",
-                  backdropFilter: "blur(20px)",
-                  WebkitBackdropFilter: "blur(20px)",
+                  background: "var(--color-bg-surface)",
                   border: "1px solid var(--color-border-subtle)",
-                  borderRadius: "var(--radius-xl, 16px)",
-                  boxShadow: "0 18px 45px -10px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(200, 142, 68, 0.15)",
+                  borderRadius: "var(--radius-xl)",
+                  boxShadow: "var(--shadow-elevated)",
                   zIndex: 100,
                   padding: "8px 0",
                 }}
@@ -799,11 +781,9 @@ export function Navbar() {
                     <div
                       style={{
                         padding: "8px 16px",
-                        fontSize: "0.72rem",
-                        fontWeight: 700,
-                        color: "var(--color-brand-accent, #C88E44)",
-                        textTransform: "uppercase",
-                        letterSpacing: "0.06em",
+                        fontSize: "var(--text-xs)",
+                        fontWeight: 600,
+                        color: "var(--color-text-secondary)",
                         borderBottom: "1px solid var(--color-border-subtle)",
                       }}
                     >
@@ -823,20 +803,16 @@ export function Navbar() {
                               display: "block",
                               padding: "9px 16px",
                               textDecoration: "none",
-                              background: isSelected
-                                ? isDark
-                                  ? "rgba(200, 142, 68, 0.22)"
-                                  : "rgba(200, 142, 68, 0.14)"
-                                : "transparent",
+                              background: isSelected ? "var(--color-bg-surface-elevated)" : "transparent",
                               transition: "background 0.15s ease",
-                              borderLeft: isSelected ? "3px solid var(--color-brand-accent, #C88E44)" : "3px solid transparent",
+                              borderLeft: isSelected ? "3px solid var(--color-highlight)" : "3px solid transparent",
                             }}
                           >
                             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", marginBottom: "3px" }}>
                               <span
                                 style={{
-                                  fontSize: "0.875rem",
-                                  fontWeight: 700,
+                                  fontSize: "var(--text-sm)",
+                                  fontWeight: 600,
                                   color: "var(--color-text-primary)",
                                   overflow: "hidden",
                                   textOverflow: "ellipsis",
@@ -847,15 +823,13 @@ export function Navbar() {
                               </span>
                               <span
                                 style={{
-                                  fontSize: "0.68rem",
-                                  fontWeight: 600,
+                                  fontSize: "var(--text-xs)",
+                                  fontWeight: 500,
                                   padding: "2px 7px",
                                   borderRadius: "4px",
-                                  background: "rgba(200, 142, 68, 0.15)",
-                                  color: "var(--color-brand-accent, #C88E44)",
+                                  background: "var(--color-accent-light)",
+                                  color: "var(--color-accent-hover)",
                                   flexShrink: 0,
-                                  textTransform: "uppercase",
-                                  letterSpacing: "0.03em",
                                 }}
                               >
                                 {item.badge}
@@ -863,7 +837,7 @@ export function Navbar() {
                             </div>
                             <div
                               style={{
-                                fontSize: "0.775rem",
+                                fontSize: "var(--text-xs)",
                                 color: "var(--color-text-secondary)",
                                 overflow: "hidden",
                                 textOverflow: "ellipsis",
@@ -896,9 +870,9 @@ export function Navbar() {
                           width: "100%",
                           background: "transparent",
                           border: "none",
-                          color: "var(--color-brand-accent, #C88E44)",
-                          fontSize: "0.825rem",
-                          fontWeight: 700,
+                          color: "var(--color-accent)",
+                          fontSize: "var(--text-xs)",
+                          fontWeight: 600,
                           cursor: "pointer",
                           display: "flex",
                           alignItems: "center",
@@ -913,10 +887,10 @@ export function Navbar() {
                   </>
                 ) : (
                   <div style={{ padding: "20px 16px", textAlign: "center" }}>
-                    <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--color-text-primary)", marginBottom: "4px" }}>
+                    <div style={{ fontSize: "var(--text-sm)", fontWeight: 600, color: "var(--color-text-primary)", marginBottom: "4px" }}>
                       No exact instant matches
                     </div>
-                    <div style={{ fontSize: "0.775rem", color: "var(--color-text-secondary)", marginBottom: "12px" }}>
+                    <div style={{ fontSize: "var(--text-xs)", color: "var(--color-text-secondary)", marginBottom: "12px" }}>
                       Try searching by territory, destination name, festival, or helpline.
                     </div>
                     <button
@@ -927,7 +901,7 @@ export function Navbar() {
                         setIsMobileSearchExpanded(false);
                       }}
                       className="btn btn-sm btn-outline"
-                      style={{ fontSize: "0.8rem", width: "100%" }}
+                      style={{ fontSize: "var(--text-xs)", width: "100%" }}
                     >
                       Search full site database for &ldquo;{searchQuery}&rdquo; →
                     </button>
@@ -939,14 +913,12 @@ export function Navbar() {
             {/* User Profile */}
             <Link
               href="/profile"
-              className="btn btn-sm btn-ghost btn-icon-only rounded-full w-10 h-10 flex items-center justify-center text-[var(--color-text-primary)] hide-on-mobile"
+              className="btn btn-sm btn-ghost btn-icon-only rounded-full w-10 h-10 flex items-center justify-center hide-on-mobile"
               aria-label="User Profile"
               style={{
-                color: (isDark || isTransparent) ? "#FFFFFF" : "var(--color-text-primary)",
-                background: (isDark || isTransparent) ? "rgba(255, 255, 255, 0.14)" : "transparent",
-                border: (isDark || isTransparent) ? "1px solid rgba(255, 255, 255, 0.22)" : "none",
-                backdropFilter: (isDark || isTransparent) ? "blur(8px)" : "none",
-                WebkitBackdropFilter: (isDark || isTransparent) ? "blur(8px)" : "none",
+                color: isTransparent ? "var(--color-on-image)" : "var(--color-text-primary)",
+                background: isTransparent ? "var(--color-image-chip-bg)" : "transparent",
+                border: isTransparent ? "1px solid var(--color-image-chip-border)" : "none",
                 borderRadius: "50%",
                 width: "36px",
                 height: "36px",
@@ -965,15 +937,13 @@ export function Navbar() {
             {/* Dark/Light Theme Switcher */}
             <button
               type="button"
-              className="btn btn-sm btn-ghost btn-icon-only rounded-full w-10 h-10 flex items-center justify-center text-[var(--color-text-primary)] hide-on-mobile"
+              className="btn btn-sm btn-ghost btn-icon-only rounded-full w-10 h-10 flex items-center justify-center hide-on-mobile"
               onClick={toggleTheme}
               aria-label={`Toggle ${isDark ? "Light" : "Dark"} Mode`}
               style={{
-                color: (isDark || isTransparent) ? "#FFFFFF" : "var(--color-text-primary)",
-                background: (isDark || isTransparent) ? "rgba(255, 255, 255, 0.14)" : "transparent",
-                border: (isDark || isTransparent) ? "1px solid rgba(255, 255, 255, 0.22)" : "none",
-                backdropFilter: (isDark || isTransparent) ? "blur(8px)" : "none",
-                WebkitBackdropFilter: (isDark || isTransparent) ? "blur(8px)" : "none",
+                color: isTransparent ? "var(--color-on-image)" : "var(--color-text-primary)",
+                background: isTransparent ? "var(--color-image-chip-bg)" : "transparent",
+                border: isTransparent ? "1px solid var(--color-image-chip-border)" : "none",
                 borderRadius: "50%",
                 width: "36px",
                 height: "36px",
@@ -1010,7 +980,7 @@ export function Navbar() {
               aria-label="Open Navigation Menu"
               aria-expanded={isMenuOpen}
               style={{
-                color: (isDark || isTransparent) ? "#FFFFFF" : "var(--color-text-primary)",
+                color: isTransparent ? "var(--color-on-image)" : "var(--color-text-primary)",
                 display: isMobileSearchExpanded ? "none" : undefined,
               }}
             >

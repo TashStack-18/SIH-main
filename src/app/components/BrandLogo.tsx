@@ -16,7 +16,7 @@ export interface BrandLogoProps {
  * 🇮🇳 BHARAT SAFE YATRA — PURE EDITORIAL WORDMARK IDENTITY
  * 
  * Text-only, bold, commanding national tourism brand identity:
- * - High-contrast, premium editorial display serif (Cormorant Garamond)
+ * - Image wordmark; turns white on photos and dark bands via isDark
  * - Large, confident optical scale that dominates the navbar
  * - Zero icons, zero symbols, zero badges, zero subtitles
  * - Seamless single-entity brand reading: "Bharat Safe Yatra"
@@ -26,19 +26,9 @@ export function BrandLogo({
   size = 'md',
   className = '',
   href = '/',
-  textColor: customTextColor,
   isDark: propIsDark,
 }: BrandLogoProps) {
   const effectiveIsDark = propIsDark !== undefined ? propIsDark : theme === 'dark';
-  const isDark = effectiveIsDark;
-
-  const textColor =
-    customTextColor ||
-    (isDark
-      ? '#FAF7F2'
-      : theme === 'light'
-        ? '#2D1B14'
-        : 'var(--color-text-primary, #2D1B14)');
 
   const content = (
     <span

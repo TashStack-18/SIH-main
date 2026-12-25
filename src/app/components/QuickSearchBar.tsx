@@ -33,9 +33,9 @@ export function QuickSearchBar() {
             height="20"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#9C8D7F"
+            stroke="currentColor"
             strokeWidth="2"
-            style={{ flexShrink: 0 }}
+            style={{ flexShrink: 0, color: "var(--color-text-muted)" }}
             aria-hidden="true"
           >
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
@@ -63,9 +63,9 @@ export function QuickSearchBar() {
             height="20"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#9C8D7F"
+            stroke="currentColor"
             strokeWidth="2"
-            style={{ flexShrink: 0 }}
+            style={{ flexShrink: 0, color: "var(--color-text-muted)" }}
             aria-hidden="true"
           >
             <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -91,9 +91,9 @@ export function QuickSearchBar() {
             height="20"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#9C8D7F"
+            stroke="currentColor"
             strokeWidth="2"
-            style={{ flexShrink: 0 }}
+            style={{ flexShrink: 0, color: "var(--color-text-muted)" }}
             aria-hidden="true"
           >
             <path d="M4 22h16"></path>
@@ -119,7 +119,7 @@ export function QuickSearchBar() {
 
         {/* Submit Explore Button */}
         <button type="submit" className="search-action-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" strokeWidth="2.5" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>

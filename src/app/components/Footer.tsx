@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { VERIFIED_TERRITORIES } from '@/src/lib/fixtures';
 import { BrandLogo } from './BrandLogo';
+import { palette } from '@/src/config/palette';
 
 export function Footer() {
   const pathname = usePathname();
@@ -57,9 +58,8 @@ export function Footer() {
       className="footer relative overflow-hidden"
       role="contentinfo"
       style={{
-        background: 'linear-gradient(180deg, var(--color-bg-canvas) 0%, var(--color-bg-surface-elevated) 100%)',
-        borderTop: '1px solid var(--color-border-subtle)',
-        color: 'var(--color-text-secondary)',
+        background: 'var(--color-board-dark)',
+        color: 'var(--color-on-board-dark-muted)',
         padding: 'clamp(48px, 6vw, 72px) 0 32px',
         marginTop: 'auto',
       }}
@@ -87,11 +87,9 @@ export function Footer() {
           <div style={{ flex: '1 1 340px' }}>
             <div
               style={{
-                fontSize: '0.75rem',
-                fontWeight: 700,
-                color: 'var(--color-brand-accent)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.08em',
+                fontSize: 'var(--text-xs)',
+                fontWeight: 600,
+                color: 'var(--color-text-secondary)',
                 marginBottom: '8px',
               }}
             >
@@ -99,8 +97,9 @@ export function Footer() {
             </div>
             <h3
               style={{
-                fontFamily: 'var(--font-family-serif)',
-                fontSize: 'clamp(1.25rem, 2.2vw, 1.65rem)',
+                fontFamily: 'var(--font-family-display)',
+                fontStretch: 'var(--display-stretch)',
+                fontSize: 'var(--text-xl)',
                 fontWeight: 700,
                 color: 'var(--color-text-primary)',
                 lineHeight: 1.25,
@@ -109,7 +108,7 @@ export function Footer() {
             >
               Ask Queries or Give Feedback
             </h3>
-            <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-text-muted)', lineHeight: 1.5 }}>
+            <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--color-text-muted)', lineHeight: 1.5 }}>
               Have questions about your journey or want to share suggestions with our team?
             </p>
           </div>
@@ -137,19 +136,19 @@ export function Footer() {
                   width: '100%',
                   padding: '12px 18px',
                   borderRadius: 'var(--radius-pill, 9999px)',
-                  border: '1px solid var(--color-border-medium, #D3C9BD)',
+                  border: '1px solid var(--color-border-medium)',
                   background: 'var(--color-bg-canvas)',
                   color: 'var(--color-text-primary)',
-                  fontSize: '0.875rem',
+                  fontSize: 'var(--text-sm)',
                   outline: 'none',
                   transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
                 }}
                 onFocus={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--color-brand-accent)';
-                  e.currentTarget.style.boxShadow = '0 0 0 3px rgba(200, 142, 68, 0.15)';
+                  e.currentTarget.style.borderColor = 'var(--color-accent)';
+                  e.currentTarget.style.boxShadow = '0 0 0 3px var(--color-accent-light)';
                 }}
                 onBlur={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--color-border-medium, #D3C9BD)';
+                  e.currentTarget.style.borderColor = 'var(--color-border-medium)';
                   e.currentTarget.style.boxShadow = 'none';
                 }}
               />
@@ -166,21 +165,21 @@ export function Footer() {
                   width: '100%',
                   padding: '12px 18px',
                   borderRadius: 'var(--radius-lg, 14px)',
-                  border: '1px solid var(--color-border-medium, #D3C9BD)',
+                  border: '1px solid var(--color-border-medium)',
                   background: 'var(--color-bg-canvas)',
                   color: 'var(--color-text-primary)',
-                  fontSize: '0.875rem',
+                  fontSize: 'var(--text-sm)',
                   outline: 'none',
                   resize: 'vertical',
                   fontFamily: 'inherit',
                   transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
                 }}
                 onFocus={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--color-brand-accent)';
-                  e.currentTarget.style.boxShadow = '0 0 0 3px rgba(200, 142, 68, 0.15)';
+                  e.currentTarget.style.borderColor = 'var(--color-accent)';
+                  e.currentTarget.style.boxShadow = '0 0 0 3px var(--color-accent-light)';
                 }}
                 onBlur={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--color-border-medium, #D3C9BD)';
+                  e.currentTarget.style.borderColor = 'var(--color-border-medium)';
                   e.currentTarget.style.boxShadow = 'none';
                 }}
               />
@@ -190,17 +189,16 @@ export function Footer() {
                 type="submit"
                 disabled={isSubmitting}
                 style={{
-                  background: 'var(--color-brand-accent)',
-                  color: '#FFFFFF',
+                  background: 'var(--color-highlight)',
+                  color: 'var(--color-on-highlight)',
                   border: 'none',
                   borderRadius: 'var(--radius-pill, 9999px)',
                   padding: '12px 28px',
-                  fontSize: '0.875rem',
+                  fontSize: 'var(--text-sm)',
                   fontWeight: 600,
                   cursor: isSubmitting ? 'not-allowed' : 'pointer',
                   transition: 'all 0.2s ease',
                   whiteSpace: 'nowrap',
-                  boxShadow: '0 2px 8px rgba(200, 142, 68, 0.3)',
                 }}
                 onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.9')}
                 onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
@@ -224,11 +222,11 @@ export function Footer() {
         >
           {/* Column 1: Brand & Mission */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <BrandLogo size="md" />
+            <BrandLogo size="md" isDark />
             <p
               style={{
-                fontSize: '0.875rem',
-                color: 'var(--color-text-secondary)',
+                fontSize: 'var(--text-sm)',
+                color: 'var(--color-on-board-dark-muted)',
                 lineHeight: 1.65,
                 margin: 0,
               }}
@@ -240,11 +238,11 @@ export function Footer() {
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               <span
                 style={{
-                  fontSize: '0.725rem',
+                  fontSize: 'var(--text-xs)',
                   fontWeight: 600,
-                  background: 'rgba(200, 142, 68, 0.12)',
-                  color: 'var(--color-brand-accent)',
-                  border: '1px solid rgba(200, 142, 68, 0.3)',
+                  background: 'var(--color-board-dark-raised)',
+                  color: 'var(--color-on-board-dark)',
+                  border: '1px solid color-mix(in srgb, var(--color-on-board-dark) 20%, transparent)',
                   padding: '4px 10px',
                   borderRadius: 'var(--radius-pill, 9999px)',
                 }}
@@ -253,11 +251,11 @@ export function Footer() {
               </span>
               <span
                 style={{
-                  fontSize: '0.725rem',
+                  fontSize: 'var(--text-xs)',
                   fontWeight: 600,
-                  background: 'rgba(22, 163, 74, 0.12)',
-                  color: 'var(--color-success, #16A34A)',
-                  border: '1px solid rgba(22, 163, 74, 0.25)',
+                  background: 'var(--color-success-bg)',
+                  color: 'var(--color-success-text)',
+                  border: '1px solid var(--color-success)',
                   padding: '4px 10px',
                   borderRadius: 'var(--radius-pill, 9999px)',
                 }}
@@ -271,12 +269,10 @@ export function Footer() {
           <div>
             <h4
               style={{
-                fontSize: '0.825rem',
-                fontWeight: 700,
+                fontSize: 'var(--text-base)',
+                fontWeight: 600,
                 marginBottom: '16px',
-                textTransform: 'uppercase',
-                letterSpacing: '0.08em',
-                color: 'var(--color-text-primary)',
+                color: 'var(--color-on-image-accent)',
               }}
             >
               8 Union Territories
@@ -287,19 +283,19 @@ export function Footer() {
                   key={ut.id}
                   href={`/destinations?ut=${ut.slug}`}
                   style={{
-                    fontSize: '0.85rem',
-                    color: 'var(--color-text-secondary)',
+                    fontSize: 'var(--text-sm)',
+                    color: 'var(--color-on-board-dark-muted)',
                     textDecoration: 'none',
                     display: 'block',
                     transition: 'all 0.15s ease',
                     padding: '2px 0',
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.color = 'var(--color-brand-accent)';
+                    e.currentTarget.style.color = 'var(--color-on-image-accent)';
                     e.currentTarget.style.transform = 'translateX(4px)';
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.color = 'var(--color-text-secondary)';
+                    e.currentTarget.style.color = 'var(--color-on-board-dark-muted)';
                     e.currentTarget.style.transform = 'translateX(0)';
                   }}
                 >
@@ -313,12 +309,10 @@ export function Footer() {
           <div>
             <h4
               style={{
-                fontSize: '0.825rem',
-                fontWeight: 700,
+                fontSize: 'var(--text-base)',
+                fontWeight: 600,
                 marginBottom: '16px',
-                textTransform: 'uppercase',
-                letterSpacing: '0.08em',
-                color: 'var(--color-text-primary)',
+                color: 'var(--color-on-image-accent)',
               }}
             >
               Platform & Tools
@@ -329,19 +323,19 @@ export function Footer() {
                   <Link
                     href={link.href}
                     style={{
-                      fontSize: '0.85rem',
-                      color: 'var(--color-text-secondary)',
+                      fontSize: 'var(--text-sm)',
+                      color: 'var(--color-on-board-dark-muted)',
                       textDecoration: 'none',
                       display: 'block',
                       transition: 'all 0.15s ease',
                       padding: '2px 0',
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.color = 'var(--color-brand-accent)';
+                      e.currentTarget.style.color = 'var(--color-on-image-accent)';
                       e.currentTarget.style.transform = 'translateX(4px)';
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.color = 'var(--color-text-secondary)';
+                      e.currentTarget.style.color = 'var(--color-on-board-dark-muted)';
                       e.currentTarget.style.transform = 'translateX(0)';
                     }}
                   >
@@ -356,12 +350,10 @@ export function Footer() {
           <div>
             <h4
               style={{
-                fontSize: '0.825rem',
-                fontWeight: 700,
+                fontSize: 'var(--text-base)',
+                fontWeight: 600,
                 marginBottom: '16px',
-                textTransform: 'uppercase',
-                letterSpacing: '0.08em',
-                color: 'var(--color-danger, #DC2626)',
+                color: 'var(--color-on-image-accent)',
               }}
             >
               Emergency Helplines
@@ -372,10 +364,10 @@ export function Footer() {
               <a
                 href="tel:112"
                 style={{
-                  background: 'var(--color-bg-surface)',
+                  background: palette.emergency,
                   padding: '12px 16px',
                   borderRadius: 'var(--radius-lg, 14px)',
-                  border: '1px solid rgba(220, 38, 38, 0.3)',
+                  border: '1px solid transparent',
                   textDecoration: 'none',
                   display: 'flex',
                   justifyContent: 'space-between',
@@ -384,21 +376,21 @@ export function Footer() {
                   transition: 'all 0.2s ease',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = '#DC2626';
-                  e.currentTarget.style.boxShadow = '0 4px 14px rgba(220, 38, 38, 0.15)';
+                  e.currentTarget.style.borderColor = 'var(--color-on-board-dark)';
+                  e.currentTarget.style.boxShadow = 'var(--shadow-card)';
                   e.currentTarget.style.transform = 'translateY(-2px)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'rgba(220, 38, 38, 0.3)';
+                  e.currentTarget.style.borderColor = 'transparent';
                   e.currentTarget.style.boxShadow = 'var(--shadow-subtle)';
                   e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
                 <div>
-                  <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--color-on-board-dark)' }}>
                     National Emergency (All UTs)
                   </div>
-                  <div style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--color-danger, #DC2626)', lineHeight: 1.1, marginTop: '2px' }}>
+                  <div style={{ fontSize: 'var(--text-xl)', fontWeight: 700, fontVariantNumeric: 'tabular-nums', color: 'var(--color-on-board-dark)', lineHeight: 1.1, marginTop: '2px' }}>
                     112
                   </div>
                 </div>
@@ -407,8 +399,8 @@ export function Footer() {
                     width: '36px',
                     height: '36px',
                     borderRadius: '50%',
-                    background: 'rgba(220, 38, 38, 0.1)',
-                    color: 'var(--color-danger, #DC2626)',
+                    background: 'color-mix(in srgb, var(--color-on-board-dark) 18%, transparent)',
+                    color: 'var(--color-on-board-dark)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -424,10 +416,10 @@ export function Footer() {
               <a
                 href="tel:1363"
                 style={{
-                  background: 'var(--color-bg-surface)',
+                  background: 'var(--color-board-dark-raised)',
                   padding: '12px 16px',
                   borderRadius: 'var(--radius-lg, 14px)',
-                  border: '1px solid var(--color-border-subtle)',
+                  border: '1px solid transparent',
                   textDecoration: 'none',
                   display: 'flex',
                   justifyContent: 'space-between',
@@ -436,21 +428,21 @@ export function Footer() {
                   transition: 'all 0.2s ease',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--color-brand-accent)';
-                  e.currentTarget.style.boxShadow = '0 4px 14px rgba(200, 142, 68, 0.15)';
+                  e.currentTarget.style.borderColor = 'var(--color-on-image-accent)';
+                  e.currentTarget.style.boxShadow = 'var(--shadow-card)';
                   e.currentTarget.style.transform = 'translateY(-2px)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--color-border-subtle)';
+                  e.currentTarget.style.borderColor = 'transparent';
                   e.currentTarget.style.boxShadow = 'var(--shadow-subtle)';
                   e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
                 <div>
-                  <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--color-on-board-dark-muted)' }}>
                     24x7 Tourist Helpline
                   </div>
-                  <div style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--color-text-primary)', lineHeight: 1.1, marginTop: '2px' }}>
+                  <div style={{ fontSize: 'var(--text-xl)', fontWeight: 700, fontVariantNumeric: 'tabular-nums', color: 'var(--color-on-board-dark)', lineHeight: 1.1, marginTop: '2px' }}>
                     1363
                   </div>
                 </div>
@@ -459,8 +451,8 @@ export function Footer() {
                     width: '36px',
                     height: '36px',
                     borderRadius: '50%',
-                    background: 'rgba(200, 142, 68, 0.12)',
-                    color: 'var(--color-brand-accent)',
+                    background: 'color-mix(in srgb, var(--color-on-board-dark) 10%, transparent)',
+                    color: 'var(--color-on-image-accent)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -476,10 +468,10 @@ export function Footer() {
               <a
                 href="tel:1091"
                 style={{
-                  background: 'var(--color-bg-surface)',
+                  background: 'var(--color-board-dark-raised)',
                   padding: '12px 16px',
                   borderRadius: 'var(--radius-lg, 14px)',
-                  border: '1px solid var(--color-border-subtle)',
+                  border: '1px solid transparent',
                   textDecoration: 'none',
                   display: 'flex',
                   justifyContent: 'space-between',
@@ -488,25 +480,25 @@ export function Footer() {
                   transition: 'all 0.2s ease',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--color-brand-accent)';
-                  e.currentTarget.style.boxShadow = '0 4px 14px rgba(200, 142, 68, 0.15)';
+                  e.currentTarget.style.borderColor = 'var(--color-on-image-accent)';
+                  e.currentTarget.style.boxShadow = 'var(--shadow-card)';
                   e.currentTarget.style.transform = 'translateY(-2px)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--color-border-subtle)';
+                  e.currentTarget.style.borderColor = 'transparent';
                   e.currentTarget.style.boxShadow = 'var(--shadow-subtle)';
                   e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
                 <div>
-                  <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--color-on-board-dark-muted)' }}>
                     Women Helpline
                   </div>
-                  <div style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--color-text-primary)', lineHeight: 1.1, marginTop: '2px' }}>
+                  <div style={{ fontSize: 'var(--text-xl)', fontWeight: 700, fontVariantNumeric: 'tabular-nums', color: 'var(--color-on-board-dark)', lineHeight: 1.1, marginTop: '2px' }}>
                     1091
                   </div>
                 </div>
-                <div style={{ width: '36px', height: '36px', borderRadius: '50%', background: 'rgba(200, 142, 68, 0.12)', color: 'var(--color-brand-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ width: '36px', height: '36px', borderRadius: '50%', background: 'color-mix(in srgb, var(--color-on-board-dark) 10%, transparent)', color: 'var(--color-on-image-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
                   </svg>
@@ -517,10 +509,10 @@ export function Footer() {
               <a
                 href="tel:1098"
                 style={{
-                  background: 'var(--color-bg-surface)',
+                  background: 'var(--color-board-dark-raised)',
                   padding: '12px 16px',
                   borderRadius: 'var(--radius-lg, 14px)',
-                  border: '1px solid var(--color-border-subtle)',
+                  border: '1px solid transparent',
                   textDecoration: 'none',
                   display: 'flex',
                   justifyContent: 'space-between',
@@ -529,25 +521,25 @@ export function Footer() {
                   transition: 'all 0.2s ease',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--color-brand-accent)';
-                  e.currentTarget.style.boxShadow = '0 4px 14px rgba(200, 142, 68, 0.15)';
+                  e.currentTarget.style.borderColor = 'var(--color-on-image-accent)';
+                  e.currentTarget.style.boxShadow = 'var(--shadow-card)';
                   e.currentTarget.style.transform = 'translateY(-2px)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--color-border-subtle)';
+                  e.currentTarget.style.borderColor = 'transparent';
                   e.currentTarget.style.boxShadow = 'var(--shadow-subtle)';
                   e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
                 <div>
-                  <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--color-on-board-dark-muted)' }}>
                     Childline
                   </div>
-                  <div style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--color-text-primary)', lineHeight: 1.1, marginTop: '2px' }}>
+                  <div style={{ fontSize: 'var(--text-xl)', fontWeight: 700, fontVariantNumeric: 'tabular-nums', color: 'var(--color-on-board-dark)', lineHeight: 1.1, marginTop: '2px' }}>
                     1098
                   </div>
                 </div>
-                <div style={{ width: '36px', height: '36px', borderRadius: '50%', background: 'rgba(200, 142, 68, 0.12)', color: 'var(--color-brand-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ width: '36px', height: '36px', borderRadius: '50%', background: 'color-mix(in srgb, var(--color-on-board-dark) 10%, transparent)', color: 'var(--color-on-image-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
                   </svg>
@@ -560,8 +552,8 @@ export function Footer() {
                   display: 'flex',
                   alignItems: 'center',
                   gap: '6px',
-                  fontSize: '0.725rem',
-                  color: 'var(--color-text-muted)',
+                  fontSize: 'var(--text-xs)',
+                  color: 'var(--color-on-board-dark-muted)',
                   marginTop: '4px',
                 }}
               >
@@ -570,8 +562,7 @@ export function Footer() {
                     width: '8px',
                     height: '8px',
                     borderRadius: '50%',
-                    background: '#16A34A',
-                    boxShadow: '0 0 6px #16A34A',
+                    background: 'color-mix(in srgb, var(--color-success) 60%, var(--color-on-board-dark))',
                     display: 'inline-block',
                   }}
                 />
@@ -586,15 +577,15 @@ export function Footer() {
             ============================================================ */}
         <div
           style={{
-            borderTop: '1px solid var(--color-border-subtle)',
+            borderTop: '1px solid color-mix(in srgb, var(--color-on-board-dark) 20%, transparent)',
             paddingTop: '24px',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
             flexWrap: 'wrap',
             gap: '16px',
-            fontSize: '0.825rem',
-            color: 'var(--color-text-muted)',
+            fontSize: 'var(--text-xs)',
+            color: 'var(--color-on-board-dark-muted)',
           }}
         >
           <div>
@@ -604,25 +595,25 @@ export function Footer() {
           <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
             <Link
               href="/privacy"
-              style={{ textDecoration: 'none', color: 'var(--color-text-muted)', transition: 'color 0.15s ease' }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--color-brand-accent)')}
-              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--color-text-muted)')}
+              style={{ textDecoration: 'none', color: 'var(--color-on-board-dark-muted)', transition: 'color 0.15s ease' }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--color-on-image-accent)')}
+              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--color-on-board-dark-muted)')}
             >
               Privacy Policy
             </Link>
             <Link
               href="/privacy"
-              style={{ textDecoration: 'none', color: 'var(--color-text-muted)', transition: 'color 0.15s ease' }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--color-brand-accent)')}
-              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--color-text-muted)')}
+              style={{ textDecoration: 'none', color: 'var(--color-on-board-dark-muted)', transition: 'color 0.15s ease' }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--color-on-image-accent)')}
+              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--color-on-board-dark-muted)')}
             >
               Terms of Service
             </Link>
             <Link
               href="/safety"
-              style={{ textDecoration: 'none', color: 'var(--color-text-muted)', transition: 'color 0.15s ease' }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--color-brand-accent)')}
-              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--color-text-muted)')}
+              style={{ textDecoration: 'none', color: 'var(--color-on-board-dark-muted)', transition: 'color 0.15s ease' }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--color-on-image-accent)')}
+              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--color-on-board-dark-muted)')}
             >
               Safety Protocols
             </Link>

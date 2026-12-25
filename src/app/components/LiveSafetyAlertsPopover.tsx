@@ -53,7 +53,7 @@ interface LiveSafetyAlertsPopoverProps {
   onCloseMobileMenu?: () => void;
 }
 
-export function LiveSafetyAlertsPopover({ isTransparent, isDark, isMobile, onCloseMobileMenu }: LiveSafetyAlertsPopoverProps) {
+export function LiveSafetyAlertsPopover({ isTransparent, isMobile, onCloseMobileMenu }: LiveSafetyAlertsPopoverProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [safetyConditions, setSafetyConditions] = useState<SafetyConditions | null>(null);
   const [loading, setLoading] = useState(true);
@@ -120,21 +120,21 @@ export function LiveSafetyAlertsPopover({ isTransparent, isDark, isMobile, onClo
 
   const getSeverityColor = (severity: string) => {
     switch (severity.toUpperCase()) {
-      case "CRITICAL": return "var(--color-danger, #DC2626)";
-      case "HIGH": return "var(--color-warning, #EA580C)";
+      case "CRITICAL": return "var(--color-danger-text)";
+      case "HIGH": return "var(--color-warning-text)";
       case "MODERATE":
-      case "MEDIUM": return "var(--color-brand-accent, #C88E44)";
-      default: return "var(--color-primary, #2D1B14)";
+      case "MEDIUM": return "var(--color-info-text)";
+      default: return "var(--color-text-primary)";
     }
   };
 
   const getSeverityBg = (severity: string) => {
     switch (severity.toUpperCase()) {
-      case "CRITICAL": return "rgba(220, 38, 38, 0.08)";
-      case "HIGH": return "rgba(234, 88, 12, 0.08)";
+      case "CRITICAL": return "var(--color-danger-bg)";
+      case "HIGH": return "var(--color-warning-bg)";
       case "MODERATE":
-      case "MEDIUM": return "rgba(200, 142, 68, 0.08)";
-      default: return "rgba(45, 27, 20, 0.05)";
+      case "MEDIUM": return "var(--color-info-bg)";
+      default: return "var(--color-bg-surface-elevated)";
     }
   };
 
@@ -165,7 +165,7 @@ export function LiveSafetyAlertsPopover({ isTransparent, isDark, isMobile, onClo
         style={
           isMobile
             ? {
-                fontSize: "1.1rem",
+                fontSize: "var(--text-base)",
                 fontWeight: 500,
                 textAlign: "left",
                 padding: "8px 0",
@@ -180,9 +180,9 @@ export function LiveSafetyAlertsPopover({ isTransparent, isDark, isMobile, onClo
               }
             : {
                 padding: "8px 14px",
-                fontSize: "0.875rem",
+                fontSize: "var(--text-sm)",
                 fontWeight: 600,
-                color: (isDark || isTransparent) ? "#FFFFFF" : "var(--color-text-primary)",
+                color: isTransparent ? "var(--color-on-image)" : "var(--color-text-primary)",
                 background: "transparent",
                 border: "none",
                 cursor: "pointer",
@@ -191,7 +191,7 @@ export function LiveSafetyAlertsPopover({ isTransparent, isDark, isMobile, onClo
                 gap: "6px",
                 borderRadius: 0,
                 transition: "all 0.2s ease",
-                textShadow: (isDark || isTransparent) ? "0 1px 4px rgba(0, 0, 0, 0.6)" : "none",
+                textShadow: isTransparent ? "0 1px 4px rgba(16, 20, 28, 0.6)" : "none",
                 whiteSpace: "nowrap",
                 flexShrink: 0,
               }
@@ -201,10 +201,11 @@ export function LiveSafetyAlertsPopover({ isTransparent, isDark, isMobile, onClo
         {activeCount > 0 && (
           <span
             style={{
-              background: "var(--color-danger, #DC2626)",
-              color: "#FFFFFF",
-              fontSize: "0.7rem",
-              fontWeight: 800,
+              background: "var(--color-emergency)",
+              color: "var(--color-on-emergency)",
+              fontSize: "var(--text-xs)",
+              fontWeight: 700,
+              fontVariantNumeric: "tabular-nums",
               padding: "2px 6px",
               borderRadius: "10px",
               lineHeight: 1,
@@ -241,14 +242,14 @@ export function LiveSafetyAlertsPopover({ isTransparent, isDark, isMobile, onClo
             transform: isMobile ? "none" : "translateX(-50%)",
             marginTop: isMobile ? "8px" : "16px",
             width: isMobile ? "100%" : "380px",
-            background: "var(--color-bg-canvas, #F2F2ED)",
-            borderRadius: "var(--radius-xl, 16px)",
+            background: "var(--color-bg-surface)",
+            borderRadius: "var(--radius-xl)",
             border: "1px solid var(--color-border-subtle)",
-            boxShadow: "0 12px 32px rgba(45, 27, 20, 0.12)",
+            boxShadow: "var(--shadow-elevated)",
             zIndex: 100,
             overflow: "hidden",
             animation: "fadeInDown 0.2s ease-out",
-            color: "var(--color-text-primary, #2D1B14)",
+            color: "var(--color-text-primary)",
           }}
         >
           <style>{`
@@ -263,7 +264,7 @@ export function LiveSafetyAlertsPopover({ isTransparent, isDark, isMobile, onClo
               background: transparent;
             }
             .alert-scrollbar::-webkit-scrollbar-thumb {
-              background: rgba(45, 27, 20, 0.15);
+              background: var(--color-border-medium);
               border-radius: 4px;
             }
           `}</style>
@@ -279,9 +280,9 @@ export function LiveSafetyAlertsPopover({ isTransparent, isDark, isMobile, onClo
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <span style={{ fontSize: "0.85rem", fontWeight: 700, letterSpacing: "0.04em" }}>LIVE SAFETY ALERTS</span>
+              <span style={{ fontSize: "var(--text-sm)", fontWeight: 700 }}>LIVE SAFETY ALERTS</span>
               {activeCount > 0 && (
-                <span style={{ fontSize: "0.75rem", color: "var(--color-text-muted)", fontWeight: 600 }}>
+                <span style={{ fontSize: "var(--text-xs)", color: "var(--color-text-muted)", fontWeight: 600 }}>
                   {activeCount} active
                 </span>
               )}
@@ -294,9 +295,9 @@ export function LiveSafetyAlertsPopover({ isTransparent, isDark, isMobile, onClo
                   if (onCloseMobileMenu) onCloseMobileMenu();
                 }}
                 style={{
-                  fontSize: "0.75rem",
+                  fontSize: "var(--text-xs)",
                   fontWeight: 700,
-                  color: "var(--color-brand-accent, #C88E44)",
+                  color: "var(--color-accent)",
                   textDecoration: "none",
                 }}
               >
@@ -318,19 +319,19 @@ export function LiveSafetyAlertsPopover({ isTransparent, isDark, isMobile, onClo
             }}
           >
             {loading ? (
-              <div style={{ textAlign: "center", padding: "24px 0", color: "var(--color-text-muted)", fontSize: "0.875rem" }}>
+              <div style={{ textAlign: "center", padding: "24px 0", color: "var(--color-text-muted)", fontSize: "var(--text-sm)" }}>
                 Loading live alerts...
               </div>
             ) : safetyConditions?.error ? (
-              <div style={{ textAlign: "center", padding: "24px 0", color: "var(--color-text-muted)", fontSize: "0.875rem" }}>
+              <div style={{ textAlign: "center", padding: "24px 0", color: "var(--color-text-muted)", fontSize: "var(--text-sm)" }}>
                 Live alerts are currently unavailable.<br />Try again later.
               </div>
             ) : activeCount === 0 ? (
               <div style={{ textAlign: "center", padding: "24px 0" }}>
-                <div style={{ fontSize: "0.875rem", fontWeight: 600, color: "var(--color-text-primary)", marginBottom: "4px" }}>
+                <div style={{ fontSize: "var(--text-sm)", fontWeight: 600, color: "var(--color-text-primary)", marginBottom: "4px" }}>
                   No active alerts right now.
                 </div>
-                <div style={{ fontSize: "0.8rem", color: "var(--color-text-secondary)" }}>
+                <div style={{ fontSize: "var(--text-xs)", color: "var(--color-text-secondary)" }}>
                   All monitored Union Territories are currently clear.
                 </div>
               </div>
@@ -346,21 +347,19 @@ export function LiveSafetyAlertsPopover({ isTransparent, isDark, isMobile, onClo
                     style={{
                       background: sevBg,
                       border: isCritical ? `1px solid ${sevColor}` : "1px solid var(--color-border-subtle)",
-                      borderRadius: "var(--radius-lg, 12px)",
+                      borderRadius: "var(--radius-lg)",
                       padding: "16px",
                       position: "relative",
                     }}
                   >
                     {/* Top Row: Severity, UT, Time */}
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "8px" }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "8px", marginBottom: "8px" }}>
+                      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px" }}>
                         <span
                           style={{
                             color: sevColor,
-                            fontWeight: 800,
-                            fontSize: "0.7rem",
-                            textTransform: "uppercase",
-                            letterSpacing: "0.05em",
+                            fontWeight: 700,
+                            fontSize: "var(--text-xs)",
                           }}
                         >
                           {alert.severity}
@@ -368,16 +367,15 @@ export function LiveSafetyAlertsPopover({ isTransparent, isDark, isMobile, onClo
                         <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "var(--color-text-muted)" }}></span>
                         <span
                           style={{
-                            fontSize: "0.7rem",
+                            fontSize: "var(--text-xs)",
                             fontWeight: 700,
                             color: "var(--color-text-secondary)",
-                            textTransform: "uppercase",
                           }}
                         >
                           {TERRITORIES[alert.territoryId] || alert.territoryId}
                         </span>
                       </div>
-                      <span style={{ fontSize: "0.68rem", color: "var(--color-text-muted)", fontWeight: 600 }}>
+                      <span style={{ fontSize: "var(--text-xs)", color: "var(--color-text-muted)", fontWeight: 600 }}>
                         {new Date(alert.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                       </span>
                     </div>
@@ -385,7 +383,7 @@ export function LiveSafetyAlertsPopover({ isTransparent, isDark, isMobile, onClo
                     {/* Title & Description */}
                     <h4
                       style={{
-                        fontSize: "0.95rem",
+                        fontSize: "var(--text-base)",
                         fontWeight: 700,
                         color: "var(--color-text-primary)",
                         marginBottom: "6px",
@@ -396,7 +394,7 @@ export function LiveSafetyAlertsPopover({ isTransparent, isDark, isMobile, onClo
                     </h4>
                     <p
                       style={{
-                        fontSize: "0.8rem",
+                        fontSize: "var(--text-xs)",
                         color: "var(--color-text-secondary)",
                         lineHeight: 1.45,
                         margin: 0,
@@ -411,7 +409,7 @@ export function LiveSafetyAlertsPopover({ isTransparent, isDark, isMobile, onClo
 
                     {/* Source / Action */}
                     <div style={{ marginTop: "12px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <span style={{ fontSize: "0.7rem", color: "var(--color-text-muted)", fontWeight: 600 }}>
+                      <span style={{ fontSize: "var(--text-xs)", color: "var(--color-text-muted)", fontWeight: 600 }}>
                         {alert.source}
                       </span>
                       {alert.url && (
@@ -420,16 +418,16 @@ export function LiveSafetyAlertsPopover({ isTransparent, isDark, isMobile, onClo
                           target="_blank"
                           rel="noopener noreferrer"
                           style={{
-                            fontSize: "0.75rem",
+                            fontSize: "var(--text-xs)",
                             fontWeight: 700,
-                            color: "var(--color-brand-accent, #C88E44)",
+                            color: "var(--color-accent)",
                             textDecoration: "none",
                             display: "flex",
                             alignItems: "center",
                             gap: "4px",
                           }}
                         >
-                          View advisory <span style={{ fontSize: "1rem", lineHeight: 0 }}>→</span>
+                          View advisory <span style={{ fontSize: "var(--text-base)", lineHeight: 0 }}>→</span>
                         </a>
                       )}
                     </div>

@@ -32,7 +32,7 @@ export function DishaaraUTNavigation() {
   const activeUT = activeItem?.ut;
 
   return (
-    <section className="relative w-full min-h-[720px] overflow-hidden bg-[#1A1A1A] flex flex-col">
+    <section className="relative w-full min-h-[720px] overflow-hidden bg-[var(--color-board-dark)] flex flex-col">
       
       {/* STEP 1: Cinematic Hero Background */}
       {activeItem && (
@@ -44,7 +44,7 @@ export function DishaaraUTNavigation() {
             className="w-full h-full object-cover"
           />
           {/* Subtle Readability Overlay */}
-          <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px]" />
+          <div className="absolute inset-0 bg-[rgba(16,20,28,0.5)] backdrop-blur-[2px]" />
         </div>
       )}
 
@@ -68,7 +68,7 @@ export function DishaaraUTNavigation() {
             
             {/* STEP 2: Stationary Center Chakra */}
             <div 
-              className="absolute top-1/2 left-1/2 z-20 pointer-events-none rounded-full overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-[#C88E44]/40 bg-[#FDFBF7]"
+              className="absolute top-1/2 left-1/2 z-20 pointer-events-none rounded-full overflow-hidden shadow-[var(--shadow-elevated)] border border-[var(--color-highlight)] bg-[var(--color-on-image)]"
               style={{ 
                 width: '24%', 
                 height: '24%',
@@ -94,7 +94,7 @@ export function DishaaraUTNavigation() {
 
             {/* Subtle Orbital Guide / Outer Ring */}
             <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full overflow-visible pointer-events-none" style={{ transform: 'translateZ(0px)' }}>
-              <circle cx="50" cy="50" r="49" fill="none" stroke="rgba(200, 142, 68, 0.3)" strokeWidth="0.5" strokeDasharray="1 3" />
+              <circle cx="50" cy="50" r="49" fill="none" style={{ stroke: 'color-mix(in srgb, var(--color-highlight) 40%, transparent)' }} strokeWidth="0.5" strokeDasharray="1 3" />
             </svg>
 
             {/* The Rotating Wheel (Static for Step 4) */}
@@ -114,7 +114,7 @@ export function DishaaraUTNavigation() {
                   <button
                     key={item.id}
                     onClick={() => setActiveIndex(index)}
-                    className="absolute focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C88E44] transition-all duration-300 ease-out"
+                    className="absolute focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-highlight)] transition-all duration-300 ease-out"
                     style={{
                       left: `${x}%`,
                       top: `${y}%`,
@@ -129,8 +129,8 @@ export function DishaaraUTNavigation() {
                       // Orient the pointed tail toward the center Chakra
                       rotate: `${item.baseAngle - 45}deg`,
                       overflow: 'hidden',
-                      border: isActive ? '3px solid rgba(200, 142, 68, 1)' : '1px solid rgba(255, 255, 255, 0.3)',
-                      boxShadow: isActive ? '0 15px 35px rgba(0,0,0,0.6)' : '0 5px 15px rgba(0,0,0,0.3)',
+                      border: isActive ? '3px solid var(--color-highlight)' : '1px solid var(--color-image-chip-border)',
+                      boxShadow: isActive ? 'var(--shadow-elevated)' : 'var(--shadow-card)',
                       opacity: isActive ? 1 : 0.8,
                       filter: isActive ? 'brightness(1.1)' : 'brightness(0.7) grayscale(0.2)'
                     }}
@@ -160,12 +160,15 @@ export function DishaaraUTNavigation() {
 
       {/* Active Territory Content Area (Simple text for now) */}
       <div className="absolute bottom-12 left-0 right-0 z-30 flex flex-col items-center text-center px-6 pointer-events-none">
-        <div className="inline-block px-4 py-1 mb-4 rounded-full border border-[#C88E44]/40 bg-[#C88E44]/10 backdrop-blur-md">
-          <span className="text-xs tracking-[0.2em] text-[#C88E44] uppercase font-bold">
+        <div className="inline-block px-4 py-1 mb-4 rounded-full border border-[var(--color-image-chip-border)] bg-[var(--color-image-chip-bg)]">
+          <span className="text-[length:var(--text-xs)] text-[color:var(--color-on-image-accent)] font-semibold">
             {activeUT?.heroLabel}
           </span>
         </div>
-        <h2 className="text-4xl md:text-5xl lg:text-7xl font-serif text-[#FAF7F2] drop-shadow-xl">
+        <h2
+          className="text-[color:var(--color-on-image)] drop-shadow-xl"
+          style={{ fontFamily: 'var(--font-family-display)', fontStretch: 'var(--display-stretch)', fontSize: 'var(--text-3xl)' }}
+        >
           {activeUT?.name}
         </h2>
       </div>
