@@ -15,6 +15,8 @@
  */
 
 import React, { useState, useEffect, useCallback, useRef, Suspense } from 'react';
+import { TerritoryScene } from '@/src/app/components/doodles/TerritoryScene';
+import { RouteDoodle } from '@/src/app/components/doodles/PageDoodles';
 import { formatLabel } from "@/src/lib/utils";
 import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
@@ -599,9 +601,10 @@ function ItineraryContent() {
           <h1 className="font-serif" style={{ margin: '8px 0 12px' }}>
             Choose a destination to start planning
           </h1>
-          <p style={{ color: 'var(--color-text-secondary)', fontSize: 'var(--text-base)', maxWidth: '680px', margin: '0 auto 28px' }}>
+          <p style={{ color: 'var(--color-text-secondary)', fontSize: 'var(--text-base)', maxWidth: '680px', margin: '0 auto 12px' }}>
             Select any of the 8 Union Territories and Dishaara will shape the journey around it.
           </p>
+          <RouteDoodle />
         </div>
 
         <AccordionGallery items={VERIFIED_TERRITORIES.map(ut => {
@@ -643,6 +646,7 @@ function ItineraryContent() {
           <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)' }}>
             Configure your journey preferences below
           </div>
+          <TerritoryScene id={selectedUt.id} className="territory-scene-centered" />
         </div>
 
         <div style={{
@@ -809,35 +813,38 @@ function ItineraryContent() {
               )}
             </div>
           </div>
-          <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              onClick={handleChangeDestination}
-              className="btn btn-outline"
-              style={{ fontSize: 'var(--text-sm)', fontWeight: 600, borderColor: 'var(--color-border-medium)', color: 'var(--color-text-primary)', background: 'transparent' }}
-            >
-              Start a new journey
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowAiEditor((prev) => !prev)}
-              className="btn btn-outline"
-              style={{ fontSize: 'var(--text-sm)', fontWeight: 600, borderColor: 'var(--color-border-medium)', color: 'var(--color-text-primary)', background: 'transparent' }}
-            >
-              Yatra AI
-            </button>
-            <button
-              onClick={() => setIsJourneyMode((prev) => !prev)}
-              className="btn btn-primary"
-              style={{
-                background: isJourneyMode ? 'var(--color-primary)' : undefined,
-                color: isJourneyMode ? 'var(--color-on-primary)' : undefined,
-                fontWeight: 700,
-                fontSize: 'var(--text-sm)',
-              }}
-            >
-              {isJourneyMode ? '✓ Exit Journey Mode' : 'Start Live Journey'}
-            </button>
+          <div className="itinerary-side">
+            <TerritoryScene id={itinerary.territoryId} />
+            <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                onClick={handleChangeDestination}
+                className="btn btn-outline"
+                style={{ fontSize: 'var(--text-sm)', fontWeight: 600, borderColor: 'var(--color-border-medium)', color: 'var(--color-text-primary)', background: 'transparent' }}
+              >
+                Start a new journey
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowAiEditor((prev) => !prev)}
+                className="btn btn-outline"
+                style={{ fontSize: 'var(--text-sm)', fontWeight: 600, borderColor: 'var(--color-border-medium)', color: 'var(--color-text-primary)', background: 'transparent' }}
+              >
+                Yatra AI
+              </button>
+              <button
+                onClick={() => setIsJourneyMode((prev) => !prev)}
+                className="btn btn-primary"
+                style={{
+                  background: isJourneyMode ? 'var(--color-primary)' : undefined,
+                  color: isJourneyMode ? 'var(--color-on-primary)' : undefined,
+                  fontWeight: 700,
+                  fontSize: 'var(--text-sm)',
+                }}
+              >
+                {isJourneyMode ? '✓ Exit Journey Mode' : 'Start Live Journey'}
+              </button>
+            </div>
           </div>
         </div>
 
