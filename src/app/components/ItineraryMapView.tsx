@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { RouteCalculationResult } from '@/src/lib/providers/types';
+import { palette } from '@/src/config/palette';
 
 interface StopMarker {
   id: string;
@@ -89,9 +90,9 @@ export function ItineraryMapView({
         position: 'relative',
         borderRadius: 'var(--radius-xl)',
         overflow: 'hidden',
-        background: 'linear-gradient(145deg, #1b2433 0%, #0d131f 100%)',
-        border: '1px solid rgba(200, 142, 68, 0.3)',
-        boxShadow: '0 12px 36px rgba(0, 0, 0, 0.35)',
+        background: 'var(--color-board-dark)',
+        border: '1px solid var(--color-board-dark-raised)',
+        boxShadow: 'var(--shadow-elevated)',
       }}
     >
       {/* Top Map Status Ribbon */}
@@ -111,25 +112,26 @@ export function ItineraryMapView({
       >
         <div
           style={{
-            background: 'rgba(15, 23, 42, 0.85)',
+            background: 'var(--color-image-chip-bg)',
             backdropFilter: 'blur(10px)',
-            border: '1px solid rgba(255, 255, 255, 0.15)',
+            border: '1px solid var(--color-image-chip-border)',
             padding: '6px 12px',
             borderRadius: '9999px',
-            color: '#FAF7F2',
-            fontSize: '0.8rem',
+            color: 'var(--color-on-board-dark)',
+            fontSize: 'var(--text-xs)',
+            fontVariantNumeric: 'tabular-nums',
             display: 'flex',
             alignItems: 'center',
             gap: '6px',
             fontWeight: 600,
           }}
         >
-          <span style={{ color: '#C88E44' }}>🗺️</span>
+          <span>🗺️</span>
           <span>
             {routeResult?.metadata?.provider || 'TomTom / PostGIS Dynamic Route'}
           </span>
           {routeResult?.totalDistanceKm ? (
-            <span style={{ color: '#C88E44', marginLeft: '4px' }}>
+            <span style={{ color: 'var(--color-on-image-accent)', marginLeft: '4px' }}>
               • {routeResult.totalDistanceKm} km • ~{Math.floor((routeResult.totalDurationMinutes || 0) / 60)}h{' '}
               {(routeResult.totalDurationMinutes || 0) % 60}m
             </span>
@@ -138,14 +140,14 @@ export function ItineraryMapView({
 
         <div
           style={{
-            background: 'rgba(15, 23, 42, 0.85)',
+            background: 'var(--color-image-chip-bg)',
             backdropFilter: 'blur(10px)',
-            border: '1px solid rgba(255, 255, 255, 0.15)',
+            border: '1px solid var(--color-image-chip-border)',
             padding: '6px 12px',
             borderRadius: '9999px',
-            color: '#FAF7F2',
-            fontSize: '0.75rem',
-            fontWeight: 700,
+            color: 'var(--color-on-board-dark)',
+            fontSize: 'var(--text-xs)',
+            fontWeight: 600,
           }}
         >
           <span>{validStops.length} Waypoints</span>
@@ -164,27 +166,13 @@ export function ItineraryMapView({
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
       >
-        {/* Background Grid Lines for Terrain Feel */}
-        <defs>
-          <linearGradient id="routeGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#C88E44" />
-            <stop offset="100%" stopColor="#eab308" />
-          </linearGradient>
-          <filter id="glow">
-            <feGaussianBlur stdDeviation="1.5" result="coloredBlur" />
-            <feMerge>
-              <feMergeNode in="coloredBlur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-
         {/* Route Shadow Polyline */}
         {validStops.length > 1 && (
           <polyline
             points={polylinePoints}
             fill="none"
-            stroke="rgba(0, 0, 0, 0.6)"
+            stroke={palette.ink}
+            strokeOpacity="0.6"
             strokeWidth="3.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -196,12 +184,10 @@ export function ItineraryMapView({
           <polyline
             points={polylinePoints}
             fill="none"
-            stroke="url(#routeGlow)"
+            stroke={palette.accentDark}
             strokeWidth="2.2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            filter="url(#glow)"
-            strokeDasharray="0"
           />
         )}
       </svg>
@@ -236,7 +222,7 @@ export function ItineraryMapView({
                   position: 'absolute',
                   inset: '-8px',
                   borderRadius: '50%',
-                  background: 'rgba(200, 142, 68, 0.35)',
+                  background: 'color-mix(in srgb, var(--color-highlight) 35%, transparent)',
                   animation: 'pulse 1.8s infinite',
                 }}
               />
@@ -248,19 +234,21 @@ export function ItineraryMapView({
                 width: isSelected || isHovered ? '36px' : '30px',
                 height: isSelected || isHovered ? '36px' : '30px',
                 borderRadius: '50%',
+                // Canvas is dark in both themes, so the success fill is the fixed literal.
                 background: stop.isCompleted
-                  ? '#16a34a'
+                  ? palette.success
                   : isSelected
-                  ? '#C88E44'
-                  : '#2D1B14',
-                color: '#ffffff',
-                border: '2px solid #FAF7F2',
-                boxShadow: '0 4px 14px rgba(0, 0, 0, 0.4)',
+                  ? 'var(--color-highlight)'
+                  : 'var(--color-board-dark-raised)',
+                color: isSelected && !stop.isCompleted ? 'var(--color-on-highlight)' : 'var(--color-on-board-dark)',
+                border: isSelected ? '3px solid var(--color-on-highlight)' : '2px solid var(--color-on-board-dark)',
+                boxShadow: 'var(--shadow-card)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontWeight: 800,
-                fontSize: isSelected || isHovered ? '0.9rem' : '0.75rem',
+                fontWeight: 700,
+                fontVariantNumeric: 'tabular-nums',
+                fontSize: isSelected || isHovered ? 'var(--text-sm)' : 'var(--text-xs)',
               }}
             >
               {stop.isCompleted ? '✓' : stop.sequenceNumber}
@@ -274,15 +262,15 @@ export function ItineraryMapView({
                 left: '50%',
                 transform: 'translateX(-50%)',
                 marginTop: '4px',
-                background: 'rgba(15, 23, 42, 0.92)',
-                color: '#FAF7F2',
+                background: 'var(--color-image-chip-bg)',
+                color: 'var(--color-on-board-dark)',
                 padding: '3px 8px',
                 borderRadius: '6px',
-                fontSize: '0.7rem',
-                fontWeight: 700,
+                fontSize: 'var(--text-xs)',
+                fontWeight: 600,
                 whiteSpace: 'nowrap',
-                boxShadow: '0 4px 12px rgba(0,0,0,0.5)',
-                border: '1px solid rgba(255,255,255,0.15)',
+                boxShadow: 'var(--shadow-card)',
+                border: '1px solid var(--color-image-chip-border)',
                 pointerEvents: 'none',
                 opacity: isSelected || isHovered ? 1 : 0.85,
               }}
@@ -293,7 +281,7 @@ export function ItineraryMapView({
         );
       })}
 
-      {/* Nearby Places Pins (Yellow Outlines) */}
+      {/* Nearby Places Pins (Blue Dashed Outlines) */}
       {nearbyPlaces.slice(0, 4).map((nb) => {
         const pt = toMapPercent(nb.lat, nb.lng);
         return (
@@ -312,13 +300,13 @@ export function ItineraryMapView({
                 width: '22px',
                 height: '22px',
                 borderRadius: '50%',
-                background: 'rgba(30, 41, 59, 0.9)',
-                border: '1.5px dashed #C88E44',
-                color: '#C88E44',
+                background: 'var(--color-board-dark-raised)',
+                border: `1.5px dashed ${palette.accentDark}`,
+                color: palette.accentDark,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: '0.65rem',
+                fontSize: 'var(--text-xs)',
                 fontWeight: 700,
                 cursor: 'pointer',
               }}
@@ -338,13 +326,13 @@ export function ItineraryMapView({
           left: '14px',
           right: '14px',
           zIndex: 10,
-          background: 'rgba(15, 23, 42, 0.85)',
+          background: 'var(--color-image-chip-bg)',
           backdropFilter: 'blur(10px)',
-          border: '1px solid rgba(255, 255, 255, 0.15)',
+          border: '1px solid var(--color-image-chip-border)',
           padding: '8px 14px',
           borderRadius: '12px',
-          color: '#FAF7F2',
-          fontSize: '0.75rem',
+          color: 'var(--color-on-board-dark)',
+          fontSize: 'var(--text-xs)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -352,22 +340,22 @@ export function ItineraryMapView({
           gap: '8px',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-            <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#C88E44', display: 'inline-block' }} />
+            <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: palette.accentDark, display: 'inline-block' }} />
             Active Route
           </span>
           <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-            <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#16a34a', display: 'inline-block' }} />
+            <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: palette.success, display: 'inline-block' }} />
             Completed
           </span>
           <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-            <span style={{ width: '10px', height: '10px', borderRadius: '50%', border: '1.5px dashed #C88E44', display: 'inline-block' }} />
+            <span style={{ width: '10px', height: '10px', borderRadius: '50%', border: `1.5px dashed ${palette.accentDark}`, display: 'inline-block' }} />
             Nearby
           </span>
         </div>
 
-        <span style={{ color: 'rgba(255,255,255,0.7)' }}>
+        <span style={{ color: 'var(--color-on-board-dark-muted)', fontVariantNumeric: 'tabular-nums' }}>
           Lat: {centerLat.toFixed(2)}°, Lng: {centerLng.toFixed(2)}°
         </span>
       </div>

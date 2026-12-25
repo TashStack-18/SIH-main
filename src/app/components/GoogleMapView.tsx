@@ -3,7 +3,7 @@
 /**
  * 🇮🇳 BHARAT SAFE YATRA — GEOSPATIAL MAP & NAVIGATION EXPLORER
  * Unified Mapbox GL Engine with Real-Time Routing, 3D Daylight Terrain,
- * 8 Union Territories Filtering, Live Meteorological Telemetry & Heritage Daylight Theme
+ * 8 Union Territories Filtering, Live Meteorological Telemetry & Station-Board Theme
  */
 
 import React, { useState, useEffect, useMemo } from 'react';
@@ -31,35 +31,7 @@ const UT_LIST: UTData[] = [
   { id: 'DADRA_NAGAR_HAVELI_DAMAN_DIU', name: 'DNH & Daman & Diu', shortName: 'Daman & Diu', coordinates: { lat: 20.3974, lng: 72.8328, zoom: 10 } },
 ];
 
-const UT_COLORS: Record<string, { active: string; shadow: string; border: string }> = {
-  ALL:                              { active: '#C88E44', shadow: 'rgba(200,142,68,0.35)',  border: '#C88E44' },
-  LADAKH:                          { active: '#4A6FA5', shadow: 'rgba(74,111,165,0.35)',  border: '#4A6FA5' },
-  JAMMU_KASHMIR:                   { active: '#2E86AB', shadow: 'rgba(46,134,171,0.35)',  border: '#2E86AB' },
-  DELHI:                           { active: '#C0392B', shadow: 'rgba(192,57,43,0.35)',   border: '#C0392B' },
-  CHANDIGARH:                      { active: '#27AE60', shadow: 'rgba(39,174,96,0.35)',   border: '#27AE60' },
-  PUDUCHERRY:                      { active: '#1A6EA5', shadow: 'rgba(26,110,165,0.35)',  border: '#1A6EA5' },
-  ANDAMAN_NICOBAR:                 { active: '#16A085', shadow: 'rgba(22,160,133,0.35)', border: '#16A085' },
-  LAKSHADWEEP:                     { active: '#D35400', shadow: 'rgba(211,84,0,0.35)',    border: '#D35400' },
-  DADRA_NAGAR_HAVELI_DAMAN_DIU:   { active: '#8E44AD', shadow: 'rgba(142,68,173,0.35)', border: '#8E44AD' },
-};
-
 export default function GoogleMapView() {
-  const [isDark, setIsDark] = useState(false);
-
-  useEffect(() => {
-    const checkDark = () => {
-      const dark =
-        document.documentElement.getAttribute('data-theme') === 'dark' ||
-        localStorage.getItem('bsy_theme') === 'dark';
-      setIsDark(dark);
-    };
-    checkDark();
-
-    const observer = new MutationObserver(checkDark);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    return () => observer.disconnect();
-  }, []);
-
   const [selectedUT, setSelectedUT] = useState<string>('DELHI');
   const [activeCategory, setActiveCategory] = useState<'ALL' | 'ATTRACTIONS' | 'EMERGENCY'>('ALL');
   const [selectedPlaceId, setSelectedPlaceId] = useState<string | null>('red-fort');
@@ -225,24 +197,23 @@ export default function GoogleMapView() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', background: isDark ? '#131B2E' : '#FAF7F2', color: isDark ? '#F1F5F9' : '#2D1B14', paddingBottom: '70px', transition: 'background-color 0.25s ease, color 0.25s ease' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--color-bg-canvas)', color: 'var(--color-text-primary)', paddingBottom: '70px', transition: 'background-color 0.25s ease, color 0.25s ease' }}>
       {/* Top Heritage Header */}
       <div
         style={{
-          background: isDark ? 'linear-gradient(180deg, #1C1E2D 0%, #131B2E 100%)' : 'linear-gradient(180deg, #FFFFFF 0%, #FAF7F2 100%)',
-          borderBottom: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(200, 142, 68, 0.25)',
+          background: 'var(--color-bg-surface-elevated)',
+          borderBottom: '1px solid var(--color-border-subtle)',
           padding: '28px 20px 20px',
-          boxShadow: isDark ? '0 4px 20px rgba(0, 0, 0, 0.25)' : '0 4px 16px rgba(45, 27, 20, 0.04)',
         }}
       >
         <div style={{ maxWidth: '1380px', margin: '0 auto' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px' }}>
             <div>
 
-              <h1 style={{ fontSize: '1.85rem', fontWeight: 800, margin: '6px 0 2px', color: isDark ? '#FFFFFF' : '#2D1B14', letterSpacing: '-0.02em' }}>
+              <h1 style={{ margin: '6px 0 2px', color: 'var(--color-text-primary)' }}>
                 Interactive Union Territory Map Explorer
               </h1>
-              <p style={{ fontSize: '0.9rem', color: isDark ? '#94A3B8' : '#78685C', margin: 0 }}>
+              <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', margin: 0 }}>
                 Explore India’s 8 Union Territories with verified PostGIS coordinates, 3D terrain, hospital telemetry, and intelligent routing.
               </p>
             </div>
@@ -252,14 +223,13 @@ export default function GoogleMapView() {
               <Link
                 href="/itinerary"
                 style={{
-                  background: 'linear-gradient(135deg, #C88E44 0%, #a76d29 100%)',
-                  color: '#ffffff',
+                  background: 'var(--color-primary)',
+                  color: 'var(--color-on-primary)',
                   padding: '10px 20px',
                   borderRadius: '10px',
-                  fontWeight: 800,
-                  fontSize: '0.85rem',
+                  fontWeight: 600,
+                  fontSize: 'var(--text-sm)',
                   textDecoration: 'none',
-                  boxShadow: '0 4px 14px rgba(200, 142, 68, 0.35)',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '6px',
@@ -283,7 +253,6 @@ export default function GoogleMapView() {
           >
             {UT_LIST.map((ut) => {
               const isSelected = selectedUT === ut.id;
-              const clr = UT_COLORS[ut.id] ?? UT_COLORS['ALL'];
               return (
                 <button
                   key={ut.id}
@@ -292,14 +261,14 @@ export default function GoogleMapView() {
                     whiteSpace: 'nowrap',
                     padding: '8px 18px',
                     borderRadius: '30px',
-                    border: `1.5px solid ${isSelected ? clr.border : isDark ? 'rgba(255, 255, 255, 0.15)' : 'rgba(200, 142, 68, 0.25)'}`,
-                    background: isSelected ? clr.active : isDark ? '#1E2235' : '#FFFFFF',
-                    color: isSelected ? '#FFFFFF' : isDark ? '#E2E8F0' : '#4A3C31',
-                    fontSize: '0.82rem',
-                    fontWeight: isSelected ? 800 : 600,
+                    border: `1.5px solid ${isSelected ? 'var(--color-highlight)' : 'var(--color-border-medium)'}`,
+                    background: isSelected ? 'var(--color-highlight)' : 'var(--color-bg-surface)',
+                    color: isSelected ? 'var(--color-on-highlight)' : 'var(--color-text-primary)',
+                    fontSize: 'var(--text-xs)',
+                    fontWeight: isSelected ? 700 : 600,
                     cursor: 'pointer',
                     transition: 'all 0.2s ease',
-                    boxShadow: isSelected ? `0 4px 14px ${clr.shadow}` : isDark ? '0 2px 6px rgba(0,0,0,0.2)' : '0 2px 6px rgba(45, 27, 20, 0.04)',
+                    boxShadow: 'var(--shadow-subtle)',
                   }}
                 >
                   {ut.shortName}
@@ -315,19 +284,18 @@ export default function GoogleMapView() {
 
         {/* Filter Chips Bar */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '10px' }}>
-          <div style={{ display: 'flex', gap: '8px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
             <button
               onClick={() => setActiveCategory('ALL')}
               style={{
                 padding: '6px 16px',
                 borderRadius: '20px',
-                border: `1.5px solid ${activeCategory === 'ALL' ? '#0284c7' : isDark ? 'rgba(255, 255, 255, 0.15)' : 'rgba(200, 142, 68, 0.25)'}`,
-                fontSize: '0.8rem',
-                fontWeight: 700,
+                border: `1.5px solid ${activeCategory === 'ALL' ? 'var(--color-highlight)' : 'var(--color-border-medium)'}`,
+                fontSize: 'var(--text-xs)',
+                fontWeight: 600,
                 cursor: 'pointer',
-                background: activeCategory === 'ALL' ? '#0284c7' : isDark ? '#1E2235' : '#FFFFFF',
-                color: activeCategory === 'ALL' ? '#FFFFFF' : isDark ? '#E2E8F0' : '#4A3C31',
-                boxShadow: activeCategory === 'ALL' ? '0 2px 8px rgba(2, 132, 199, 0.3)' : isDark ? '0 1px 4px rgba(0,0,0,0.2)' : '0 1px 4px rgba(0,0,0,0.04)',
+                background: activeCategory === 'ALL' ? 'var(--color-highlight)' : 'var(--color-bg-surface)',
+                color: activeCategory === 'ALL' ? 'var(--color-on-highlight)' : 'var(--color-text-primary)',
               }}
             >
               • All Pins ({mapStops.length})
@@ -337,13 +305,12 @@ export default function GoogleMapView() {
               style={{
                 padding: '6px 16px',
                 borderRadius: '20px',
-                border: `1.5px solid ${activeCategory === 'ATTRACTIONS' ? '#C88E44' : isDark ? 'rgba(255, 255, 255, 0.15)' : 'rgba(200, 142, 68, 0.25)'}`,
-                fontSize: '0.8rem',
-                fontWeight: 700,
+                border: `1.5px solid ${activeCategory === 'ATTRACTIONS' ? 'var(--color-highlight)' : 'var(--color-border-medium)'}`,
+                fontSize: 'var(--text-xs)',
+                fontWeight: 600,
                 cursor: 'pointer',
-                background: activeCategory === 'ATTRACTIONS' ? '#C88E44' : isDark ? '#1E2235' : '#FFFFFF',
-                color: activeCategory === 'ATTRACTIONS' ? '#FFFFFF' : isDark ? '#E2E8F0' : '#4A3C31',
-                boxShadow: activeCategory === 'ATTRACTIONS' ? '0 2px 8px rgba(200, 142, 68, 0.35)' : isDark ? '0 1px 4px rgba(0,0,0,0.2)' : '0 1px 4px rgba(0,0,0,0.04)',
+                background: activeCategory === 'ATTRACTIONS' ? 'var(--color-highlight)' : 'var(--color-bg-surface)',
+                color: activeCategory === 'ATTRACTIONS' ? 'var(--color-on-highlight)' : 'var(--color-text-primary)',
               }}
             >
               ⛰️ Attractions ({filteredDestinations.length})
@@ -353,22 +320,21 @@ export default function GoogleMapView() {
               style={{
                 padding: '6px 16px',
                 borderRadius: '20px',
-                border: `1.5px solid ${activeCategory === 'EMERGENCY' ? '#059669' : isDark ? 'rgba(255, 255, 255, 0.15)' : 'rgba(200, 142, 68, 0.25)'}`,
-                fontSize: '0.8rem',
-                fontWeight: 700,
+                border: `1.5px solid ${activeCategory === 'EMERGENCY' ? 'var(--color-emergency)' : 'var(--color-border-medium)'}`,
+                fontSize: 'var(--text-xs)',
+                fontWeight: 600,
                 cursor: 'pointer',
-                background: activeCategory === 'EMERGENCY' ? '#059669' : isDark ? '#1E2235' : '#FFFFFF',
-                color: activeCategory === 'EMERGENCY' ? '#FFFFFF' : isDark ? '#E2E8F0' : '#4A3C31',
-                boxShadow: activeCategory === 'EMERGENCY' ? '0 2px 8px rgba(5, 150, 105, 0.3)' : isDark ? '0 1px 4px rgba(0,0,0,0.2)' : '0 1px 4px rgba(0,0,0,0.04)',
+                background: activeCategory === 'EMERGENCY' ? 'var(--color-emergency)' : 'var(--color-bg-surface)',
+                color: activeCategory === 'EMERGENCY' ? 'var(--color-on-emergency)' : 'var(--color-text-primary)',
               }}
             >
               🏥 24x7 Hospitals ({filteredEmergency.length})
             </button>
           </div>
 
-          <div style={{ fontSize: '0.85rem', color: isDark ? '#94A3B8' : '#78685C' }}>
+          <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-secondary)' }}>
             Showing <strong>{mapStops.length}</strong> verified locations across{' '}
-            <span style={{ color: '#C88E44', fontWeight: 800 }}>
+            <span style={{ color: 'var(--color-text-primary)', fontWeight: 700 }}>
               {UT_LIST.find((u) => u.id === selectedUT)?.name || 'India'}
             </span>
           </div>
@@ -382,7 +348,6 @@ export default function GoogleMapView() {
           onSelectStop={(id) => setSelectedPlaceId(id)}
           height="580px"
           showControls={true}
-          isDark={isDark}
         />
 
         {/* Selected Place Live Intelligence & Route Summary */}
@@ -392,27 +357,27 @@ export default function GoogleMapView() {
           {selectedPlace && (
             <div
               style={{
-                background: isDark ? '#1C1E2D' : '#FFFFFF',
-                border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1.5px solid rgba(200, 142, 68, 0.35)',
+                background: 'var(--color-bg-surface)',
+                border: '1px solid var(--color-border-subtle)',
                 borderRadius: '16px',
                 padding: '24px',
-                boxShadow: isDark ? '0 10px 30px rgba(0, 0, 0, 0.35)' : '0 10px 30px rgba(45, 27, 20, 0.08)',
+                boxShadow: 'var(--shadow-card)',
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' }}>
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span className="badge badge-primary" style={{ background: '#C88E44', color: '#ffffff', fontSize: '0.7rem', fontWeight: 800 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                    <span className="badge badge-primary" style={{ background: 'var(--color-bg-surface-elevated)', color: 'var(--color-text-secondary)' }}>
                       {selectedPlace.type || 'DESTINATION'}
                     </span>
-                    <span style={{ fontSize: '0.78rem', color: isDark ? '#94A3B8' : '#78685C', fontWeight: 600 }}>
+                    <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-secondary)', fontWeight: 600 }}>
                       {selectedPlace.territoryName || selectedUT}
                     </span>
                   </div>
-                  <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: isDark ? '#FFFFFF' : '#2D1B14', margin: '6px 0 4px' }}>
+                  <h3 style={{ fontSize: 'var(--text-lg)', fontWeight: 700, color: 'var(--color-text-primary)', margin: '6px 0 4px' }}>
                     {selectedPlace.name}
                   </h3>
-                  <div style={{ fontSize: '0.85rem', color: '#C88E44', fontWeight: 700 }}>
+                  <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', fontWeight: 600 }}>
                     {'tagline' in selectedPlace && selectedPlace.tagline ? selectedPlace.tagline : 'address' in selectedPlace ? selectedPlace.address : 'Verified Tourism Asset'}
                   </div>
                 </div>
@@ -421,29 +386,28 @@ export default function GoogleMapView() {
                 {liveWeather && (
                   <div
                     style={{
-                      background: isDark ? '#131B2E' : '#FAF7F2',
-                      border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid rgba(200, 142, 68, 0.25)',
+                      background: 'var(--color-bg-surface-elevated)',
+                      border: '1px solid var(--color-border-subtle)',
                       borderRadius: '12px',
                       padding: '8px 14px',
                       textAlign: 'right',
                       minWidth: '130px',
-                      boxShadow: isDark ? '0 2px 6px rgba(0, 0, 0, 0.2)' : '0 2px 6px rgba(45, 27, 20, 0.04)',
                     }}
                   >
-                    <div style={{ fontSize: '1.25rem', fontWeight: 800, color: isDark ? '#FFFFFF' : '#2D1B14' }}>
+                    <div style={{ fontSize: 'var(--text-lg)', fontWeight: 700, fontVariantNumeric: 'tabular-nums', color: 'var(--color-text-primary)' }}>
                       {liveWeather.tempC}°C
                     </div>
-                    <div style={{ fontSize: '0.72rem', color: '#0284c7', fontWeight: 700 }}>
+                    <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-secondary)', fontWeight: 600 }}>
                       {liveWeather.conditionText}
                     </div>
-                    <div style={{ fontSize: '0.68rem', color: '#16a34a', fontWeight: 700, marginTop: '2px' }}>
+                    <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-secondary)', fontWeight: 600, marginTop: '2px' }}>
                       AQI: {liveWeather.airQualityBand}
                     </div>
                   </div>
                 )}
               </div>
 
-              <p style={{ fontSize: '0.9rem', color: isDark ? '#CBD5E1' : '#4A3C31', lineHeight: '1.6', margin: '14px 0 16px' }}>
+              <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', lineHeight: '1.6', margin: '14px 0 16px' }}>
                 {'shortDescription' in selectedPlace && selectedPlace.shortDescription
                   ? selectedPlace.shortDescription
                   : 'services' in selectedPlace
@@ -452,20 +416,19 @@ export default function GoogleMapView() {
               </p>
 
               {/* Action Buttons */}
-              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', paddingTop: '12px', borderTop: isDark ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(200, 142, 68, 0.15)' }}>
+              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', paddingTop: '12px', borderTop: '1px solid var(--color-border-subtle)' }}>
                 {'slug' in selectedPlace && selectedPlace.slug && (
                   <>
                     <Link
                       href={`/itinerary?destination=${selectedPlace.slug}&territory=${selectedPlace.territoryId}`}
                       style={{
-                        background: '#C88E44',
-                        color: '#ffffff',
+                        background: 'var(--color-highlight)',
+                        color: 'var(--color-on-highlight)',
                         padding: '9px 18px',
                         borderRadius: '8px',
-                        fontSize: '0.84rem',
-                        fontWeight: 800,
+                        fontSize: 'var(--text-sm)',
+                        fontWeight: 600,
                         textDecoration: 'none',
-                        boxShadow: '0 4px 12px rgba(200, 142, 68, 0.3)',
                       }}
                     >
                       Plan Trip Around {selectedPlace.name.split(' ')[0]}
@@ -473,14 +436,14 @@ export default function GoogleMapView() {
                     <Link
                       href={`/destinations/${selectedPlace.slug}`}
                       style={{
-                        background: isDark ? '#131B2E' : '#FAF7F2',
-                        color: isDark ? '#FFFFFF' : '#2D1B14',
+                        background: 'var(--color-bg-surface)',
+                        color: 'var(--color-accent)',
                         padding: '9px 18px',
                         borderRadius: '8px',
-                        fontSize: '0.84rem',
-                        fontWeight: 700,
+                        fontSize: 'var(--text-sm)',
+                        fontWeight: 600,
                         textDecoration: 'none',
-                        border: isDark ? '1px solid rgba(255, 255, 255, 0.2)' : '1px solid rgba(200, 142, 68, 0.3)',
+                        border: '1px solid var(--color-border-medium)',
                       }}
                     >
                       Explore Destination ↗
@@ -491,12 +454,12 @@ export default function GoogleMapView() {
                   <a
                     href={`tel:${selectedPlace.phone}`}
                     style={{
-                      background: '#10b981',
-                      color: '#ffffff',
+                      background: 'var(--color-emergency)',
+                      color: 'var(--color-on-emergency)',
                       padding: '9px 18px',
                       borderRadius: '8px',
-                      fontSize: '0.84rem',
-                      fontWeight: 800,
+                      fontSize: 'var(--text-sm)',
+                      fontWeight: 600,
                       textDecoration: 'none',
                     }}
                   >
@@ -510,11 +473,11 @@ export default function GoogleMapView() {
           {/* Territory Route Navigation Circuit Card */}
           <div
             style={{
-              background: isDark ? '#1C1E2D' : '#FFFFFF',
-              border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1.5px solid rgba(200, 142, 68, 0.35)',
+              background: 'var(--color-bg-surface)',
+              border: '1px solid var(--color-border-subtle)',
               borderRadius: '16px',
               padding: '24px',
-              boxShadow: isDark ? '0 10px 30px rgba(0, 0, 0, 0.35)' : '0 10px 30px rgba(45, 27, 20, 0.08)',
+              boxShadow: 'var(--shadow-card)',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
@@ -522,14 +485,14 @@ export default function GoogleMapView() {
           >
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ fontSize: '0.72rem', textTransform: 'uppercase', fontWeight: 800, color: '#EA580C', letterSpacing: '0.05em' }}>
+                <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--color-text-secondary)' }}>
                   ⚡ LIVE ROUTE CIRCUIT • MAPBOX NAVIGATION
                 </span>
               </div>
-              <h4 style={{ fontSize: '1.25rem', fontWeight: 800, color: isDark ? '#FFFFFF' : '#2D1B14', margin: '6px 0 4px' }}>
+              <h4 style={{ fontSize: 'var(--text-lg)', fontWeight: 700, color: 'var(--color-text-primary)', margin: '6px 0 4px' }}>
                 {UT_LIST.find((u) => u.id === selectedUT)?.name} Verified Heritage & Scenic Circuit
               </h4>
-              <p style={{ fontSize: '0.85rem', color: isDark ? '#94A3B8' : '#78685C', margin: 0 }}>
+              <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', margin: 0 }}>
                 {filteredDestinations.length > 1
                   ? filteredDestinations.map((d) => d.name).slice(0, 4).join(' → ') + ' Circuit'
                   : 'Multi-destination route circuit across verified coordinates.'}
@@ -537,15 +500,15 @@ export default function GoogleMapView() {
 
               {routeResult && (
                 <div style={{ display: 'flex', gap: '16px', marginTop: '18px' }}>
-                  <div style={{ background: isDark ? '#131B2E' : '#FAF7F2', padding: '10px 16px', borderRadius: '10px', border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid rgba(200, 142, 68, 0.25)' }}>
-                    <div style={{ fontSize: '0.72rem', color: isDark ? '#94A3B8' : '#78685C' }}>Total Route Distance</div>
-                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0284c7' }}>
+                  <div style={{ background: 'var(--color-bg-surface-elevated)', padding: '10px 16px', borderRadius: '10px', border: '1px solid var(--color-border-subtle)' }}>
+                    <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)' }}>Total Route Distance</div>
+                    <div style={{ fontSize: 'var(--text-lg)', fontWeight: 700, fontVariantNumeric: 'tabular-nums', color: 'var(--color-accent)' }}>
                       ~{routeResult.totalDistanceKm} km
                     </div>
                   </div>
-                  <div style={{ background: isDark ? '#131B2E' : '#FAF7F2', padding: '10px 16px', borderRadius: '10px', border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid rgba(200, 142, 68, 0.25)' }}>
-                    <div style={{ fontSize: '0.72rem', color: isDark ? '#94A3B8' : '#78685C' }}>Est. Transit Drive Time</div>
-                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#16a34a' }}>
+                  <div style={{ background: 'var(--color-bg-surface-elevated)', padding: '10px 16px', borderRadius: '10px', border: '1px solid var(--color-border-subtle)' }}>
+                    <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)' }}>Est. Transit Drive Time</div>
+                    <div style={{ fontSize: 'var(--text-lg)', fontWeight: 700, fontVariantNumeric: 'tabular-nums', color: 'var(--color-text-primary)' }}>
                       {Math.floor(routeResult.totalDurationMinutes / 60)}h {routeResult.totalDurationMinutes % 60}m
                     </div>
                   </div>
@@ -554,13 +517,13 @@ export default function GoogleMapView() {
             </div>
 
             {/* Emergency Protocols Footer */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '22px', paddingTop: '14px', borderTop: isDark ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(200, 142, 68, 0.15)' }}>
-              <div style={{ fontSize: '0.78rem', color: isDark ? '#94A3B8' : '#78685C' }}>
-                Emergency: <strong style={{ color: '#dc2626' }}>ERSS 112</strong> • Tourist Help: <strong style={{ color: '#0284c7' }}>1363</strong>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '22px', paddingTop: '14px', borderTop: '1px solid var(--color-border-subtle)' }}>
+              <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-secondary)' }}>
+                Emergency: <strong style={{ color: 'var(--color-emergency)' }}>ERSS 112</strong> • Tourist Help: <strong style={{ color: 'var(--color-accent)' }}>1363</strong>
               </div>
               <Link
                 href="/safety"
-                style={{ fontSize: '0.8rem', color: '#C88E44', fontWeight: 800, textDecoration: 'none' }}
+                style={{ fontSize: 'var(--text-xs)', color: 'var(--color-accent)', fontWeight: 600, textDecoration: 'none' }}
               >
                 View UT Safety Protocols ↗
               </Link>

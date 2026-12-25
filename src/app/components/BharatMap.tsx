@@ -3,11 +3,12 @@
 /**
  * 🇮🇳 BHARAT SAFE YATRA — UNIFIED GLOBAL MAP (BHARATMAP)
  * Phase 11.1: Single Persistent Map Engine with Real Routable Geometry,
- * Dynamic Mapbox GL Markers, Auto Camera Tracking & Clean Daylight Heritage Theme
+ * Dynamic Mapbox GL Markers, Auto Camera Tracking & Daylight Station-Board Theme
  */
 
 import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import type { RouteCalculationResult } from '@/src/lib/providers/types';
+import { palette } from '@/src/config/palette';
 
 export type BharatMapMode = '3D' | '2D' | 'SATELLITE';
 
@@ -61,32 +62,12 @@ export function BharatMap({
   height = '540px',
   showControls = true,
   className = '',
-  isDark: propIsDark,
 }: BharatMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<any>(null);
   const mapboxglModuleRef = useRef<any>(null);
   const markersRef = useRef<any[]>([]);
   const prevStopsSignatureRef = useRef<string>('');
-
-  // Dynamic Theme Detection
-  const [isThemeDark, setIsThemeDark] = useState(false);
-
-  useEffect(() => {
-    const checkDark = () => {
-      const dark =
-        document.documentElement.getAttribute('data-theme') === 'dark' ||
-        localStorage.getItem('bsy_theme') === 'dark';
-      setIsThemeDark(dark);
-    };
-    checkDark();
-
-    const observer = new MutationObserver(checkDark);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    return () => observer.disconnect();
-  }, []);
-
-  const effectiveIsDark = propIsDark !== undefined ? propIsDark : isThemeDark;
 
   // Default mode is 3D Map
   const [mapMode, setMapMode] = useState<BharatMapMode>('3D');
@@ -227,7 +208,7 @@ export function BharatMap({
         },
       });
 
-      // Glow casing (Ochre Gold)
+      // White casing (basemap stays light in both themes)
       if (!map.getLayer('route-glow-layer')) {
         map.addLayer({
           id: 'route-glow-layer',
@@ -235,15 +216,14 @@ export function BharatMap({
           source: 'route-line',
           layout: { 'line-join': 'round', 'line-cap': 'round' },
           paint: {
-            'line-color': '#C88E44',
+            'line-color': palette.white,
             'line-width': 8,
-            'line-opacity': 0.4,
-            'line-blur': 2,
+            'line-opacity': 0.9,
           },
         });
       }
 
-      // Main vibrant line (Saffron Orange)
+      // Main line (coach blue)
       if (!map.getLayer('route-line-layer')) {
         map.addLayer({
           id: 'route-line-layer',
@@ -251,7 +231,7 @@ export function BharatMap({
           source: 'route-line',
           layout: { 'line-join': 'round', 'line-cap': 'round' },
           paint: {
-            'line-color': '#EA580C',
+            'line-color': palette.accent,
             'line-width': 4.5,
             'line-opacity': 0.95,
           },
@@ -385,23 +365,25 @@ export function BharatMap({
       el.style.flexDirection = 'column';
       el.style.alignItems = 'center';
       el.style.zIndex = isActive ? '30' : '10';
+      el.style.fontFamily = 'var(--font-family-sans)';
 
       // Pin badge
       const badge = document.createElement('div');
       badge.style.width = isActive ? '34px' : '26px';
       badge.style.height = isActive ? '34px' : '26px';
       badge.style.borderRadius = '50%';
-      badge.style.background = isCompleted ? '#10b981' : isActive ? '#EA580C' : '#C88E44';
-      badge.style.border = isActive ? '3px solid #ffffff' : '2px solid #ffffff';
+      // Map pins use literals: the basemap does not change with the theme.
+      const isHospital = stop.type === 'HOSPITAL';
+      badge.style.background = isHospital ? palette.emergency : isCompleted ? palette.success : isActive ? palette.highlight : palette.boardDark;
+      badge.style.border = isActive ? `3px solid ${palette.ink}` : `2px solid ${palette.white}`;
       badge.style.display = 'flex';
       badge.style.alignItems = 'center';
       badge.style.justifyContent = 'center';
-      badge.style.color = '#ffffff';
-      badge.style.fontWeight = '800';
-      badge.style.fontSize = isActive ? '0.85rem' : '0.72rem';
-      badge.style.boxShadow = isActive
-        ? '0 0 16px rgba(234, 88, 12, 0.8), 0 4px 12px rgba(45, 27, 20, 0.35)'
-        : '0 2px 8px rgba(45, 27, 20, 0.25)';
+      badge.style.color = isActive && !isHospital && !isCompleted ? palette.onHighlight : palette.white;
+      badge.style.fontWeight = '700';
+      badge.style.fontVariantNumeric = 'tabular-nums';
+      badge.style.fontSize = isActive ? 'var(--text-sm)' : 'var(--text-xs)';
+      badge.style.boxShadow = 'var(--shadow-card)';
       badge.style.transition = 'all 0.2s ease';
       badge.innerText = isCompleted ? '✓' : String(stop.sequenceNumber);
       el.appendChild(badge);
@@ -410,14 +392,14 @@ export function BharatMap({
       const label = document.createElement('div');
       label.style.marginTop = '4px';
       label.style.whiteSpace = 'nowrap';
-      label.style.background = '#FFFFFF';
+      label.style.background = 'var(--color-bg-surface)';
       label.style.padding = '3px 9px';
       label.style.borderRadius = '20px';
-      label.style.fontSize = '0.72rem';
-      label.style.fontWeight = '700';
-      label.style.color = isActive ? '#EA580C' : '#2D1B14';
-      label.style.border = `1.5px solid ${isActive ? '#EA580C' : 'rgba(200, 142, 68, 0.4)'}`;
-      label.style.boxShadow = '0 3px 10px rgba(45, 27, 20, 0.15)';
+      label.style.fontSize = 'var(--text-xs)';
+      label.style.fontWeight = '600';
+      label.style.color = 'var(--color-text-primary)';
+      label.style.border = isActive ? '2px solid var(--color-text-primary)' : '1px solid var(--color-border-medium)';
+      label.style.boxShadow = 'var(--shadow-card)';
       label.innerText = stop.name;
       el.appendChild(label);
 
@@ -458,20 +440,21 @@ export function BharatMap({
       el.style.flexDirection = 'column';
       el.style.alignItems = 'center';
       el.style.zIndex = '8';
+      el.style.fontFamily = 'var(--font-family-sans)';
 
       const badge = document.createElement('div');
       badge.style.width = '22px';
       badge.style.height = '22px';
       badge.style.borderRadius = '50%';
-      badge.style.background = '#0284c7';
-      badge.style.border = '2px dashed #ffffff';
+      badge.style.background = palette.accent;
+      badge.style.border = `2px dashed ${palette.white}`;
       badge.style.display = 'flex';
       badge.style.alignItems = 'center';
       badge.style.justifyContent = 'center';
-      badge.style.color = '#ffffff';
-      badge.style.fontSize = '0.75rem';
-      badge.style.fontWeight = '800';
-      badge.style.boxShadow = '0 2px 8px rgba(2, 132, 199, 0.4)';
+      badge.style.color = palette.white;
+      badge.style.fontSize = 'var(--text-xs)';
+      badge.style.fontWeight = '700';
+      badge.style.boxShadow = 'var(--shadow-card)';
       badge.innerText = '+';
       el.appendChild(badge);
 
@@ -479,14 +462,14 @@ export function BharatMap({
         const label = document.createElement('div');
         label.style.marginTop = '2px';
         label.style.whiteSpace = 'nowrap';
-        label.style.background = '#FFFFFF';
+        label.style.background = 'var(--color-bg-surface)';
         label.style.padding = '2px 7px';
         label.style.borderRadius = '12px';
-        label.style.fontSize = '0.68rem';
-        label.style.fontWeight = '700';
-        label.style.color = '#0369a1';
-        label.style.border = '1px solid rgba(2, 132, 199, 0.4)';
-        label.style.boxShadow = '0 2px 6px rgba(0,0,0,0.1)';
+        label.style.fontSize = 'var(--text-xs)';
+        label.style.fontWeight = '600';
+        label.style.color = 'var(--color-accent)';
+        label.style.border = '1px solid var(--color-accent)';
+        label.style.boxShadow = 'var(--shadow-subtle)';
         label.innerText = `${place.name} (${place.detourDisplay})`;
         el.appendChild(label);
       }
@@ -772,9 +755,9 @@ export function BharatMap({
         height,
         borderRadius: 'var(--radius-xl, 16px)',
         overflow: 'hidden',
-        background: effectiveIsDark ? '#1C1E2D' : '#FAF7F2',
-        border: effectiveIsDark ? '1px solid rgba(255, 255, 255, 0.15)' : '1px solid rgba(200, 142, 68, 0.35)',
-        boxShadow: effectiveIsDark ? '0 12px 36px rgba(0, 0, 0, 0.4)' : '0 12px 36px rgba(45, 27, 20, 0.1)',
+        background: 'var(--color-bg-surface-elevated)',
+        border: '1px solid var(--color-border-subtle)',
+        boxShadow: 'var(--shadow-elevated)',
       }}
     >
       {/* 1. Underlying Mapbox Container (Active if Mapbox GL token is present) */}
@@ -841,21 +824,21 @@ export function BharatMap({
             >
               {roadPolylinePoints && (
                 <>
-                  {/* Outer Gold Glow Casing */}
+                  {/* White casing */}
                   <polyline
                     points={roadPolylinePoints}
                     fill="none"
-                    stroke="#C88E44"
+                    stroke={palette.white}
                     strokeWidth="8"
-                    strokeOpacity="0.45"
+                    strokeOpacity="0.9"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
-                  {/* Vibrant Saffron Main Road */}
+                  {/* Coach blue main road */}
                   <polyline
                     points={roadPolylinePoints}
                     fill="none"
-                    stroke="#EA580C"
+                    stroke={palette.accent}
                     strokeWidth="4"
                     strokeOpacity="0.95"
                     strokeLinecap="round"
@@ -865,7 +848,7 @@ export function BharatMap({
                   <polyline
                     points={roadPolylinePoints}
                     fill="none"
-                    stroke="#FFFFFF"
+                    stroke={palette.white}
                     strokeWidth="1.5"
                     strokeDasharray="6 6"
                     strokeOpacity="0.85"
@@ -909,15 +892,16 @@ export function BharatMap({
                       width: isHospital ? '28px' : '32px',
                       height: isHospital ? '28px' : '32px',
                       borderRadius: '50%',
-                      background: isHospital ? '#DC2626' : isActive ? '#EA580C' : '#C88E44',
-                      border: '2.5px solid #FFFFFF',
-                      boxShadow: '0 4px 14px rgba(0,0,0,0.3)',
+                      background: isHospital ? palette.emergency : isActive ? palette.highlight : palette.boardDark,
+                      border: isActive ? `3px solid ${palette.ink}` : `2.5px solid ${palette.white}`,
+                      boxShadow: 'var(--shadow-card)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: '#FFFFFF',
-                      fontWeight: 800,
-                      fontSize: isHospital ? '0.75rem' : '0.8rem',
+                      color: isActive && !isHospital ? palette.onHighlight : palette.white,
+                      fontWeight: 700,
+                      fontVariantNumeric: 'tabular-nums',
+                      fontSize: 'var(--text-xs)',
                       transition: 'transform 0.2s ease',
                       transform: isActive ? 'scale(1.2)' : 'scale(1)',
                     }}
@@ -928,16 +912,16 @@ export function BharatMap({
                   {/* Name Label */}
                   <div
                     style={{
-                      background: 'rgba(255, 255, 255, 0.95)',
+                      background: 'var(--color-bg-surface)',
                       padding: '2px 8px',
                       borderRadius: '10px',
-                      fontSize: '0.68rem',
-                      fontWeight: 700,
-                      color: '#2D1B14',
+                      fontSize: 'var(--text-xs)',
+                      fontWeight: 600,
+                      color: 'var(--color-text-primary)',
                       whiteSpace: 'nowrap',
                       marginTop: '4px',
-                      boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
-                      border: '1px solid rgba(200, 142, 68, 0.3)',
+                      boxShadow: 'var(--shadow-card)',
+                      border: '1px solid var(--color-border-medium)',
                       pointerEvents: 'none',
                     }}
                   >
@@ -970,13 +954,13 @@ export function BharatMap({
                 width: '34px',
                 height: '34px',
                 borderRadius: '50%',
-                background: '#FFFFFF',
-                border: '1px solid rgba(200, 142, 68, 0.3)',
-                boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+                background: 'var(--color-bg-surface)',
+                border: '1px solid var(--color-border-medium)',
+                boxShadow: 'var(--shadow-card)',
                 cursor: 'pointer',
-                fontSize: '1.2rem',
-                fontWeight: 'bold',
-                color: '#2D1B14',
+                fontSize: 'var(--text-lg)',
+                fontWeight: 700,
+                color: 'var(--color-text-primary)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -994,13 +978,13 @@ export function BharatMap({
                 width: '34px',
                 height: '34px',
                 borderRadius: '50%',
-                background: '#FFFFFF',
-                border: '1px solid rgba(200, 142, 68, 0.3)',
-                boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+                background: 'var(--color-bg-surface)',
+                border: '1px solid var(--color-border-medium)',
+                boxShadow: 'var(--shadow-card)',
                 cursor: 'pointer',
-                fontSize: '1.2rem',
-                fontWeight: 'bold',
-                color: '#2D1B14',
+                fontSize: 'var(--text-lg)',
+                fontWeight: 700,
+                color: 'var(--color-text-primary)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -1013,7 +997,7 @@ export function BharatMap({
         </div>
       )}
 
-      {/* 3. Top Telemetry & Controls Ribbon (Bright Glassmorphism) */}
+      {/* 3. Top Telemetry & Controls Ribbon */}
       {showControls && (
         <div
           style={{
@@ -1025,6 +1009,8 @@ export function BharatMap({
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '6px',
             pointerEvents: 'none',
           }}
         >
@@ -1032,14 +1018,14 @@ export function BharatMap({
           <div
             style={{
               display: 'flex',
-              background: effectiveIsDark ? 'rgba(28, 30, 45, 0.94)' : 'rgba(255, 255, 255, 0.94)',
+              background: 'var(--color-glass-bg)',
               backdropFilter: 'blur(12px)',
-              border: effectiveIsDark ? '1px solid rgba(255, 255, 255, 0.18)' : '1px solid rgba(200, 142, 68, 0.3)',
+              border: '1px solid var(--color-glass-border)',
               borderRadius: '30px',
               padding: '3px',
               gap: '2px',
               pointerEvents: 'auto',
-              boxShadow: effectiveIsDark ? '0 6px 20px rgba(0, 0, 0, 0.35)' : '0 6px 20px rgba(45, 27, 20, 0.12)',
+              boxShadow: 'var(--shadow-card)',
             }}
           >
             {[
@@ -1054,13 +1040,13 @@ export function BharatMap({
                   padding: '5px 14px',
                   borderRadius: '20px',
                   border: 'none',
-                  fontSize: '0.74rem',
-                  fontWeight: 800,
+                  fontSize: 'var(--text-xs)',
+                  fontWeight: 600,
+                  whiteSpace: 'nowrap',
                   cursor: 'pointer',
-                  background: mapMode === mode.id ? '#C88E44' : 'transparent',
-                  color: mapMode === mode.id ? '#FFFFFF' : effectiveIsDark ? '#C9CCD6' : '#4A3C31',
+                  background: mapMode === mode.id ? 'var(--color-highlight)' : 'transparent',
+                  color: mapMode === mode.id ? 'var(--color-on-highlight)' : 'var(--color-text-secondary)',
                   transition: 'all 0.2s ease',
-                  boxShadow: mapMode === mode.id ? '0 2px 8px rgba(200, 142, 68, 0.35)' : 'none',
                 }}
               >
                 {mode.label}
@@ -1073,19 +1059,20 @@ export function BharatMap({
             <button
               onClick={fitJourney}
               style={{
-                background: effectiveIsDark ? 'rgba(28, 30, 45, 0.94)' : 'rgba(255, 255, 255, 0.94)',
+                background: 'var(--color-glass-bg)',
                 backdropFilter: 'blur(12px)',
-                border: effectiveIsDark ? '1px solid rgba(255, 255, 255, 0.18)' : '1px solid rgba(200, 142, 68, 0.3)',
-                color: effectiveIsDark ? '#FFFFFF' : '#2D1B14',
+                border: '1px solid var(--color-glass-border)',
+                color: 'var(--color-text-primary)',
                 padding: '5px 12px',
                 borderRadius: '20px',
-                fontSize: '0.74rem',
-                fontWeight: 700,
+                fontSize: 'var(--text-xs)',
+                fontWeight: 600,
+                whiteSpace: 'nowrap',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '4px',
-                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.12)',
+                boxShadow: 'var(--shadow-card)',
               }}
             >
               <span>⛶</span> Fit Journey
@@ -1095,18 +1082,19 @@ export function BharatMap({
               <button
                 onClick={focusNextStop}
                 style={{
-                  background: '#C88E44',
+                  background: 'var(--color-primary)',
                   border: 'none',
-                  color: '#ffffff',
+                  color: 'var(--color-on-primary)',
                   padding: '5px 14px',
                   borderRadius: '20px',
-                  fontSize: '0.74rem',
-                  fontWeight: 800,
+                  fontSize: 'var(--text-xs)',
+                  fontWeight: 600,
+                  whiteSpace: 'nowrap',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '4px',
-                  boxShadow: '0 4px 12px rgba(200, 142, 68, 0.35)',
+                  boxShadow: 'var(--shadow-card)',
                 }}
               >
                 <span>➜</span> Next Stop
@@ -1116,7 +1104,7 @@ export function BharatMap({
         </div>
       )}
 
-      {/* 4. Live Journey Mode HUD (Bright Glass) */}
+      {/* 4. Live Journey Mode HUD */}
       {isJourneyMode && (
         <div
           style={{
@@ -1125,25 +1113,25 @@ export function BharatMap({
             left: '16px',
             right: '16px',
             zIndex: 30,
-            background: 'rgba(255, 255, 255, 0.95)',
+            background: 'var(--color-glass-bg)',
             backdropFilter: 'blur(16px)',
-            border: '1px solid rgba(200, 142, 68, 0.4)',
+            border: '1px solid var(--color-glass-border)',
             borderRadius: '14px',
             padding: '12px 18px',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            boxShadow: '0 12px 30px rgba(45, 27, 20, 0.15)',
+            boxShadow: 'var(--shadow-elevated)',
           }}
         >
           <div>
-            <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', color: '#C88E44', fontWeight: 800 }}>
+            <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-secondary)', fontWeight: 600 }}>
               🔴 LIVE JOURNEY TRACKING
             </div>
-            <div style={{ fontSize: '1rem', fontWeight: 800, color: '#2D1B14' }}>
+            <div style={{ fontSize: 'var(--text-base)', fontWeight: 700, color: 'var(--color-text-primary)' }}>
               {validStops.find((s) => s.id === activeStopId)?.name || validStops[0]?.name || 'Next Waypoint'}
             </div>
-            <div style={{ fontSize: '0.75rem', color: '#78685C' }}>
+            <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)', fontVariantNumeric: 'tabular-nums' }}>
               Day {validStops.find((s) => s.id === activeStopId)?.dayNumber || 1} • Stop{' '}
               {validStops.find((s) => s.id === activeStopId)?.sequenceNumber || 1} of {validStops.length}
             </div>
@@ -1153,13 +1141,13 @@ export function BharatMap({
             <button
               onClick={focusNextStop}
               style={{
-                background: '#10b981',
+                background: 'var(--color-primary)',
                 border: 'none',
-                color: '#ffffff',
+                color: 'var(--color-on-primary)',
                 padding: '6px 14px',
                 borderRadius: '8px',
-                fontSize: '0.78rem',
-                fontWeight: 800,
+                fontSize: 'var(--text-xs)',
+                fontWeight: 600,
                 cursor: 'pointer',
               }}
             >
@@ -1177,15 +1165,18 @@ export function BharatMap({
           left: '12px',
           zIndex: 25,
           pointerEvents: 'none',
-          fontSize: '0.68rem',
-          color: '#4A3C31',
+          fontSize: 'var(--text-xs)',
+          fontVariantNumeric: 'tabular-nums',
+          color: 'var(--color-text-secondary)',
           display: 'flex',
+          flexWrap: 'wrap',
+          maxWidth: 'calc(100% - 72px)',
           gap: '8px',
-          background: 'rgba(255, 255, 255, 0.9)',
+          background: 'var(--color-glass-bg)',
           padding: '3px 10px',
           borderRadius: '6px',
-          border: '1px solid rgba(200, 142, 68, 0.2)',
-          boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
+          border: '1px solid var(--color-glass-border)',
+          boxShadow: 'var(--shadow-subtle)',
         }}
       >
         <span>🗺️ {isMapLoaded ? 'Daylight 3D Terrain Live' : 'Verified Route Network'}</span>
