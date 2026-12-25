@@ -3,56 +3,81 @@
    Phase 6 UI/UX Design System
    ========================================================================== */
 
+/* Station-board system: near-black ink on signal yellow, clean white ground,
+   coach blue for links. Red is reserved for emergency, green for verified/success. */
 :root {
-  /* ==========================================
-     BHARAT SAFE YATRA CORE BRAND PALETTE (NEW EDITORIAL)
-     ========================================== */
-  --color-brand-primary: #464B71;      /* Deep Navy */
-  --color-brand-primary-hover: #323652;/* Darker Navy */
-  --color-brand-accent: #118AB2;       /* Teal Blue */
-  --color-brand-accent-hover: #0D6E8F; /* Darker Teal */
-  --color-brand-accent-light: rgba(17, 138, 178, 0.12); /* Subtle Teal Tint */
-  --color-brand-support: #7CD5C7;      /* Mint Teal */
-  --color-brand-heritage: #C88E44;     /* Saffron Gold (Existing Brand Identity) */
+  /* Brand */
+  --color-brand-primary: #141A24;        /* Ink */
+  --color-brand-primary-hover: #2A3342;
+  --color-brand-accent: #1B47A8;         /* Coach blue: links, active states, info */
+  --color-brand-accent-hover: #12337D;
+  --color-brand-accent-light: #E7EDFA;
+  --color-brand-support: #5C7FD0;
+  --color-brand-heritage: #FFC629;       /* Signal yellow: a FILL only, never text on light */
 
-  /* Surface & Background Hierarchy */
-  --color-bg-canvas: #F2F2ED;          /* Level 0: Main Page Canvas (Warm Off-White) */
-  --color-bg-surface: #FFFFFF;         /* Level 1: Primary Card & Component Surface */
-  --color-bg-surface-elevated: #E8E8E3;/* Level 2: Section Background */
-  --color-bg-surface-alt: #DFDFDA;     /* Level 3: Alt Surface */
-  --color-bg-subtle: #F2F2ED;          /* Subtle Inset Background */
-  --color-glass-bg: rgba(242, 242, 237, 0.92);
-  --color-glass-border: rgba(70, 75, 113, 0.15);
-  --color-bg-scrim: rgba(70, 75, 113, 0.72);
-  --color-bg-scrim-light: rgba(70, 75, 113, 0.35);
+  /* Signal yellow action role. Text on it is always --color-on-highlight. */
+  --color-highlight: #FFC629;
+  --color-highlight-hover: #F2B400;
+  --color-highlight-light: #FFF3CC;
+  --color-on-highlight: #141A24;
 
-  /* Typography Colors */
-  --color-text-primary: #464B71;       /* Deep Navy Primary Headings & Text */
-  --color-text-secondary: #5A6080;     /* Navy Lighter Secondary Text */
-  --color-text-muted: #7980A3;         /* Muted Navy Captions & Metadata */
-  --color-text-light: #9CA3C3;         /* Subtle Navy Text */
-  --color-text-inverse: #FFFFFF;       /* Pure White Text for Dark Backgrounds */
+  /* Text placed on a --color-primary / --color-accent / --color-emergency fill */
+  --color-on-primary: #FFFFFF;
+  --color-on-accent: #FFFFFF;
+  --color-on-emergency: #FFFFFF;
 
-  /* Borders & Dividers */
-  --color-border-subtle: rgba(70, 75, 113, 0.12); /* Navy Subtle Border */
-  --color-border-medium: rgba(70, 75, 113, 0.25); /* Defined Navy Border */
-  --color-border-strong: rgba(70, 75, 113, 0.4);  /* Strong Navy Border */
+  /* Over photography. Same in both themes. */
+  --color-on-image: #FFFFFF;
+  --color-on-image-muted: rgba(255, 255, 255, 0.88);
+  --color-on-image-accent: #FFC629;
+  --color-image-chip-bg: rgba(16, 20, 28, 0.78);
+  --color-image-chip-border: rgba(255, 255, 255, 0.28);
+  --color-image-scrim: rgba(16, 20, 28, 0.82);
 
-  /* Buttons & Interactive Elements */
-  --color-btn-primary-bg: #464B71;
-  --color-btn-primary-text: #FFFFFF;
-  --color-btn-primary-hover: #323652;
-  --color-btn-accent-bg: #118AB2;
-  --color-btn-accent-text: #FFFFFF;
-  --color-btn-accent-hover: #0D6E8F;
-  --color-btn-outline-border: #464B71;
-  --color-btn-outline-text: #464B71;
-  --color-btn-outline-hover-bg: rgba(70, 75, 113, 0.08);
+  /* Always-dark bands and panels. Same in both themes. */
+  --color-board-dark: #141A24;
+  --color-board-dark-raised: #222B39;
+  --color-on-board-dark: #FFFFFF;
+  --color-on-board-dark-muted: #C3CAD6;
 
-  /* Primary Semantic Aliases */
+  /* Surfaces */
+  --color-bg-canvas: #FFFFFF;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-surface-elevated: #F1F3F6;
+  --color-bg-surface-alt: #E4E8ED;
+  --color-bg-subtle: #F1F3F6;
+  --color-glass-bg: rgba(255, 255, 255, 0.96);
+  --color-glass-border: #D9DEE5;
+  --color-bg-scrim: rgba(16, 20, 28, 0.72);
+  --color-bg-scrim-light: rgba(16, 20, 28, 0.35);
+
+  /* Text */
+  --color-text-primary: #141A24;
+  --color-text-secondary: #414B5B;
+  --color-text-muted: #5B6575;
+  --color-text-light: #636D7D;           /* lightest text; still passes AA */
+  --color-text-inverse: #FFFFFF;
+
+  /* Borders */
+  --color-border-subtle: #DDE2E8;
+  --color-border-medium: #C0C7D1;
+  --color-border-strong: #7D8797;
+
+  /* Buttons */
+  --color-btn-primary-bg: var(--color-highlight);
+  --color-btn-primary-text: var(--color-on-highlight);
+  --color-btn-primary-hover: var(--color-highlight-hover);
+  --color-btn-accent-bg: var(--color-accent);
+  --color-btn-accent-text: var(--color-on-accent);
+  --color-btn-accent-hover: var(--color-accent-hover);
+  --color-btn-outline-border: var(--color-border-strong);
+  --color-btn-outline-text: var(--color-text-primary);
+  --color-btn-outline-hover-bg: var(--color-bg-subtle);
+
+  /* Semantic aliases */
   --color-primary: var(--color-brand-primary);
   --color-primary-hover: var(--color-brand-primary-hover);
-  --color-primary-light: rgba(70, 75, 113, 0.1);
+  --color-primary-light: #E9ECF1;
   --color-primary-border: var(--color-border-subtle);
 
   --color-secondary: var(--color-brand-accent);
@@ -63,10 +88,10 @@
   --color-accent-hover: var(--color-brand-accent-hover);
   --color-accent-light: var(--color-brand-accent-light);
 
-  /* Stitch Heritage Soul Backward Compatibility */
-  --stitch-primary: var(--color-brand-primary);
-  --stitch-on-primary: #FFFFFF;
-  --stitch-accent: var(--color-brand-heritage); /* Keep gold for some heritage elements */
+  /* Stitch aliases, kept for existing references */
+  --stitch-primary: var(--color-primary);
+  --stitch-on-primary: var(--color-on-primary);
+  --stitch-accent: var(--color-highlight);
   --stitch-background: var(--color-bg-canvas);
   --stitch-surface: var(--color-bg-surface);
   --stitch-surface-variant: var(--color-bg-surface-elevated);
@@ -74,56 +99,71 @@
   --stitch-outline: var(--color-border-strong);
   --stitch-outline-variant: var(--color-border-medium);
 
-  /* ==========================================
-     TERRITORY-SPECIFIC ACCENTS (DIVERSITY)
-     ========================================== */
-  --accent-andaman: #1A9E8E;      /* Island Teal */
-  --accent-chandigarh: #C4923A;   /* Brutalist Amber */
-  --accent-dnhdd: #5B8A72;        /* Fort Verdigris */
-  --accent-delhi: #B8734A;        /* Sandstone Sienna */
-  --accent-jk: #3D7A5E;           /* Alpine Jade */
-  --accent-ladakh: #A68B5B;       /* Himalayan Ochre */
-  --accent-lakshadweep: #24A0B5;  /* Lagoon Aqua */
-  --accent-puducherry: #D4A94E;   /* Promenade Gold */
+  /* Territory accents: each passes AA as text on white and under white text */
+  --accent-andaman: #00736B;
+  --accent-chandigarh: #8A5A00;
+  --accent-dnhdd: #4C6B1F;
+  --accent-delhi: #A33B1F;
+  --accent-jk: #1F6B45;
+  --accent-ladakh: #7A4B2A;
+  --accent-lakshadweep: #00698F;
+  --accent-puducherry: #A8326B;
 
-  /* Default territory accent (fallback to global accent) */
   --color-territory-accent: var(--color-accent);
 
-  /* Badges & Status Colors */
-  --color-verified-bg: rgba(17, 138, 178, 0.12); /* Teal tint */
-  --color-verified-border: #118AB2;
-  --color-verified-text: #118AB2;
+  /* Status */
+  --color-verified-bg: #E3F3E9;
+  --color-verified-border: #17713F;
+  --color-verified-text: #11592F;
 
-  --color-official-bg: rgba(70, 75, 113, 0.08);
-  --color-official-border: rgba(70, 75, 113, 0.2);
-  --color-official-text: #464B71;
+  --color-official-bg: var(--color-accent-light);
+  --color-official-border: #A9BDE8;
+  --color-official-text: var(--color-accent-hover);
 
-  --color-success: #16A34A;
-  --color-success-bg: rgba(22, 163, 74, 0.12);
-  --color-success-text: #15803D;
+  --color-success: #17713F;
+  --color-success-bg: #E3F3E9;
+  --color-success-text: #11592F;
 
-  --color-warning: #D97706;
-  --color-warning-bg: rgba(217, 119, 6, 0.12);
-  --color-warning-text: #92400E;
+  --color-warning: #B45309;
+  --color-warning-bg: #FDEBD3;
+  --color-warning-text: #85400A;
 
-  --color-danger: #BA1A1A;
-  --color-danger-bg: rgba(186, 26, 26, 0.12);
-  --color-danger-text: #BA1A1A;
-  --color-emergency: #BA1A1A;
+  --color-danger: #C4161C;
+  --color-danger-bg: #FDE8E8;
+  --color-danger-text: #A01116;
+  --color-emergency: #C4161C;
+  --color-emergency-hover: #A01116;
 
-  --color-info: #118AB2;
-  --color-info-bg: rgba(17, 138, 178, 0.12);
-  --color-info-text: #0D6E8F;
+  --color-info: var(--color-accent);
+  --color-info-bg: var(--color-accent-light);
+  --color-info-text: var(--color-accent-hover);
 
   /* ==========================================
      TYPOGRAPHY TOKENS
+     Faces come from next/font in layout.tsx (--face-*).
      ========================================== */
-  --font-family-serif: 'Cormorant Garamond', Garamond, 'Georgia', serif;
-  --font-family-display: 'Cormorant Garamond', Garamond, 'Georgia', serif;
-  --font-family-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-family-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-family-mono: 'DM Sans', 'JetBrains Mono', 'SF Mono', Consolas, monospace;
-  --font-family-handwriting: var(--font-family-handwriting, 'Caveat', 'Kalam', cursive);
+  --font-family-sans: var(--face-anek), system-ui, sans-serif;
+  --font-family-body: var(--font-family-sans);
+  --font-family-display: var(--font-family-sans);
+  --font-family-serif: var(--font-family-sans);   /* legacy name: headings */
+  --font-family-mono: var(--font-family-sans);    /* legacy name: figures, use with tabular-nums */
+  --font-family-handwriting: var(--face-kalam), cursive;
+
+  /* Heading width on Anek's wdth axis (75-125) */
+  --display-stretch: 88%;
+
+  --text-xs: 0.8125rem;   /* 13px floor: metadata, badges */
+  --text-sm: 0.9375rem;   /* labels, captions, secondary copy */
+  --text-base: 1.0625rem; /* body */
+  --text-lg: 1.25rem;     /* lead, card titles */
+  --text-xl: 1.625rem;    /* panel and h3 titles */
+  --text-2xl: clamp(2rem, 3.6vw, 2.875rem);   /* section headings */
+  --text-3xl: clamp(2.75rem, 6.4vw, 5.25rem); /* page and hero titles */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
 
   /* ==========================================
      SPACING & LAYOUT TOKENS
@@ -156,12 +196,12 @@
   /* ==========================================
      SHADOWS & ELEVATION
      ========================================== */
-  --shadow-subtle: 0 1px 3px rgba(70, 75, 113, 0.04), 0 1px 2px rgba(70, 75, 113, 0.02);
-  --shadow-card: 0 4px 16px rgba(70, 75, 113, 0.06), 0 1px 4px rgba(70, 75, 113, 0.03);
-  --shadow-hover: 0 12px 30px rgba(70, 75, 113, 0.1), 0 3px 8px rgba(70, 75, 113, 0.04);
-  --shadow-elevated: 0 16px 40px rgba(70, 75, 113, 0.12), 0 6px 12px rgba(70, 75, 113, 0.05);
-  --shadow-modal: 0 24px 60px rgba(70, 75, 113, 0.22), 0 10px 20px rgba(70, 75, 113, 0.08);
-  --shadow-sos: 0 0 24px rgba(186, 26, 26, 0.4);
+  --shadow-subtle: 0 1px 3px rgba(20, 26, 36, 0.04), 0 1px 2px rgba(20, 26, 36, 0.02);
+  --shadow-card: 0 4px 16px rgba(20, 26, 36, 0.06), 0 1px 4px rgba(20, 26, 36, 0.03);
+  --shadow-hover: 0 12px 30px rgba(20, 26, 36, 0.1), 0 3px 8px rgba(20, 26, 36, 0.04);
+  --shadow-elevated: 0 16px 40px rgba(20, 26, 36, 0.12), 0 6px 12px rgba(20, 26, 36, 0.05);
+  --shadow-modal: 0 24px 60px rgba(20, 26, 36, 0.22), 0 10px 20px rgba(20, 26, 36, 0.08);
+  --shadow-sos: 0 6px 18px rgba(196, 22, 28, 0.35);
 
   /* ==========================================
      MOTION & ANIMATION TOKENS
@@ -200,78 +240,73 @@
    DARK THEME (CINEMATIC, MAP, & AI MODES)
    ========================================== */
 [data-theme="dark"] {
-  --color-brand-primary: #F2F2ED;
+  --color-brand-primary: #F3F5F8;
   --color-brand-primary-hover: #FFFFFF;
-  --color-brand-accent: #118AB2;
-  --color-brand-accent-hover: #31A4C9;
-  --color-brand-accent-light: rgba(17, 138, 178, 0.2);
+  --color-brand-accent: #9DBBFF;
+  --color-brand-accent-hover: #C2D5FF;
+  --color-brand-accent-light: #1E2C4D;
+  --color-highlight-light: #3A3010;
 
-  --color-bg-canvas: #1C1E2D; /* Deep Navy base for background */
-  --color-bg-surface: #272A40; 
-  --color-bg-surface-elevated: #323652;
-  --color-bg-surface-alt: #3D4263;
-  --color-bg-subtle: #272A40;
-  --color-glass-bg: rgba(28, 30, 45, 0.88);
-  --color-glass-border: rgba(124, 213, 199, 0.2); /* Mint teal border accent */
-  --color-bg-scrim: rgba(10, 11, 16, 0.88);
-  --color-bg-scrim-light: rgba(10, 11, 16, 0.5);
+  --color-on-primary: #141A24;
+  --color-on-accent: #10141C;
+  --color-on-emergency: #10141C;
 
-  --color-text-primary: #F2F2ED;
-  --color-text-secondary: #C9CCD6;
-  --color-text-muted: #A0A3B0;
-  --color-text-light: #7B7E8C;
-  --color-text-inverse: #FFFFFF;
+  --color-bg-canvas: #10141C;
+  --color-bg-surface: #1A202B;
+  --color-bg-surface-elevated: #242C39;
+  --color-bg-surface-alt: #303A4A;
+  --color-bg-subtle: #1A202B;
+  --color-glass-bg: rgba(16, 20, 28, 0.96);
+  --color-glass-border: #303A4A;
+  --color-bg-scrim: rgba(5, 7, 11, 0.85);
+  --color-bg-scrim-light: rgba(5, 7, 11, 0.5);
 
-  --color-border-subtle: rgba(242, 242, 237, 0.1);
-  --color-border-medium: rgba(242, 242, 237, 0.2);
-  --color-border-strong: rgba(242, 242, 237, 0.35);
+  --color-text-primary: #F3F5F8;
+  --color-text-secondary: #C3CAD6;
+  --color-text-muted: #A3ADBC;
+  --color-text-light: #949FB0;
+  --color-text-inverse: #10141C;
 
-  --color-btn-primary-bg: #118AB2;
-  --color-btn-primary-text: #FFFFFF;
-  --color-btn-primary-hover: #31A4C9;
+  --color-border-subtle: #2C3544;
+  --color-border-medium: #414D60;
+  --color-border-strong: #7D8797;
 
-  --color-primary: #F2F2ED;
-  --color-primary-hover: #FFFFFF;
-  --color-primary-light: rgba(242, 242, 237, 0.1);
-  --color-primary-border: rgba(242, 242, 237, 0.2);
+  --color-primary-light: #242C39;
 
-  --color-secondary: #118AB2;
-  --color-secondary-hover: #31A4C9;
-  --color-secondary-light: rgba(17, 138, 178, 0.2);
+  --accent-andaman: #5CD0C5;
+  --accent-chandigarh: #F0B84A;
+  --accent-dnhdd: #ABCF74;
+  --accent-delhi: #FF9A7D;
+  --accent-jk: #74CF9F;
+  --accent-ladakh: #DDAE88;
+  --accent-lakshadweep: #6CC8EC;
+  --accent-puducherry: #F595C0;
 
-  --color-accent: #118AB2;
-  --color-accent-light: rgba(17, 138, 178, 0.2);
+  --color-verified-bg: #12331F;
+  --color-verified-border: #4FBF80;
+  --color-verified-text: #9BE3B8;
+  --color-official-border: #3D5794;
 
-  --stitch-primary: #F2F2ED;
-  --stitch-background: #1C1E2D;
-  --stitch-surface: #272A40;
-  --stitch-surface-variant: #323652;
-  --stitch-on-surface-variant: #C9CCD6;
+  --color-success: #5FCB8E;
+  --color-success-bg: #12331F;
+  --color-success-text: #9BE3B8;
 
-  --color-verified-bg: rgba(17, 138, 178, 0.2);
-  --color-verified-border: #118AB2;
-  --color-verified-text: #F2F2ED;
+  --color-warning: #F5A04C;
+  --color-warning-bg: #3B2610;
+  --color-warning-text: #FFCB97;
 
-  --color-official-bg: rgba(242, 242, 237, 0.1);
-  --color-official-border: rgba(242, 242, 237, 0.2);
-  --color-official-text: #F2F2ED;
-
-  --color-success: #34d399;
-  --color-success-bg: rgba(52, 211, 153, 0.12);
-  --color-success-text: #a7f3d0;
-
-  --color-warning: #fbbf24;
-  --color-warning-bg: rgba(251, 191, 36, 0.12);
-  --color-warning-text: #fde68a;
-
-  --color-danger: #f87171;
-  --color-danger-bg: rgba(248, 113, 113, 0.14);
-  --color-danger-text: #fecaca;
-  --color-emergency: #f87171;
+  --color-danger: #FF8B8B;
+  --color-danger-bg: #421A1C;
+  --color-danger-text: #FFB9B9;
+  --color-emergency: #FF8B8B;
+  --color-emergency-hover: #FFB0B0;
 
   --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.3);
-  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.4);
-  --shadow-hover: 0 12px 36px rgba(0, 0, 0, 0.55);
-  --shadow-elevated: 0 16px 48px rgba(0, 0, 0, 0.65);
-  --shadow-modal: 0 24px 70px rgba(0, 0, 0, 0.8);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 12px 36px rgba(0, 0, 0, 0.45);
+  --shadow-elevated: 0 16px 48px rgba(0, 0, 0, 0.55);
+  --shadow-modal: 0 24px 70px rgba(0, 0, 0, 0.7);
 }
+
+/* Custom properties holding var() resolve where declared, so the aliases above
+   follow the theme because both blocks apply to the same element (html). */

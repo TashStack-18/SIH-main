@@ -1,29 +1,23 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, DM_Sans, Caveat } from "next/font/google";
+import { Anek_Latin, Kalam } from "next/font/google";
 import "@/src/css/main.css";
 import "mapbox-gl/dist/mapbox-gl.css";
 import { siteConfig } from "@/src/config/site";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-family-serif",
+// Anek Latin (Ek Type): one family, width axis used for headings.
+const anek = Anek_Latin({
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
+  variable: "--face-anek",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const kalam = Kalam({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-family-sans",
+  weight: ["400", "700"],
+  variable: "--face-kalam",
   display: "swap",
-});
-
-const caveat = Caveat({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  variable: "--font-family-handwriting",
-  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -74,14 +68,14 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" data-theme="light" className={`${cormorant.variable} ${dmSans.variable} ${caveat.variable} ${dmSans.className}`}>
+    <html lang="en" data-theme="light" className={`${anek.variable} ${kalam.variable}`}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={dmSans.className} style={{ minHeight: "100vh", display: "flex", flexDirection: "column", backgroundColor: "var(--color-bg-canvas, #F2F2ED)", color: "var(--color-text-primary, var(--color-primary))", fontFamily: "var(--font-family-body)", overflowX: "hidden" }}>
+      <body style={{ minHeight: "100vh", display: "flex", flexDirection: "column", backgroundColor: "var(--color-bg-canvas)", color: "var(--color-text-primary)", fontFamily: "var(--font-family-body)", overflowX: "hidden" }}>
         <div id="root" style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
           {/* TEMPORARILY DISABLED: IntroAnimation is excluded from this deployment */}
           <Navbar />
