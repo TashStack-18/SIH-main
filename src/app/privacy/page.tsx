@@ -111,6 +111,27 @@ export default function PrivacyPolicyPage() {
             If you have any questions or concerns regarding this Privacy Policy or our data practices, please contact the Dishaara administrative team or utilize the National Tourist Helpline (1363).
           </p>
         </section>
+
+        <section id="photo-credits" style={{ marginBottom: "32px" }}>
+          <h2 className="font-serif" style={{ fontSize: "var(--text-xl)", marginBottom: "12px", color: "var(--color-text-primary)" }}>
+            Photo credits
+          </h2>
+          <p>Booking page photographs, cropped from the originals:</p>
+          <ul style={{ listStyle: "none", padding: 0 }}>
+            {[
+              ["Flights", "Alosh Bennett", "https://commons.wikimedia.org/wiki/File:Wings_to_a_dream_(3716678459).jpg", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0"],
+              ["Stays", "Slyronit", "https://commons.wikimedia.org/wiki/File:House_Boats_on_Dal_Lake,_Srinagar_6.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"],
+              ["Trains", "UnpetitproleX", "https://commons.wikimedia.org/wiki/File:Indian_railways_train_in_snow_at_Hiller_station,_Jammu_and_Kashmir.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"],
+              ["Local transport", "Sumita Roy Dutta", "https://commons.wikimedia.org/wiki/File:Panning_of_vehicles_during_COVID_19_pandemic_in_Delhi_IMG_20210312_022502.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"],
+              ["Guides & experiences", "McKay Savage", "https://commons.wikimedia.org/wiki/File:India_-_Ladakh_-_Trekking_-_046_-_leaving_camp_in_the_morning_(3906546490).jpg", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0"],
+              ["Temple / Darshan", "Deepak-nsk", "https://commons.wikimedia.org/wiki/File:Gopuram_(temple_tower)_of_Manakula_Vinayagar_Temple.jpg", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/"]
+            ].map(([label, by, source, license, licenseUrl]) => (
+              <li key={label}>
+                {label}: <a href={source}>{by}</a>, <a href={licenseUrl}>{license}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </main>
   );
