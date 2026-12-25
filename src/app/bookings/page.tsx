@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { TrainDoodle } from "@/src/app/components/doodles/PageDoodles";
 import { useSearchParams } from "next/navigation";
 import { VERIFIED_DESTINATIONS } from "@/src/lib/fixtures";
 import { VERIFIED_BOOKING_REGISTRY, UT_ESSENTIALS, BookingServiceCategory, getTourHQUrl } from "@/src/lib/bookingProviders";
@@ -315,11 +316,13 @@ export function BookingsContent() {
           <h4 style={{ fontSize: "var(--text-sm)", color: "var(--color-text-secondary)", fontWeight: 600, marginBottom: "16px" }}>
             Book with Dishaara
           </h4>
-          <h1 className="font-serif" style={{ marginBottom: "var(--space-2xl)", color: "var(--color-text-primary)" }}>
+          <h1 className="font-serif" style={{ marginBottom: "var(--space-md)", color: "var(--color-text-primary)" }}>
             Where do you want Dishaara to help?
           </h1>
 
-          <div className="booking-cards-grid">
+          <TrainDoodle />
+
+          <div className="booking-cards-grid" style={{ marginTop: "var(--space-xl)" }}>
             {BOOKING_INTENTS.map((intent) => {
               const Icon = intent.icon;
               return (
