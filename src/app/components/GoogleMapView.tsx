@@ -34,7 +34,9 @@ const UT_LIST: UTData[] = [
 export default function GoogleMapView() {
   const [selectedUT, setSelectedUT] = useState<string>('DELHI');
   const [activeCategory, setActiveCategory] = useState<'ALL' | 'ATTRACTIONS' | 'EMERGENCY'>('ALL');
-  const [selectedPlaceId, setSelectedPlaceId] = useState<string | null>('red-fort');
+  const [selectedPlaceId, setSelectedPlaceId] = useState<string | null>(
+    () => VERIFIED_DESTINATIONS.find((d) => d.territoryId === 'DELHI')?.id ?? null
+  );
   const [liveWeather, setLiveWeather] = useState<{
     tempC: number;
     conditionText: string;
@@ -214,7 +216,7 @@ export default function GoogleMapView() {
                 Interactive Union Territory Map Explorer
               </h1>
               <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', margin: 0 }}>
-                Explore India’s 8 Union Territories with verified PostGIS coordinates, 3D terrain, hospital telemetry, and intelligent routing.
+                Explore India’s 8 Union Territories with verified locations, 3D terrain, hospitals, and route planning.
               </p>
             </div>
 
@@ -431,7 +433,7 @@ export default function GoogleMapView() {
                         textDecoration: 'none',
                       }}
                     >
-                      Plan Trip Around {selectedPlace.name.split(' ')[0]}
+                      Plan Trip Around {selectedPlace.name.replace(/\s*\(.*\)/, '')}
                     </Link>
                     <Link
                       href={`/destinations/${selectedPlace.slug}`}
