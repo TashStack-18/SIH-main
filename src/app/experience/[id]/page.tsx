@@ -6,11 +6,12 @@ export const metadata: Metadata = {
   description: 'Read first-hand travel experiences and practical tips from the community.',
 };
 
-export default function ExperienceDetailPage({ params }: { params: { id: string } }) {
+export default async function ExperienceDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   return (
     <main className="min-h-screen pt-24 pb-20 bg-[var(--color-bg-subtle)]">
       <div className="container mx-auto px-4">
-        <ExperienceDetail id={params.id} />
+        <ExperienceDetail id={id} />
       </div>
     </main>
   );
