@@ -7,6 +7,7 @@
  */
 
 import React, { useState, useEffect, useMemo } from 'react';
+import { CompassDoodle } from '@/src/app/components/doodles/PageDoodles';
 import Link from 'next/link';
 import { BharatMap, BharatMapStop } from './BharatMap';
 import { VERIFIED_DESTINATIONS, VERIFIED_EMERGENCY_FACILITIES } from '@/src/lib/fixtures';
@@ -209,37 +210,36 @@ export default function GoogleMapView() {
         }}
       >
         <div style={{ maxWidth: '1380px', margin: '0 auto' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px' }}>
+          <div className="doodle-header" style={{ marginBottom: '14px' }}>
             <div>
-
               <h1 style={{ margin: '6px 0 2px', color: 'var(--color-text-primary)' }}>
                 Interactive Union Territory Map Explorer
               </h1>
               <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', margin: 0 }}>
                 Explore India’s 8 Union Territories with verified locations, 3D terrain, hospitals, and route planning.
               </p>
+              {/* Quick Action */}
+              <div style={{ display: 'flex', gap: '10px', marginTop: '16px' }}>
+                <Link
+                  href="/itinerary"
+                  style={{
+                    background: 'var(--color-primary)',
+                    color: 'var(--color-on-primary)',
+                    padding: '10px 20px',
+                    borderRadius: '10px',
+                    fontWeight: 600,
+                    fontSize: 'var(--text-sm)',
+                    textDecoration: 'none',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                  }}
+                >
+                  <span>🗺️</span> Open Itinerary Studio
+                </Link>
+              </div>
             </div>
-
-            {/* Quick Action */}
-            <div style={{ display: 'flex', gap: '10px' }}>
-              <Link
-                href="/itinerary"
-                style={{
-                  background: 'var(--color-primary)',
-                  color: 'var(--color-on-primary)',
-                  padding: '10px 20px',
-                  borderRadius: '10px',
-                  fontWeight: 600,
-                  fontSize: 'var(--text-sm)',
-                  textDecoration: 'none',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                }}
-              >
-                <span>🗺️</span> Open Itinerary Studio
-              </Link>
-            </div>
+            <CompassDoodle />
           </div>
 
           {/* UT Pill Ribbon */}
