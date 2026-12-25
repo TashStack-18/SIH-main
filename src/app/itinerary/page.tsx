@@ -173,6 +173,8 @@ function ItineraryContent() {
   // Async concurrency & cancellation ref
   const versionRef = useRef(1);
   const abortControllerRef = useRef<AbortController | null>(null);
+  // URL trip the user has just left; stops the loader below from rebuilding it
+  const dismissedTripRef = useRef<string | null>(null);
 
   // Live real-time stop telemetry state
   const [liveStopWeather, setLiveStopWeather] = useState<{
@@ -248,7 +250,9 @@ function ItineraryContent() {
   // Mode A & Initial Handoff Loader
   // -------------------------------------------------------------
   useEffect(() => {
-    if ((destinationParam || territoryParam) && step === 'DESTINATION') {
+    const urlTrip = destinationParam || territoryParam;
+    if (!urlTrip) dismissedTripRef.current = null;
+    if (urlTrip && urlTrip !== dismissedTripRef.current && step === 'DESTINATION') {
       let match = destinationParam
         ? VERIFIED_DESTINATIONS.find(
             (d) => d.id === destinationParam || d.slug === destinationParam || d.id.toLowerCase() === destinationParam.toLowerCase()
@@ -403,6 +407,7 @@ function ItineraryContent() {
 
   const handleChangeDestination = () => {
     setItinerary(null);
+    dismissedTripRef.current = destinationParam || territoryParam;
     setSelectedDestination(null);
     setSelectedUt(null);
     setStep('DESTINATION');
